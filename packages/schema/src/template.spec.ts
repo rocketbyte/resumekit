@@ -477,6 +477,39 @@ describe('document formatting catalogs', () => {
     expect(luminance).toBeLessThan(0.55);
   });
 
+  it.each(inkIds)('%s holds WCAG AA contrast against white', (id) => {
+    const channel = (i: number) => {
+      const c = parseInt(INK_COLORS[id].hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+    expect(1.05 / (lum + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('accepts the typographic presets and refuses anything outside them', () => {
+    const ok = { font: 'georgia', ink: 'navy', scale: 1 };
+    const styled = {
+      ...ok,
+      tracking: 'wide',
+      leading: 'relaxed',
+      headingFont: 'lato',
+      headingCase: 'smallcaps',
+      headingWeight: 'bold',
+    };
+    expect(DocumentStyleSchema.parse(styled)).toEqual(styled);
+    for (const [field, value] of [
+      ['tracking', '0.3em'],
+      ['leading', 2],
+      ['headingFont', 'comic-sans'],
+      ['headingCase', 'lowercase'],
+      ['headingWeight', 900],
+    ] as const) {
+      expect(
+        DocumentStyleSchema.safeParse({ ...ok, [field]: value }).success,
+      ).toBe(false);
+    }
+  });
+
   it('offers a scale range that is bounded and centred on the template', () => {
     expect(SCALE_MIN).toBeLessThan(SCALE_DEFAULT);
     expect(SCALE_MAX).toBeGreaterThan(SCALE_DEFAULT);
@@ -514,6 +547,18 @@ describe('per-field formatting', () => {
         { path: 'summary', bold: true },
         { path: 'summary', align: 'center' },
       ]).success,
+    ).toBe(false);
+  });
+
+  it('stores italic, underline and a size step, and nothing outside the steps', () => {
+    expect(
+      ResumeFormatsSchema.safeParse([
+        { path: 'summary', italic: true, underline: true, step: 'larger' },
+      ]).success,
+    ).toBe(true);
+    expect(
+      ResumeFormatsSchema.safeParse([{ path: 'summary', step: 'huge' }])
+        .success,
     ).toBe(false);
   });
 

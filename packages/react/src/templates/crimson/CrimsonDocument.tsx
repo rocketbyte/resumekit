@@ -16,7 +16,10 @@ import { LanguageList } from '../../kit/LanguageList.js';
 import { GridSkillGroup } from '../../kit/GridSkillGroup.js';
 import { nameParts } from '../../kit/textShapes.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -51,6 +54,7 @@ export function CrimsonDocument({ resume }: CrimsonDocumentProps) {
     <article
       className="tpl-crimson"
       style={documentStyle('crm', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >

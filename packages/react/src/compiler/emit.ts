@@ -689,7 +689,7 @@ function emitDocument(d: TemplateDescription): string {
       `import { ${textShapes.join(', ')} } from '../../kit/textShapes.js';`,
     contactNodes.length > 0 &&
       `import { useContactLines } from '../../kit/contact.js';`,
-    `import { documentStyle } from '../../kit/documentStyle.js';`,
+    `import { documentStyle, documentStyleAttributes } from '../../kit/documentStyle.js';`,
     `import { Heading } from '../../kit/Heading.js';`,
     linkFields && `import { LinkField } from '../../nodes/LinkField.js';`,
     entryNames.length > 0 &&
@@ -728,7 +728,7 @@ function emitDocument(d: TemplateDescription): string {
     (d.headingAccent !== undefined
       ? `  const headingLead = { count: ${d.headingAccent}, className: ${q(cls(d, 'heading-lead'))} };\n\n`
       : '') +
-    `  return (\n<article\nclassName=${q(d.prefix)}\nstyle={documentStyle(${q(d.styleKey)}, style)}\n` +
+    `  return (\n<article\nclassName=${q(d.prefix)}\nstyle={documentStyle(${q(d.styleKey)}, style)}\n{...documentStyleAttributes(style)}\n` +
     `aria-label={doc.t.resume}\nlang={doc.locale}\n>\n` +
     d.layout.map((n) => emitLayout(c, n)).join('\n\n') +
     `\n</article>\n  );\n}\n`

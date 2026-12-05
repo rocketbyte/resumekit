@@ -17,7 +17,10 @@ import { TagSkillGroup } from '../../kit/TagSkillGroup.js';
 import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
 import { nameParts } from '../../kit/textShapes.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -50,6 +53,7 @@ export function HipsterDocument({ resume }: HipsterDocumentProps) {
     <article
       className="tpl-hipster"
       style={documentStyle('hp', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >

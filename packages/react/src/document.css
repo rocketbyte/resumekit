@@ -28,6 +28,7 @@
 @import './kit/described.css';
 @import './kit/language.css';
 @import './kit/contact-icons.css';
+@import './kit/typography.css';
 @import './paged.css';
 @import './nodes/template-node.css';
 @import './templates/harvard/harvard.css';

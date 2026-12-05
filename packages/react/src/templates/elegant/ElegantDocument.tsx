@@ -16,7 +16,10 @@ import { LanguageList } from '../../kit/LanguageList.js';
 import { GridSkillGroup } from '../../kit/GridSkillGroup.js';
 import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -47,6 +50,7 @@ export function ElegantDocument({ resume }: ElegantDocumentProps) {
     <article
       className="tpl-elegant"
       style={documentStyle('el', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >

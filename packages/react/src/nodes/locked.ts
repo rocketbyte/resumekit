@@ -53,6 +53,9 @@ export const FORBIDDEN_NODE_PROPS: readonly string[] = [
  */
 export const BOUNDED_NODE_PROPS: Readonly<Record<string, string>> = {
   bold: 'boolean',
+  italic: 'boolean',
+  underline: 'boolean',
+  step: 'FieldStepId',
   align: 'FieldAlign',
   ink: 'InkId',
   /*

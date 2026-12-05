@@ -16,7 +16,10 @@ import { LanguageList } from '../../kit/LanguageList.js';
 import { GridSkillGroup } from '../../kit/GridSkillGroup.js';
 import { leadLetters, nameParts } from '../../kit/textShapes.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -51,6 +54,7 @@ export function PrismDocument({ resume }: PrismDocumentProps) {
     <article
       className="tpl-prism"
       style={documentStyle('pr', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >

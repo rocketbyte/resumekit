@@ -1142,6 +1142,21 @@ export const INK_COLORS = {
   maroon: { name: 'Maroon', hex: '#6b2434' },
   forest: { name: 'Forest', hex: '#1f4433' },
   grey: { name: 'Grey', hex: '#5a5a5a' },
+  /*
+   * The wider palette. Same rule as the first six: every ink holds at least
+   * 4.5:1 against white (WCAG AA for body text; these all clear 8:1), so a
+   * document set in any of them stays readable on paper, in greyscale and in
+   * an ATS preview. `template.spec.ts` asserts the contrast, so a lighter ink
+   * cannot be added.
+   */
+  charcoal: { name: 'Charcoal', hex: '#2e3236' },
+  cobalt: { name: 'Cobalt', hex: '#1d4a91' },
+  indigo: { name: 'Indigo', hex: '#2f3878' },
+  teal: { name: 'Teal', hex: '#0f5257' },
+  olive: { name: 'Olive', hex: '#404a1c' },
+  plum: { name: 'Plum', hex: '#4e2a5a' },
+  rust: { name: 'Rust', hex: '#7c3416' },
+  brown: { name: 'Brown', hex: '#57382a' },
 } as const;
 
 export type InkId = keyof typeof INK_COLORS;
@@ -1326,6 +1341,67 @@ export function normalizeScale(value: number): number {
 }
 
 /**
+ * How far apart the letters of the document's text sit — an override of the
+ * template's tracking, chosen from presets, never a free number.
+ *
+ * Absent means the template's own tracking, which is what every stored
+ * document has. Headings keep the template's tracking either way: it is part of
+ * how a heading is drawn (an uppercase rule is tracked open on purpose), and
+ * {@link HEADING_CASES} owns it when the candidate changes the heading's case.
+ */
+export const LETTER_SPACINGS = {
+  tight: { name: 'Tight', em: -0.01 },
+  wide: { name: 'Wide', em: 0.02 },
+} as const;
+export type LetterSpacingId = keyof typeof LETTER_SPACINGS;
+export const LetterSpacingIdSchema = z.enum(
+  Object.keys(LETTER_SPACINGS) as [LetterSpacingId, ...LetterSpacingId[]],
+);
+
+/**
+ * The distance between lines of the document's text, as a unitless line height
+ * from presets. Absent means the template's own leading. Headings keep theirs.
+ */
+export const LINE_HEIGHTS = {
+  compact: { name: 'Compact', value: 1.15 },
+  relaxed: { name: 'Relaxed', value: 1.4 },
+  airy: { name: 'Airy', value: 1.55 },
+} as const;
+export type LineHeightId = keyof typeof LINE_HEIGHTS;
+export const LineHeightIdSchema = z.enum(
+  Object.keys(LINE_HEIGHTS) as [LineHeightId, ...LineHeightId[]],
+);
+
+/**
+ * How section headings are cased. A presentation of the heading, never its
+ * text: the stored heading is unchanged, so copy-out and ATS extraction read
+ * what the candidate wrote. Absent means the template's own casing.
+ */
+export const HEADING_CASES = {
+  normal: { name: 'As written' },
+  upper: { name: 'Uppercase' },
+  smallcaps: { name: 'Small caps' },
+} as const;
+export type HeadingCaseId = keyof typeof HEADING_CASES;
+export const HeadingCaseIdSchema = z.enum(
+  Object.keys(HEADING_CASES) as [HeadingCaseId, ...HeadingCaseId[]],
+);
+
+/**
+ * How heavy section headings are. Two weights, because every font in
+ * {@link DOCUMENT_FONTS} ships both, so no choice falls back to a synthesised
+ * weight. Absent means the template's own weight.
+ */
+export const HEADING_WEIGHTS = {
+  regular: { name: 'Regular', weight: 400 },
+  bold: { name: 'Bold', weight: 700 },
+} as const;
+export type HeadingWeightId = keyof typeof HEADING_WEIGHTS;
+export const HeadingWeightIdSchema = z.enum(
+  Object.keys(HEADING_WEIGHTS) as [HeadingWeightId, ...HeadingWeightId[]],
+);
+
+/**
  * How the whole document is set. Absent means the template's own defaults — a
  * resume nobody has styled renders exactly as the template defines it.
  */
@@ -1351,6 +1427,21 @@ export const DocumentStyleSchema = z.object({
   accent: InkIdSchema.optional(),
   /** Absent means the template's own rhythm — see {@link DENSITIES}. */
   density: DensityIdSchema.optional(),
+  /*
+   * The typographic controls a word processor offers, each as a preset over
+   * the template rather than a free value, and each absent unless chosen — so
+   * a document that sets none renders exactly as the template defines it.
+   */
+  /** Letter spacing of the text — see {@link LETTER_SPACINGS}. */
+  tracking: LetterSpacingIdSchema.optional(),
+  /** Line height of the text — see {@link LINE_HEIGHTS}. */
+  leading: LineHeightIdSchema.optional(),
+  /** The typeface of the name and section headings, from the same vetted set. */
+  headingFont: DocumentFontIdSchema.optional(),
+  /** How section headings are cased — see {@link HEADING_CASES}. */
+  headingCase: HeadingCaseIdSchema.optional(),
+  /** How heavy section headings are — see {@link HEADING_WEIGHTS}. */
+  headingWeight: HeadingWeightIdSchema.optional(),
 });
 export type DocumentStyle = z.infer<typeof DocumentStyleSchema>;
 
@@ -1358,9 +1449,27 @@ export type DocumentStyle = z.infer<typeof DocumentStyleSchema>;
 export const FieldAlignSchema = z.enum(['left', 'center', 'right']);
 export type FieldAlign = z.infer<typeof FieldAlignSchema>;
 
+/**
+ * One step smaller or larger than the template sets the line. A step, not a
+ * size: the template's proportions hold, so a stepped-up bullet still reads
+ * smaller than a heading.
+ */
+export const FIELD_STEPS = {
+  smaller: { name: 'Smaller', factor: 0.9 },
+  larger: { name: 'Larger', factor: 1.12 },
+} as const;
+export type FieldStepId = keyof typeof FIELD_STEPS;
+export const FieldStepSchema = z.enum(
+  Object.keys(FIELD_STEPS) as [FieldStepId, ...FieldStepId[]],
+);
+
 export const FieldFormatSchema = z.object({
   path: ResumeFieldPathSchema,
   bold: z.boolean().optional(),
+  italic: z.boolean().optional(),
+  underline: z.boolean().optional(),
+  /** One step smaller or larger — see {@link FIELD_STEPS}. */
+  step: FieldStepSchema.optional(),
   align: FieldAlignSchema.optional(),
   ink: InkIdSchema.optional(),
   /** Extra space above this field — the one place a section rule cannot reach. */
@@ -1386,6 +1495,9 @@ export type FieldFormat = z.infer<typeof FieldFormatSchema>;
 export function formatIsEmpty(format: FieldFormat): boolean {
   return (
     format.bold === undefined &&
+    format.italic === undefined &&
+    format.underline === undefined &&
+    format.step === undefined &&
     format.align === undefined &&
     format.ink === undefined &&
     format.href === undefined &&
