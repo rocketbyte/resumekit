@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.2.0...schema-v0.3.0) (2026-12-05)
+
+
+### Features
+
+* about thirty typefaces, sizes by role, and twelve themes ([#19](https://github.com/rocketbyte/resumekit/issues/19)) ([04d5517](https://github.com/rocketbyte/resumekit/commit/04d5517bc0ee1852a3df3e88817f365df08e0d21))
+
 ## [0.2.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.1.0...schema-v0.2.0) (2026-12-05)
 
 
