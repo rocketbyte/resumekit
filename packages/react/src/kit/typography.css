@@ -1,0 +1,86 @@
+/*
+ * The document's typographic presets (`DocumentStyle.tracking`, `leading`,
+ * `headingFont`, `headingCase`, `headingWeight`) and the per-line formats
+ * (`italic`, `underline`, `step`), applied the same way in every template.
+ *
+ * Every document-level rule is keyed on a `data-rk-*` attribute that
+ * `documentStyleAttributes` writes on the template's root ONLY when the
+ * candidate chose that preset, so a document that chose none is drawn by its
+ * template's stylesheet alone. The attribute is doubled in each selector to
+ * outrank a template's own two-class rules: when the candidate has chosen,
+ * their choice is what the page shows.
+ *
+ * Headings are `h1`–`h2` in the editor and `[data-h]` in a picture (static and
+ * PDF), so both are named. The name is level 1; section headings are level 2.
+ */
+
+/* ── Letter spacing: the text, not the headings ───────────────────────────── */
+
+[data-rk-tracking][data-rk-tracking] .tpl-text {
+  letter-spacing: var(--rk-tracking);
+}
+[data-rk-tracking][data-rk-tracking] :is(h1, h2, [data-h]) .tpl-text {
+  letter-spacing: inherit;
+}
+
+/* ── Line height: every block that holds text, and the text in it ─────────── */
+
+[data-rk-leading][data-rk-leading]
+  :where(:has(> .tpl-text)):not(h1, h2, [data-h]),
+[data-rk-leading][data-rk-leading] .tpl-text {
+  line-height: var(--rk-leading);
+}
+[data-rk-leading][data-rk-leading] :is(h1, h2, [data-h]) .tpl-text {
+  line-height: inherit;
+}
+
+/* ── Headings: typeface for the name and sections; case and weight for sections */
+
+[data-rk-heading-font][data-rk-heading-font]
+  :is(h1, h2, [data-h='1'], [data-h='2']) {
+  font-family: var(--rk-heading-font);
+}
+
+[data-rk-heading-weight][data-rk-heading-weight] :is(h2, [data-h='2']) {
+  font-weight: var(--rk-heading-weight);
+}
+
+[data-rk-heading-case='normal'][data-rk-heading-case] :is(h2, [data-h='2']) {
+  text-transform: none;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+}
+[data-rk-heading-case='upper'][data-rk-heading-case] :is(h2, [data-h='2']) {
+  text-transform: uppercase;
+  font-variant-caps: normal;
+  letter-spacing: 0.06em;
+}
+[data-rk-heading-case='smallcaps'][data-rk-heading-case] :is(h2, [data-h='2']) {
+  text-transform: none;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* ── One line: emphasis and a size step ─────────────────────────────────────── */
+
+/*
+ * Bold at zero specificity: most templates draw `.is-bold` themselves, and
+ * theirs wins. This is the floor for the ones that never did, where pressing
+ * Bold used to do nothing.
+ */
+:where(.tpl-text.is-bold) {
+  font-weight: bold;
+}
+.tpl-text.is-italic {
+  font-style: italic;
+}
+.tpl-text.is-underline {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.tpl-text.is-step-smaller {
+  font-size: 0.9em;
+}
+.tpl-text.is-step-larger {
+  font-size: 1.12em;
+}

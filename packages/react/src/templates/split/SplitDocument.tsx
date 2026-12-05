@@ -16,7 +16,10 @@ import { LanguageList } from '../../kit/LanguageList.js';
 import { TagSkillGroup } from '../../kit/TagSkillGroup.js';
 import { nameParts } from '../../kit/textShapes.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -49,6 +52,7 @@ export function SplitDocument({ resume }: SplitDocumentProps) {
     <article
       className="tpl-split"
       style={documentStyle('sp', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >

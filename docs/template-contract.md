@@ -229,6 +229,14 @@ On the template root:
   so that its rails stand in the right margin.
 - **Colours and fonts come from variables** on the root: `--<p>-font`, `--<p>-ink`, `--<p>-scale`,
   `--<p>-accent` and `--<p>-density`, with defaults declared in the stylesheet.
+- **The typographic presets are not the template's.** Letter spacing, line height, the heading
+  typeface, heading case and heading weight (`DocumentStyle.tracking`, `leading`, `headingFont`,
+  `headingCase`, `headingWeight`) and the per-line `italic`, `underline` and `step` are applied by
+  `kit/typography.css`, keyed on `data-rk-*` attributes the generated root carries only when one
+  is chosen. Draw the name with `Heading level={1}` and section headings with level 2 (the kit
+  does), keep text in `.tpl-text` fields, and do not restate those properties with `!important`.
+  A template that sets none of them is unaffected; a candidate who chooses one sees it in every
+  template.
 
 ## What a design asks for and the resume does not hold
 
