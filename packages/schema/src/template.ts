@@ -1053,35 +1053,41 @@ export type ResumeEdits = z.infer<typeof ResumeEditsSchema>;
 export const DOCUMENT_FONTS = {
   helvetica: {
     name: 'Helvetica',
+    category: 'sans',
     supplied: 'TeX Gyre Heros',
     stack:
       "'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
   },
   arial: {
     name: 'Arial',
+    category: 'sans',
     supplied: 'Arimo',
     stack:
       "Arimo, Arial, 'Helvetica Neue', Helvetica, 'Liberation Sans', sans-serif",
   },
   calibri: {
     name: 'Calibri',
+    category: 'sans',
     supplied: 'Carlito',
     stack:
       "Carlito, Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif",
   },
   georgia: {
     name: 'Georgia',
+    category: 'serif',
     supplied: 'Gelasio',
     stack: "Gelasio, Georgia, Cambria, 'Times New Roman', Times, serif",
   },
   garamond: {
     name: 'Garamond',
+    category: 'serif',
     supplied: 'EB Garamond',
     stack:
       "'EB Garamond', Garamond, Baskerville, 'Baskerville Old Face', 'Times New Roman', serif",
   },
   times: {
     name: 'Times',
+    category: 'serif',
     supplied: 'Tinos',
     stack: "Tinos, 'Times New Roman', Times, Georgia, serif",
   },
@@ -1101,29 +1107,157 @@ export const DOCUMENT_FONTS = {
    */
   lato: {
     name: 'Lato',
+    category: 'sans',
     supplied: 'Lato',
     stack: "Lato, 'Segoe UI', Candara, Optima, Calibri, sans-serif",
   },
   condensed: {
     name: 'Roboto Condensed',
+    category: 'sans',
     supplied: 'Roboto Condensed',
     stack:
       "'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue Condensed', 'Liberation Sans Narrow', sans-serif",
   },
   ptserif: {
     name: 'PT Serif',
+    category: 'serif',
     supplied: 'PT Serif',
     stack: "'PT Serif', Charter, Cambria, Georgia, 'Times New Roman', serif",
   },
   bitter: {
     name: 'Bitter',
+    category: 'slab',
     supplied: 'Bitter',
     stack:
       "Bitter, 'Roboto Slab', Rockwell, 'Courier New', Cambria, Georgia, serif",
   },
+  /*
+   * The wider catalog. Popular open faces, so a candidate can find the one they
+   * have in mind rather than the nearest of ten. Each is supplied in the same
+   * four styles, and each stack degrades to its own register.
+   */
+  inter: {
+    name: 'Inter',
+    category: 'sans',
+    supplied: 'Inter',
+    stack: "Inter, 'Helvetica Neue', Arial, sans-serif",
+  },
+  opensans: {
+    name: 'Open Sans',
+    category: 'sans',
+    supplied: 'Open Sans',
+    stack: "'Open Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  montserrat: {
+    name: 'Montserrat',
+    category: 'sans',
+    supplied: 'Montserrat',
+    stack: "Montserrat, 'Century Gothic', Arial, sans-serif",
+  },
+  plexsans: {
+    name: 'IBM Plex Sans',
+    category: 'sans',
+    supplied: 'IBM Plex Sans',
+    stack: "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif",
+  },
+  worksans: {
+    name: 'Work Sans',
+    category: 'sans',
+    supplied: 'Work Sans',
+    stack: "'Work Sans', 'Helvetica Neue', Arial, sans-serif",
+  },
+  nunitosans: {
+    name: 'Nunito Sans',
+    category: 'sans',
+    supplied: 'Nunito Sans',
+    stack: "'Nunito Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  dmsans: {
+    name: 'DM Sans',
+    category: 'sans',
+    supplied: 'DM Sans',
+    stack: "'DM Sans', 'Helvetica Neue', Arial, sans-serif",
+  },
+  firasans: {
+    name: 'Fira Sans',
+    category: 'sans',
+    supplied: 'Fira Sans',
+    stack: "'Fira Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  librefranklin: {
+    name: 'Libre Franklin',
+    category: 'sans',
+    supplied: 'Libre Franklin',
+    stack: "'Libre Franklin', 'Franklin Gothic', Arial, sans-serif",
+  },
+  notosans: {
+    name: 'Noto Sans',
+    category: 'sans',
+    supplied: 'Noto Sans',
+    stack: "'Noto Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  lora: {
+    name: 'Lora',
+    category: 'serif',
+    supplied: 'Lora',
+    stack: "Lora, Georgia, 'Times New Roman', serif",
+  },
+  sourceserif: {
+    name: 'Source Serif',
+    category: 'serif',
+    supplied: 'Source Serif 4',
+    stack: "'Source Serif 4', Georgia, 'Times New Roman', serif",
+  },
+  plexserif: {
+    name: 'IBM Plex Serif',
+    category: 'serif',
+    supplied: 'IBM Plex Serif',
+    stack: "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
+  },
+  spectral: {
+    name: 'Spectral',
+    category: 'serif',
+    supplied: 'Spectral',
+    stack: 'Spectral, Garamond, Georgia, serif',
+  },
+  playfair: {
+    name: 'Playfair Display',
+    category: 'serif',
+    supplied: 'Playfair Display',
+    stack: "'Playfair Display', Didot, Georgia, serif",
+  },
+  /* Template faces that are also worth picking: already shipped for a design. */
+  roboto: {
+    name: 'Roboto',
+    category: 'sans',
+    supplied: 'Roboto',
+    stack: "Roboto, 'Helvetica Neue', Arial, sans-serif",
+  },
+  sourcesans: {
+    name: 'Source Sans',
+    category: 'sans',
+    supplied: 'Source Sans 3',
+    stack: "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+  },
+  raleway: {
+    name: 'Raleway',
+    category: 'sans',
+    supplied: 'Raleway',
+    stack: "Raleway, 'Century Gothic', Arial, sans-serif",
+  },
+  latinmodern: {
+    name: 'Latin Modern (LaTeX)',
+    category: 'serif',
+    supplied: 'Latin Modern Roman',
+    stack: "'Latin Modern Roman', 'Computer Modern', 'Times New Roman', serif",
+  },
 } as const;
 
 export type DocumentFontId = keyof typeof DOCUMENT_FONTS;
+
+/** How a picker groups the typefaces, in the order it shows them. */
+export const FONT_CATEGORIES = ['sans', 'serif', 'slab'] as const;
+export type FontCategory = (typeof FONT_CATEGORIES)[number];
 export const DocumentFontIdSchema = z.enum(
   Object.keys(DOCUMENT_FONTS) as [DocumentFontId, ...DocumentFontId[]],
 );
@@ -1332,6 +1466,28 @@ export const SCALE_MAX = 1.2;
 export const SCALE_STEP = 0.05;
 export const SCALE_DEFAULT = 1;
 
+/**
+ * Sizes for one role of the document — the name, the section headings, the body
+ * text — as a multiplier on what the template (and the overall scale) already
+ * set for that role. Bounded and stepped like the scale, so there is still no
+ * free numeric size; absent means the template's own size for the role.
+ */
+export const ROLE_SIZE_MIN = 0.8;
+export const ROLE_SIZE_MAX = 1.3;
+export const ROLE_SIZE_STEP = 0.05;
+export const ROLE_SIZE_DEFAULT = 1;
+export const DOCUMENT_ROLES = ['name', 'heading', 'body'] as const;
+export type DocumentRole = (typeof DOCUMENT_ROLES)[number];
+
+/** Round a role size onto its step, within its bounds. */
+export function normalizeRoleSize(value: number): number {
+  const stepped = Math.round(value / ROLE_SIZE_STEP) * ROLE_SIZE_STEP;
+  const clamped = Math.min(ROLE_SIZE_MAX, Math.max(ROLE_SIZE_MIN, stepped));
+  return Number(clamped.toFixed(2));
+}
+
+const RoleSizeSchema = z.number().min(ROLE_SIZE_MIN).max(ROLE_SIZE_MAX);
+
 /** Round to the nearest representable scale, clamped to the bounds. */
 export function normalizeScale(value: number): number {
   const stepped = Math.round(value / SCALE_STEP) * SCALE_STEP;
@@ -1442,6 +1598,12 @@ export const DocumentStyleSchema = z.object({
   headingCase: HeadingCaseIdSchema.optional(),
   /** How heavy section headings are — see {@link HEADING_WEIGHTS}. */
   headingWeight: HeadingWeightIdSchema.optional(),
+  /** The name's size, over the template's — see {@link ROLE_SIZE_MIN}. */
+  nameSize: RoleSizeSchema.optional(),
+  /** The section headings' size, over the template's. */
+  headingSize: RoleSizeSchema.optional(),
+  /** The body text's size, over the template's. */
+  bodySize: RoleSizeSchema.optional(),
 });
 export type DocumentStyle = z.infer<typeof DocumentStyleSchema>;
 
@@ -1550,12 +1712,7 @@ export const THEMES = {
   classic: {
     name: 'Classic',
     description: 'Serif and restrained',
-    style: {
-      font: 'times',
-      ink: 'ink',
-      accent: 'ink',
-      density: 'normal',
-    },
+    style: { font: 'times', ink: 'ink', accent: 'ink', density: 'normal' },
   },
   modern: {
     name: 'Modern',
@@ -1570,21 +1727,100 @@ export const THEMES = {
   compact: {
     name: 'Compact',
     description: 'Tight, fits more',
-    style: {
-      font: 'arial',
-      ink: 'ink',
-      accent: 'grey',
-      density: 'tight',
-    },
+    style: { font: 'arial', ink: 'ink', accent: 'grey', density: 'tight' },
   },
   academic: {
     name: 'Academic',
     description: 'Formal and sober',
+    style: { font: 'georgia', ink: 'ink', accent: 'maroon', density: 'normal' },
+  },
+  minimal: {
+    name: 'Minimal',
+    description: 'Quiet, light headings',
     style: {
-      font: 'georgia',
-      ink: 'ink',
-      accent: 'maroon',
+      font: 'inter',
+      ink: 'charcoal',
+      accent: 'grey',
+      density: 'roomy',
+      headingWeight: 'regular',
+    },
+  },
+  corporate: {
+    name: 'Corporate',
+    description: 'Clean and businesslike',
+    style: {
+      font: 'opensans',
+      ink: 'slate',
+      accent: 'cobalt',
       density: 'normal',
+      headingCase: 'upper',
+    },
+  },
+  tech: {
+    name: 'Tech',
+    description: 'Precise and compact',
+    style: {
+      font: 'plexsans',
+      ink: 'charcoal',
+      accent: 'teal',
+      density: 'tight',
+      headingFont: 'plexserif',
+    },
+  },
+  boardroom: {
+    name: 'Boardroom',
+    description: 'Stately small capitals',
+    style: {
+      font: 'garamond',
+      ink: 'ink',
+      accent: 'navy',
+      density: 'normal',
+      headingCase: 'smallcaps',
+    },
+  },
+  editorial: {
+    name: 'Editorial',
+    description: 'Warm magazine serif',
+    style: {
+      font: 'lora',
+      ink: 'brown',
+      accent: 'rust',
+      density: 'normal',
+      headingFont: 'montserrat',
+      headingCase: 'upper',
+    },
+  },
+  creative: {
+    name: 'Creative',
+    description: 'Expressive display headings',
+    style: {
+      font: 'worksans',
+      ink: 'charcoal',
+      accent: 'plum',
+      density: 'roomy',
+      headingFont: 'playfair',
+    },
+  },
+  fresh: {
+    name: 'Fresh',
+    description: 'Friendly and airy',
+    style: {
+      font: 'nunitosans',
+      ink: 'slate',
+      accent: 'forest',
+      density: 'roomy',
+      leading: 'relaxed',
+    },
+  },
+  latex: {
+    name: 'LaTeX',
+    description: 'The look of a typeset paper',
+    style: {
+      font: 'latinmodern',
+      ink: 'ink',
+      accent: 'ink',
+      density: 'normal',
+      headingCase: 'smallcaps',
     },
   },
 } as const satisfies Record<
@@ -1598,21 +1834,44 @@ export const THEMES = {
       ink: InkId;
       accent: InkId;
       density: DensityId;
+      headingFont?: DocumentFontId;
+      headingCase?: HeadingCaseId;
+      headingWeight?: HeadingWeightId;
+      tracking?: LetterSpacingId;
+      leading?: LineHeightId;
     };
   }
 >;
+
+/**
+ * What a theme speaks to. Applying one clears all of these before setting its
+ * own, so a heading case one theme chose does not leak into the next.
+ */
+export const THEME_KEYS = [
+  'font',
+  'ink',
+  'accent',
+  'density',
+  'headingFont',
+  'headingCase',
+  'headingWeight',
+  'tracking',
+  'leading',
+] as const satisfies readonly (keyof DocumentStyle)[];
 
 export type ThemeId = keyof typeof THEMES;
 
 /**
  * Apply a theme, preserving what the theme does not speak to.
  *
- * The size scale survives: it is how a candidate fits their resume on one page,
+ * The size scale and the role sizes survive: they are how a candidate fits their resume on one page,
  * which is a decision about THEIR document rather than about its styling, and
  * silently resetting it would undo work a theme has no opinion about.
  */
 export function applyTheme(style: DocumentStyle, id: ThemeId): DocumentStyle {
-  return { ...style, ...THEMES[id].style };
+  const kept: Record<string, unknown> = { ...style };
+  for (const key of THEME_KEYS) delete kept[key];
+  return { ...kept, ...THEMES[id].style } as DocumentStyle;
 }
 
 /** Extra space above one named section. */

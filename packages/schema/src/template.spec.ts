@@ -12,6 +12,9 @@ import {
   ResumeSectionSpacingSchema,
   THEMES,
   applyTheme,
+  FONT_CATEGORIES,
+  ROLE_SIZE_MAX,
+  normalizeRoleSize,
   spacingFor,
   spaceAtStep,
   spaceSteps,
@@ -510,6 +513,25 @@ describe('document formatting catalogs', () => {
     }
   });
 
+  it('sizes a role within its bounds, on its step', () => {
+    const ok = { font: 'georgia', ink: 'navy', scale: 1 };
+    expect(
+      DocumentStyleSchema.safeParse({ ...ok, nameSize: 1.2, bodySize: 0.9 })
+        .success,
+    ).toBe(true);
+    expect(
+      DocumentStyleSchema.safeParse({ ...ok, headingSize: 2 }).success,
+    ).toBe(false);
+    expect(normalizeRoleSize(1.07)).toBe(1.05);
+    expect(normalizeRoleSize(9)).toBe(ROLE_SIZE_MAX);
+  });
+
+  it('groups every typeface under a category the picker shows', () => {
+    for (const font of Object.values(DOCUMENT_FONTS)) {
+      expect(FONT_CATEGORIES).toContain(font.category);
+    }
+  });
+
   it('offers a scale range that is bounded and centred on the template', () => {
     expect(SCALE_MIN).toBeLessThan(SCALE_DEFAULT);
     expect(SCALE_MAX).toBeGreaterThan(SCALE_DEFAULT);
@@ -856,6 +878,10 @@ describe('document styling — bounded spacing, accent and themes', () => {
     // their document, not about its styling. A theme has no opinion on it.
     const fitted = { ...base, scale: SCALE_MIN };
     expect(applyTheme(fitted, 'compact').scale).toBe(SCALE_MIN);
+    // A theme's heading choices do not leak into the next theme applied.
+    expect(
+      applyTheme(applyTheme(fitted, 'boardroom'), 'modern'),
+    ).not.toHaveProperty('headingCase');
   });
 
   it('draws every theme from the catalogs the controls offer', () => {
