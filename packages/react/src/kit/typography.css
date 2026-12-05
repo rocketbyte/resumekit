@@ -3,6 +3,8 @@
  * `headingFont`, `headingCase`, `headingWeight`) and the per-line formats
  * (`italic`, `underline`, `step`), applied the same way in every template.
  *
+ * The role sizes (`nameSize`, `headingSize`, `bodySize`) are here too.
+ *
  * Every document-level rule is keyed on a `data-rk-*` attribute that
  * `documentStyleAttributes` writes on the template's root ONLY when the
  * candidate chose that preset, so a document that chose none is drawn by its
@@ -78,9 +80,39 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+/*
+ * The step is a factor, so it composes with a role size below instead of being
+ * overwritten by it.
+ */
 .tpl-text.is-step-smaller {
+  --rk-step: 0.9;
   font-size: 0.9em;
 }
 .tpl-text.is-step-larger {
+  --rk-step: 1.12;
   font-size: 1.12em;
+}
+
+/* ── Sizes by role: the name, the section headings, the body ──────────────────
+ *
+ * Each is a factor on the size the template already gives that role, applied
+ * to its fields in `em`, so the template's proportions inside a role hold and
+ * nothing outside the role moves. Later rules carry one more attribute, so a
+ * heading's size outranks the body's when both are chosen.
+ */
+[data-rk-body-size][data-rk-body-size] .tpl-text {
+  font-size: calc(var(--rk-body-size) * var(--rk-step, 1) * 1em);
+}
+[data-rk-body-size][data-rk-body-size] :is(h1, h2, [data-h]) .tpl-text {
+  font-size: calc(var(--rk-step, 1) * 1em);
+}
+[data-rk-heading-size][data-rk-heading-size][data-rk-heading-size]
+  :is(h2, [data-h='2'])
+  .tpl-text {
+  font-size: calc(var(--rk-heading-size) * var(--rk-step, 1) * 1em);
+}
+[data-rk-name-size][data-rk-name-size][data-rk-name-size]
+  :is(h1, [data-h='1'])
+  .tpl-text {
+  font-size: calc(var(--rk-name-size) * var(--rk-step, 1) * 1em);
 }

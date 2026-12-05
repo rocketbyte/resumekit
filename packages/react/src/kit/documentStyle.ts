@@ -54,6 +54,11 @@ export function documentStyle(
           ),
         }
       : {}),
+    ...(style.nameSize ? { '--rk-name-size': String(style.nameSize) } : {}),
+    ...(style.headingSize
+      ? { '--rk-heading-size': String(style.headingSize) }
+      : {}),
+    ...(style.bodySize ? { '--rk-body-size': String(style.bodySize) } : {}),
   } as CSSProperties;
 }
 
@@ -76,5 +81,8 @@ export function documentStyleAttributes(
     ...(style.headingWeight && {
       'data-rk-heading-weight': style.headingWeight,
     }),
+    ...(style.nameSize && { 'data-rk-name-size': '' }),
+    ...(style.headingSize && { 'data-rk-heading-size': '' }),
+    ...(style.bodySize && { 'data-rk-body-size': '' }),
   };
 }

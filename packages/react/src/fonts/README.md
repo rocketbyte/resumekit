@@ -45,6 +45,35 @@ like Merriweather. Do not re-propose it without new numbers.
 italic, and every entry here ships 400, 400 italic, 700 and 700 italic because
 that is what the templates set. Bitter is the same register with real italics.
 
+### The wider catalog
+
+So a candidate can find the face they have in mind, the picker also offers
+popular open families. Each ships the same four styles (400, 400 italic, 700,
+700 italic), from Fontsource's static Latin subsets of the Google Fonts
+releases, under the SIL OFL 1.1 (`licenses/<stem>-OFL.txt`).
+
+| Catalog entry   | Supplied face    | Register             |
+| --------------- | ---------------- | -------------------- |
+| `inter`         | Inter            | neo-grotesque sans   |
+| `opensans`      | Open Sans        | humanist sans        |
+| `montserrat`    | Montserrat       | geometric sans       |
+| `plexsans`      | IBM Plex Sans    | technical sans       |
+| `worksans`      | Work Sans        | grotesque sans       |
+| `nunitosans`    | Nunito Sans      | rounded humanist     |
+| `dmsans`        | DM Sans          | low-contrast sans    |
+| `firasans`      | Fira Sans        | humanist sans        |
+| `librefranklin` | Libre Franklin   | American gothic sans |
+| `notosans`      | Noto Sans        | neutral sans         |
+| `lora`          | Lora             | calligraphic serif   |
+| `sourceserif`   | Source Serif 4   | transitional serif   |
+| `plexserif`     | IBM Plex Serif   | technical serif      |
+| `spectral`      | Spectral         | literary serif       |
+| `playfair`      | Playfair Display | display serif        |
+
+Four template faces are offered too: `roboto`, `sourcesans` (Source Sans 3) and
+`raleway`, which gained their 700 italic from the same source, and `latinmodern`
+(Latin Modern Roman), which already shipped all four.
+
 ### The template faces
 
 Some designs ARE their typeface — a Computer Modern résumé set in Tinos is a

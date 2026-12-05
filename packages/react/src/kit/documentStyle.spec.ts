@@ -35,4 +35,15 @@ describe('the typographic presets on a template root', () => {
       '--rk-heading-weight': '400',
     });
   });
+
+  it('sizes each role only when it was chosen', () => {
+    const style = { ...base, headingSize: 1.15 } as const;
+    expect(documentStyleAttributes(style)).toEqual({
+      'data-rk-heading-size': '',
+    });
+    expect(documentStyle('x', style)).toMatchObject({
+      '--rk-heading-size': '1.15',
+    });
+    expect(documentStyle('x', style)).not.toHaveProperty('--rk-body-size');
+  });
 });
