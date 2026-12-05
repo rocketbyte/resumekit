@@ -1,0 +1,32 @@
+# Offload project manifest: how this project runs on a server.
+#
+# "offload up" runs the template gallery on the server and forwards it to
+# http://localhost:4400 here. Files sync both ways, so an edit to a template, a
+# description or the kit reaches the gallery with hot reload, no rebuild.
+#
+# Each service runs in one of three ways:
+#   script: a command run in a container from "image", with the project
+#           mounted at /workspace, so edits apply without rebuilding
+#   image:  a ready-made image, such as a database
+#   build:  an image built from a Dockerfile
+
+version: 1
+
+services:
+  dev:
+    image: node:22-bookworm # .nvmrc
+    install: pnpm install
+    install_watch: [package.json, pnpm-lock.yaml, pnpm-workspace.yaml]
+    processes:
+      # Every template, live, rendered by the editing kit against the gallery
+      # fixture (packages/react/gallery). Vite pins no host in its config, but
+      # defaults to localhost: Offload reaches a process from outside its
+      # container, so it must listen on every interface.
+      gallery:
+        command: pnpm gallery --host 0.0.0.0
+        ports: ['4400']
+        healthcheck: curl -sf http://127.0.0.1:4400/
+      # Regenerates a template's document from its description on every save
+      # (`pnpm dev`), so editing a description shows in the gallery too.
+      templates:
+        command: pnpm dev
