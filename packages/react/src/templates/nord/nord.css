@@ -1,0 +1,258 @@
+/*
+ * Nord: Scandinavian minimal for startups, product and tech.
+ *
+ * Nothing is drawn but type and one small dot. There are no rules, no fills
+ * and no boxes: the page is ordered by whitespace and by two weights of one
+ * humanist sans, light for what is announced (the name, the headings, the
+ * summary) and regular for what is read. A cool slate-blue is the only colour,
+ * used for the dot that closes each heading and for the organisations.
+ */
+
+.tpl-nord {
+  --tpl-heading-gap: calc(9pt * var(--nd-scale) * var(--nd-density));
+  --tpl-space-unit: calc(2pt * var(--nd-scale) * var(--nd-density));
+  --tpl-space-margin: var(--nd-margin);
+  --tpl-marker: calc(11pt * var(--nd-scale));
+
+  --nd-scale: 1;
+  --nd-ink: #232a33;
+  --nd-font: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --nd-accent: #4a6d8c;
+  --nd-muted: #7b8591;
+  --nd-pale: #a9bccd;
+  --nd-density: 1;
+  --nd-margin: 0.7in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.7in * var(--nd-scale)) var(--nd-margin) 0.7in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--nd-ink);
+  font-family: var(--nd-font);
+  font-size: calc(9.4pt * var(--nd-scale));
+  line-height: 1.6;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-nord__name {
+  margin: 0;
+  font-size: calc(38pt * var(--nd-scale));
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.tpl-nord__headline {
+  margin: calc(6pt * var(--nd-scale)) 0 0;
+  color: var(--nd-accent);
+  font-size: calc(13pt * var(--nd-scale));
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.tpl-nord__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(1pt * var(--nd-scale)) calc(22pt * var(--nd-scale));
+  margin: calc(14pt * var(--nd-scale)) 0 0;
+  color: var(--nd-muted);
+  font-size: calc(8.8pt * var(--nd-scale));
+  letter-spacing: 0.02em;
+}
+
+.tpl-nord__contact-item {
+  margin: 0;
+}
+
+.tpl-nord__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Columns and sections ───────────────────────────────────────────────── */
+
+.tpl-nord__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(166pt * var(--nd-scale));
+  column-gap: calc(34pt * var(--nd-scale));
+}
+
+/* The side column stands against the right edge: its rails go in the right
+   margin. */
+.tpl-nord__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--tpl-space-margin) + 12px);
+
+  color: #3c4550;
+  font-size: calc(8.9pt * var(--nd-scale));
+}
+
+.tpl-nord__section {
+  margin-top: calc(
+    24pt * var(--nd-scale) * var(--nd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-nord__head + .tpl-nord__body .tpl-nord__section:first-child {
+  margin-top: calc(
+    34pt * var(--nd-scale) * var(--nd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-nord__section + .tpl-nord__section {
+  margin-top: calc(
+    24pt * var(--nd-scale) * var(--nd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Lowercase light heading closed by a small drawn dot. */
+.tpl-nord__heading {
+  display: flex;
+  align-items: baseline;
+  gap: calc(2.5pt * var(--nd-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  font-size: calc(16pt * var(--nd-scale));
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+.tpl-nord__heading::after {
+  content: '';
+  flex: none;
+  width: calc(4pt * var(--nd-scale));
+  height: calc(4pt * var(--nd-scale));
+  border-radius: 50%;
+  background: var(--nd-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-nord__side .tpl-nord__heading {
+  font-size: calc(13pt * var(--nd-scale));
+}
+
+.tpl-nord__prose {
+  margin: 0;
+  font-size: calc(11.4pt * var(--nd-scale));
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-nord__entry {
+  margin-top: calc(
+    14pt * var(--nd-scale) * var(--nd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-nord__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-nord__dates {
+  margin: 0;
+  color: var(--nd-muted);
+  font-size: calc(8pt * var(--nd-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tpl-nord__dates:empty {
+  display: none;
+}
+
+.tpl-nord__title {
+  margin: calc(1pt * var(--nd-scale)) 0 0;
+  font-size: calc(11.2pt * var(--nd-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-nord__org {
+  margin: 0;
+  color: var(--nd-accent);
+}
+
+.tpl-nord__where {
+  color: var(--nd-muted);
+}
+
+.tpl-nord .tpl-bullets {
+  margin: calc(5pt * var(--nd-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-nord .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* Room between an entry's bullets only. */
+.tpl-nord__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--nd-scale));
+}
+
+/* A pale dot: drawn, so it extracts nothing. */
+.tpl-nord .tpl-bullet::before {
+  content: '';
+  width: calc(3.4pt * var(--nd-scale));
+  height: calc(3.4pt * var(--nd-scale));
+  margin-top: 0.62em;
+  border-radius: 50%;
+  background: var(--nd-pale);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-nord__side .tpl-bullets {
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-nord {
+  --tpl-skill-grid-label: calc(160pt * var(--nd-scale));
+  --tpl-skill-grid-gutter: calc(8pt * var(--nd-scale));
+  --tpl-skill-grid-column: calc(160pt * var(--nd-scale));
+  --tpl-skill-grid-gap: calc(8pt * var(--nd-scale));
+  --tpl-skill-grid-lead: calc(1pt * var(--nd-scale));
+  --tpl-skill-grid-rhythm: calc(8pt * var(--nd-scale) * var(--nd-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-described-gap: calc(9pt * var(--nd-scale) * var(--nd-density));
+  --tpl-described-lead: calc(1pt * var(--nd-scale));
+  --tpl-language-name: calc(50pt * var(--nd-scale));
+  --tpl-language-gap: calc(6pt * var(--nd-scale));
+  --tpl-language-lead: calc(4pt * var(--nd-scale) * var(--nd-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.94em;
+  --tpl-language-step: calc(5pt * var(--nd-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--nd-scale));
+  --tpl-language-meter-ink: var(--nd-accent);
+}
+
+/* Side skills without markers: the column's whitespace is the list. */
+.tpl-nord .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-nord .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-nord .tpl-skill-grid__label {
+  color: var(--nd-accent);
+  font-size: calc(8pt * var(--nd-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tpl-nord .tpl-described__title {
+  font-weight: 700;
+}

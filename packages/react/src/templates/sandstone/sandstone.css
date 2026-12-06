@@ -1,0 +1,280 @@
+/*
+ * Sandstone: a warm page for HR, education, wellness and hospitality
+ * management.
+ *
+ * The palette is the design: sand, terracotta and a soft brown-black, with a
+ * rounded serif for the name and headings and a quiet sans for everything
+ * read at length. The photo sits in an arched frame — a tall slot with a fully
+ * rounded top — and the initials stand in it when there is no photo.
+ */
+
+.tpl-sandstone {
+  --tpl-heading-gap: calc(7pt * var(--sd-scale) * var(--sd-density));
+  --tpl-space-unit: calc(2pt * var(--sd-scale) * var(--sd-density));
+  --tpl-space-margin: var(--sd-margin);
+  --tpl-marker: calc(10pt * var(--sd-scale));
+
+  --sd-scale: 1;
+  --sd-ink: #2f2622;
+  --sd-font: 'DM Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --sd-serif: 'Lora', 'Georgia', serif;
+  --sd-accent: #b4583a;
+  --sd-sand: #f3ebe0;
+  --sd-clay: #e7d6c3;
+  --sd-muted: #7a6a60;
+  --sd-density: 1;
+  --sd-margin: 0.55in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.5in * var(--sd-scale)) var(--sd-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--sd-ink);
+  font-family: var(--sd-font);
+  font-size: calc(9.4pt * var(--sd-scale));
+  line-height: 1.5;
+}
+
+/* ── Header panel ───────────────────────────────────────────────────────── */
+
+.tpl-sandstone__head {
+  display: flex;
+  align-items: center;
+  gap: calc(22pt * var(--sd-scale));
+  padding: calc(18pt * var(--sd-scale)) calc(22pt * var(--sd-scale));
+  border-radius: calc(4pt * var(--sd-scale));
+  background: var(--sd-sand);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* The arch: a tall slot, its top fully rounded. */
+.tpl-sandstone__avatar {
+  --tpl-avatar-size: calc(86pt * var(--sd-scale));
+  --tpl-avatar-text: calc(26pt * var(--sd-scale));
+
+  flex: none;
+  height: calc(108pt * var(--sd-scale));
+  border: calc(2.5pt * var(--sd-scale)) solid #ffffff;
+  border-radius: calc(43pt * var(--sd-scale)) calc(43pt * var(--sd-scale))
+    calc(4pt * var(--sd-scale)) calc(4pt * var(--sd-scale));
+  background: var(--sd-clay);
+  box-shadow: 0 0 0 0.75pt var(--sd-accent);
+  color: var(--sd-accent);
+  font-family: var(--sd-serif);
+  font-weight: 400;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-sandstone__identity {
+  min-width: 0;
+}
+
+.tpl-sandstone__name {
+  margin: 0;
+  font-family: var(--sd-serif);
+  font-size: calc(29pt * var(--sd-scale));
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.tpl-sandstone__headline {
+  margin: calc(5pt * var(--sd-scale)) 0 0;
+  color: var(--sd-accent);
+  font-size: calc(8.8pt * var(--sd-scale));
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tpl-sandstone__contact {
+  --tpl-contact-icon-ink: var(--sd-accent);
+  --tpl-contact-icon-size: calc(9pt * var(--sd-scale));
+  --tpl-contact-icon-gap: calc(6pt * var(--sd-scale));
+
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: calc(2pt * var(--sd-scale)) calc(18pt * var(--sd-scale));
+  margin: calc(10pt * var(--sd-scale)) 0 0;
+  font-size: calc(9pt * var(--sd-scale));
+}
+
+.tpl-sandstone__contact-item {
+  margin: 0;
+}
+
+.tpl-sandstone__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-sandstone__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(176pt * var(--sd-scale));
+  column-gap: calc(26pt * var(--sd-scale));
+}
+
+/* The side column stands against the right edge: its rails go in the right
+   margin. */
+.tpl-sandstone__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--tpl-space-margin) + 12px);
+}
+
+.tpl-sandstone__section {
+  margin-top: calc(
+    16pt * var(--sd-scale) * var(--sd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-sandstone__head + .tpl-sandstone__section {
+  margin-top: calc(
+    18pt * var(--sd-scale) * var(--sd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-sandstone__section + .tpl-sandstone__section {
+  margin-top: calc(
+    16pt * var(--sd-scale) * var(--sd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Italic serif over a short stroke of terracotta. */
+.tpl-sandstone__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  padding-bottom: calc(5pt * var(--sd-scale));
+  background: linear-gradient(var(--sd-accent), var(--sd-accent)) left bottom /
+    calc(24pt * var(--sd-scale)) calc(1.6pt * var(--sd-scale)) no-repeat;
+  font-family: var(--sd-serif);
+  font-size: calc(15pt * var(--sd-scale));
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-sandstone__side .tpl-sandstone__heading {
+  font-size: calc(13pt * var(--sd-scale));
+}
+
+.tpl-sandstone__prose {
+  margin: 0;
+  font-family: var(--sd-serif);
+  font-size: calc(10.6pt * var(--sd-scale));
+  line-height: 1.55;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-sandstone__entry {
+  margin-top: calc(
+    11pt * var(--sd-scale) * var(--sd-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-sandstone__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-sandstone__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--sd-scale));
+}
+
+.tpl-sandstone__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--sd-serif);
+  font-size: calc(11.4pt * var(--sd-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-sandstone__dates {
+  flex: none;
+  margin: 0;
+  color: var(--sd-muted);
+  font-size: calc(8.4pt * var(--sd-scale));
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.tpl-sandstone__org {
+  margin: 0;
+  color: var(--sd-accent);
+  font-weight: 400;
+}
+
+.tpl-sandstone .tpl-bullets {
+  margin: calc(4pt * var(--sd-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-sandstone .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-sandstone .tpl-bullet + .tpl-bullet {
+  margin-top: calc(1.5pt * var(--sd-scale));
+}
+
+/* A small terracotta dot: drawn, so it extracts nothing. */
+.tpl-sandstone .tpl-bullet::before {
+  content: '';
+  width: calc(4pt * var(--sd-scale));
+  height: calc(4pt * var(--sd-scale));
+  margin-top: calc(5pt * var(--sd-scale));
+  border-radius: 50%;
+  background: var(--sd-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-sandstone {
+  --tpl-skill-grid-label: calc(150pt * var(--sd-scale));
+  --tpl-skill-grid-gutter: calc(8pt * var(--sd-scale));
+  --tpl-skill-grid-column: calc(150pt * var(--sd-scale));
+  --tpl-skill-grid-gap: calc(8pt * var(--sd-scale));
+  --tpl-skill-grid-lead: calc(1pt * var(--sd-scale));
+  --tpl-skill-grid-rhythm: calc(6pt * var(--sd-scale) * var(--sd-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--sd-accent);
+  --tpl-described-gap: calc(8pt * var(--sd-scale) * var(--sd-density));
+  --tpl-described-lead: calc(1pt * var(--sd-scale));
+  --tpl-language-name: calc(58pt * var(--sd-scale));
+  --tpl-language-gap: calc(6pt * var(--sd-scale));
+  --tpl-language-lead: calc(4pt * var(--sd-scale) * var(--sd-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.92em;
+  --tpl-language-step: calc(6pt * var(--sd-scale));
+  --tpl-language-step-gap: calc(2pt * var(--sd-scale));
+  --tpl-language-meter-ink: var(--sd-accent);
+}
+
+.tpl-sandstone .tpl-skill-grid__label {
+  font-size: calc(8pt * var(--sd-scale));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tpl-sandstone .tpl-described__title {
+  font-family: var(--sd-serif);
+  font-weight: 700;
+}
+
+.tpl-sandstone__side .tpl-bullets {
+  margin-top: 0;
+}

@@ -1,6 +1,6 @@
 {
   "name": "@resumekit/schema",
-  "version": "0.1.0",
+  "version": "0.7.1",
   "description": "Zod schemas for a structured resume, the resumekit template catalog, and the presentation overlay a candidate's edits are recorded in.",
   "keywords": [
     "resume",

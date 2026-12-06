@@ -14,6 +14,7 @@ import {
   type ResumeObject,
 } from './resume.js';
 import { LocaleSchema } from './locale.js';
+import { PhotoSourceSchema } from './photo.js';
 
 /**
  * Resume templates — the renderers that turn a {@link ResumeObject} into a
@@ -529,6 +530,233 @@ export const TEMPLATES = {
       'Entry markers are drawn shapes with no text of their own to extract',
       'No tables, images, or icon fonts carrying meaning',
       'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  ledger: {
+    name: 'Ledger',
+    description:
+      'A dense single column for finance, banking and consulting: the name ' +
+      'over a heavy double rule, every heading reversed out of a solid navy ' +
+      'bar, and entries in two tight lines with the dates and places flush ' +
+      'right.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Headings are real text on a printed band, not images',
+      'Each entry extracts as the organisation, its place, the role and its dates',
+      'Bullets are drawn squares with no text of their own to extract',
+      'No tables, images, or icon fonts carrying meaning',
+    ],
+  },
+  terminal: {
+    name: 'Terminal',
+    description:
+      'One column for software engineers: the name in a monospace face after ' +
+      'a drawn prompt, the contact details in a tinted code block, lowercase ' +
+      'green headings closed by a dashed rule, each role ending with its stack, ' +
+      'and skills as code chips grouped by category.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The prompt, cursor, chevrons and bullets are drawn shapes with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Each role lists the technologies it used as plain keywords',
+      'No tables, images, or icon fonts carrying meaning',
+    ],
+  },
+  poster: {
+    name: 'Poster',
+    description:
+      'A bold page for marketing and creative roles: the name set huge in two ' +
+      'lines, the surname in orange, beside a round photo; a wide main column ' +
+      'and a narrow side column, with heavy lowercase headings closed by a ' +
+      'square of the accent and skills as solid pills.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'The name is one field, split into two lines by style alone, and extracts as typed',
+      'The heading squares, accent bar and bullet dashes are drawn shapes with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  tiles: {
+    name: 'Tiles',
+    description:
+      'A card-built page for product, UX and project roles: a rounded indigo ' +
+      'banner with the photo and the contact details as pills, then every ' +
+      'role, degree, skill group and achievement on a soft card of its own, ' +
+      'each role closing with the tools it used.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'Cards are backgrounds on whole entries, never boxes text is placed inside, and never split by a page break',
+      'Each role lists the tools it used as plain keywords',
+      'The banner and cards are forced to print, so white-on-indigo never vanishes',
+    ],
+  },
+  regent: {
+    name: 'Regent',
+    description:
+      'A centred, formal page for law, hospitality and executive support: a ' +
+      'monogram in a fine double ring over the name in spaced capitals, ' +
+      'headings centred between hairlines, a centred italic summary and ' +
+      'entries set as four corners in a classic serif.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The monogram is decoration with no text of its own to extract',
+      'Contact details in one centred line of plain text; the diamonds between them are drawn',
+      'Each entry extracts as the role, its dates, the organisation and its place',
+      'No tables, images, or icon fonts carrying meaning',
+    ],
+  },
+  gazette: {
+    name: 'Gazette',
+    description:
+      'A front page for journalism, writing and communications: the name as a ' +
+      'masthead between a thick and a thin rule, a dateline bar, a drop-capped ' +
+      'summary as the lede, and justified serif columns parted by a column ' +
+      'rule, each role set like a headline over an italic byline.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the wide column first, so extracted text gives the summary and work history before the rest',
+      'The drop cap is the summary’s own first letter, styled, so the summary extracts whole',
+      'Rules are borders and bullets are drawn squares, with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  sandstone: {
+    name: 'Sandstone',
+    description:
+      'A warm page for HR, education and wellness roles: a sand-coloured panel ' +
+      'with the photo in an arched frame beside the name in a soft serif and a ' +
+      'terracotta headline, the summary full width beneath it, and italic ' +
+      'serif headings over a short terracotta stroke.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the summary and the main column first, so extracted text gives the work history before the skills',
+      'The header panel is a background, not a box the text is placed inside',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'The initials are decoration with no text of their own to extract',
+    ],
+  },
+  clinic: {
+    name: 'Clinic',
+    description:
+      'A calm single column for healthcare, nursing and allied health: the ' +
+      'name beside a rounded tinted card of contact details, headings as teal ' +
+      'pills trailing a hairline, and licences and certifications brought up ' +
+      'under the summary as outlined badges with a drawn check.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Certifications are plain list items; the badge outline and the check are drawn',
+      'Contact details as plain text lines; the icons are decoration',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  'index-grid': {
+    name: 'Index',
+    description:
+      'A Swiss grid for architecture, design and engineering: one narrow ' +
+      'column and one wide, kept throughout — a red square beside the name, ' +
+      'every heading hung in the narrow column level with its section, and a ' +
+      'heavy black rule opening each section, in a single grotesque.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column of content, read top to bottom; each heading is written before its section and only drawn beside it',
+      'The red square and the rules are drawn, with no text of their own to extract',
+      'Each entry extracts as the role, its dates, then the organisation and its place',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  facet: {
+    name: 'Facet',
+    description:
+      'A sharp single column for sales and business development: navy and ' +
+      'gold facets in the top corner, the name in condensed capitals, slanted ' +
+      'tab headings and date tags, and key achievements brought up under the ' +
+      'summary as a two-up grid of wins.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom; the wins are written in order and only drawn two to a row',
+      'The facets, tabs and wedges are drawn shapes; every word stays upright and extracts as written',
+      'Each entry extracts as the role, its dates, then the organisation and its place',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  nord: {
+    name: 'Nord',
+    description:
+      'Scandinavian minimal for startups, product and tech: a large light ' +
+      'name, lowercase light headings closed by a small dot, no rules or ' +
+      'fills anywhere, and a main column beside a quieter narrow one — ordered ' +
+      'by whitespace alone.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'Headings are the section names in plain text, lowercased only by style; the dot after each is drawn',
+      'Each entry extracts as its dates, the role, then the organisation and its place',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  atelier: {
+    name: 'Atelier',
+    description:
+      'An editorial page for fashion, interiors and creative direction: the ' +
+      'name running up a blush spine at the left in spaced serif capitals, ' +
+      'an italic headline opening the wide column, italic serif roles over ' +
+      'tracked organisations, and rose hairlines.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'One column of content; the name is ordinary text, written first, and set vertically by style alone',
+      'Each entry extracts as the role, its dates, then the organisation and its place',
+      'The spine band, hairlines and bullets are drawn, with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  blueprint: {
+    name: 'Blueprint',
+    description:
+      'A technical page for engineering, construction and operations: the ' +
+      'header as a drawing’s title block — a blueprint-blue panel ruled with ' +
+      'a fine grid and divided into cells — headings carrying a ticked ' +
+      'dimension line, and each role’s tools as a spec line under it.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'The title block’s grid and cell rules are backgrounds and borders, not a table',
+      'A role’s tools are one plain line under its bullets',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  ribbon: {
+    name: 'Ribbon',
+    description:
+      'A lively single column for events, hospitality and marketing: the ' +
+      'photo in a plum ring beside the name in a slab serif, every heading a ' +
+      'plum ribbon running in from the edge of the paper to a swallowtail ' +
+      'notch, and bullets cut as tiny bookmarks.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The ribbons are the headings’ own backgrounds; their words sit on them as plain text',
+      'Bullets are drawn shapes with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
     ],
   },
 } as const;
@@ -1053,35 +1281,41 @@ export type ResumeEdits = z.infer<typeof ResumeEditsSchema>;
 export const DOCUMENT_FONTS = {
   helvetica: {
     name: 'Helvetica',
+    category: 'sans',
     supplied: 'TeX Gyre Heros',
     stack:
       "'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
   },
   arial: {
     name: 'Arial',
+    category: 'sans',
     supplied: 'Arimo',
     stack:
       "Arimo, Arial, 'Helvetica Neue', Helvetica, 'Liberation Sans', sans-serif",
   },
   calibri: {
     name: 'Calibri',
+    category: 'sans',
     supplied: 'Carlito',
     stack:
       "Carlito, Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif",
   },
   georgia: {
     name: 'Georgia',
+    category: 'serif',
     supplied: 'Gelasio',
     stack: "Gelasio, Georgia, Cambria, 'Times New Roman', Times, serif",
   },
   garamond: {
     name: 'Garamond',
+    category: 'serif',
     supplied: 'EB Garamond',
     stack:
       "'EB Garamond', Garamond, Baskerville, 'Baskerville Old Face', 'Times New Roman', serif",
   },
   times: {
     name: 'Times',
+    category: 'serif',
     supplied: 'Tinos',
     stack: "Tinos, 'Times New Roman', Times, Georgia, serif",
   },
@@ -1101,29 +1335,157 @@ export const DOCUMENT_FONTS = {
    */
   lato: {
     name: 'Lato',
+    category: 'sans',
     supplied: 'Lato',
     stack: "Lato, 'Segoe UI', Candara, Optima, Calibri, sans-serif",
   },
   condensed: {
     name: 'Roboto Condensed',
+    category: 'sans',
     supplied: 'Roboto Condensed',
     stack:
       "'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue Condensed', 'Liberation Sans Narrow', sans-serif",
   },
   ptserif: {
     name: 'PT Serif',
+    category: 'serif',
     supplied: 'PT Serif',
     stack: "'PT Serif', Charter, Cambria, Georgia, 'Times New Roman', serif",
   },
   bitter: {
     name: 'Bitter',
+    category: 'slab',
     supplied: 'Bitter',
     stack:
       "Bitter, 'Roboto Slab', Rockwell, 'Courier New', Cambria, Georgia, serif",
   },
+  /*
+   * The wider catalog. Popular open faces, so a candidate can find the one they
+   * have in mind rather than the nearest of ten. Each is supplied in the same
+   * four styles, and each stack degrades to its own register.
+   */
+  inter: {
+    name: 'Inter',
+    category: 'sans',
+    supplied: 'Inter',
+    stack: "Inter, 'Helvetica Neue', Arial, sans-serif",
+  },
+  opensans: {
+    name: 'Open Sans',
+    category: 'sans',
+    supplied: 'Open Sans',
+    stack: "'Open Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  montserrat: {
+    name: 'Montserrat',
+    category: 'sans',
+    supplied: 'Montserrat',
+    stack: "Montserrat, 'Century Gothic', Arial, sans-serif",
+  },
+  plexsans: {
+    name: 'IBM Plex Sans',
+    category: 'sans',
+    supplied: 'IBM Plex Sans',
+    stack: "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif",
+  },
+  worksans: {
+    name: 'Work Sans',
+    category: 'sans',
+    supplied: 'Work Sans',
+    stack: "'Work Sans', 'Helvetica Neue', Arial, sans-serif",
+  },
+  nunitosans: {
+    name: 'Nunito Sans',
+    category: 'sans',
+    supplied: 'Nunito Sans',
+    stack: "'Nunito Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  dmsans: {
+    name: 'DM Sans',
+    category: 'sans',
+    supplied: 'DM Sans',
+    stack: "'DM Sans', 'Helvetica Neue', Arial, sans-serif",
+  },
+  firasans: {
+    name: 'Fira Sans',
+    category: 'sans',
+    supplied: 'Fira Sans',
+    stack: "'Fira Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  librefranklin: {
+    name: 'Libre Franklin',
+    category: 'sans',
+    supplied: 'Libre Franklin',
+    stack: "'Libre Franklin', 'Franklin Gothic', Arial, sans-serif",
+  },
+  notosans: {
+    name: 'Noto Sans',
+    category: 'sans',
+    supplied: 'Noto Sans',
+    stack: "'Noto Sans', 'Segoe UI', Arial, sans-serif",
+  },
+  lora: {
+    name: 'Lora',
+    category: 'serif',
+    supplied: 'Lora',
+    stack: "Lora, Georgia, 'Times New Roman', serif",
+  },
+  sourceserif: {
+    name: 'Source Serif',
+    category: 'serif',
+    supplied: 'Source Serif 4',
+    stack: "'Source Serif 4', Georgia, 'Times New Roman', serif",
+  },
+  plexserif: {
+    name: 'IBM Plex Serif',
+    category: 'serif',
+    supplied: 'IBM Plex Serif',
+    stack: "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
+  },
+  spectral: {
+    name: 'Spectral',
+    category: 'serif',
+    supplied: 'Spectral',
+    stack: 'Spectral, Garamond, Georgia, serif',
+  },
+  playfair: {
+    name: 'Playfair Display',
+    category: 'serif',
+    supplied: 'Playfair Display',
+    stack: "'Playfair Display', Didot, Georgia, serif",
+  },
+  /* Template faces that are also worth picking: already shipped for a design. */
+  roboto: {
+    name: 'Roboto',
+    category: 'sans',
+    supplied: 'Roboto',
+    stack: "Roboto, 'Helvetica Neue', Arial, sans-serif",
+  },
+  sourcesans: {
+    name: 'Source Sans',
+    category: 'sans',
+    supplied: 'Source Sans 3',
+    stack: "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+  },
+  raleway: {
+    name: 'Raleway',
+    category: 'sans',
+    supplied: 'Raleway',
+    stack: "Raleway, 'Century Gothic', Arial, sans-serif",
+  },
+  latinmodern: {
+    name: 'Latin Modern (LaTeX)',
+    category: 'serif',
+    supplied: 'Latin Modern Roman',
+    stack: "'Latin Modern Roman', 'Computer Modern', 'Times New Roman', serif",
+  },
 } as const;
 
 export type DocumentFontId = keyof typeof DOCUMENT_FONTS;
+
+/** How a picker groups the typefaces, in the order it shows them. */
+export const FONT_CATEGORIES = ['sans', 'serif', 'slab'] as const;
+export type FontCategory = (typeof FONT_CATEGORIES)[number];
 export const DocumentFontIdSchema = z.enum(
   Object.keys(DOCUMENT_FONTS) as [DocumentFontId, ...DocumentFontId[]],
 );
@@ -1142,6 +1504,21 @@ export const INK_COLORS = {
   maroon: { name: 'Maroon', hex: '#6b2434' },
   forest: { name: 'Forest', hex: '#1f4433' },
   grey: { name: 'Grey', hex: '#5a5a5a' },
+  /*
+   * The wider palette. Same rule as the first six: every ink holds at least
+   * 4.5:1 against white (WCAG AA for body text; these all clear 8:1), so a
+   * document set in any of them stays readable on paper, in greyscale and in
+   * an ATS preview. `template.spec.ts` asserts the contrast, so a lighter ink
+   * cannot be added.
+   */
+  charcoal: { name: 'Charcoal', hex: '#2e3236' },
+  cobalt: { name: 'Cobalt', hex: '#1d4a91' },
+  indigo: { name: 'Indigo', hex: '#2f3878' },
+  teal: { name: 'Teal', hex: '#0f5257' },
+  olive: { name: 'Olive', hex: '#404a1c' },
+  plum: { name: 'Plum', hex: '#4e2a5a' },
+  rust: { name: 'Rust', hex: '#7c3416' },
+  brown: { name: 'Brown', hex: '#57382a' },
 } as const;
 
 export type InkId = keyof typeof INK_COLORS;
@@ -1317,6 +1694,28 @@ export const SCALE_MAX = 1.2;
 export const SCALE_STEP = 0.05;
 export const SCALE_DEFAULT = 1;
 
+/**
+ * Sizes for one role of the document — the name, the section headings, the body
+ * text — as a multiplier on what the template (and the overall scale) already
+ * set for that role. Bounded and stepped like the scale, so there is still no
+ * free numeric size; absent means the template's own size for the role.
+ */
+export const ROLE_SIZE_MIN = 0.8;
+export const ROLE_SIZE_MAX = 1.3;
+export const ROLE_SIZE_STEP = 0.05;
+export const ROLE_SIZE_DEFAULT = 1;
+export const DOCUMENT_ROLES = ['name', 'heading', 'body'] as const;
+export type DocumentRole = (typeof DOCUMENT_ROLES)[number];
+
+/** Round a role size onto its step, within its bounds. */
+export function normalizeRoleSize(value: number): number {
+  const stepped = Math.round(value / ROLE_SIZE_STEP) * ROLE_SIZE_STEP;
+  const clamped = Math.min(ROLE_SIZE_MAX, Math.max(ROLE_SIZE_MIN, stepped));
+  return Number(clamped.toFixed(2));
+}
+
+const RoleSizeSchema = z.number().min(ROLE_SIZE_MIN).max(ROLE_SIZE_MAX);
+
 /** Round to the nearest representable scale, clamped to the bounds. */
 export function normalizeScale(value: number): number {
   const stepped = Math.round(value / SCALE_STEP) * SCALE_STEP;
@@ -1324,6 +1723,67 @@ export function normalizeScale(value: number): number {
   // Steps of 0.05 are not exact in binary; two decimals is the domain's precision.
   return Number(clamped.toFixed(2));
 }
+
+/**
+ * How far apart the letters of the document's text sit — an override of the
+ * template's tracking, chosen from presets, never a free number.
+ *
+ * Absent means the template's own tracking, which is what every stored
+ * document has. Headings keep the template's tracking either way: it is part of
+ * how a heading is drawn (an uppercase rule is tracked open on purpose), and
+ * {@link HEADING_CASES} owns it when the candidate changes the heading's case.
+ */
+export const LETTER_SPACINGS = {
+  tight: { name: 'Tight', em: -0.01 },
+  wide: { name: 'Wide', em: 0.02 },
+} as const;
+export type LetterSpacingId = keyof typeof LETTER_SPACINGS;
+export const LetterSpacingIdSchema = z.enum(
+  Object.keys(LETTER_SPACINGS) as [LetterSpacingId, ...LetterSpacingId[]],
+);
+
+/**
+ * The distance between lines of the document's text, as a unitless line height
+ * from presets. Absent means the template's own leading. Headings keep theirs.
+ */
+export const LINE_HEIGHTS = {
+  compact: { name: 'Compact', value: 1.15 },
+  relaxed: { name: 'Relaxed', value: 1.4 },
+  airy: { name: 'Airy', value: 1.55 },
+} as const;
+export type LineHeightId = keyof typeof LINE_HEIGHTS;
+export const LineHeightIdSchema = z.enum(
+  Object.keys(LINE_HEIGHTS) as [LineHeightId, ...LineHeightId[]],
+);
+
+/**
+ * How section headings are cased. A presentation of the heading, never its
+ * text: the stored heading is unchanged, so copy-out and ATS extraction read
+ * what the candidate wrote. Absent means the template's own casing.
+ */
+export const HEADING_CASES = {
+  normal: { name: 'As written' },
+  upper: { name: 'Uppercase' },
+  smallcaps: { name: 'Small caps' },
+} as const;
+export type HeadingCaseId = keyof typeof HEADING_CASES;
+export const HeadingCaseIdSchema = z.enum(
+  Object.keys(HEADING_CASES) as [HeadingCaseId, ...HeadingCaseId[]],
+);
+
+/**
+ * How heavy section headings are. Two weights, because every font in
+ * {@link DOCUMENT_FONTS} ships both, so no choice falls back to a synthesised
+ * weight. Absent means the template's own weight.
+ */
+export const HEADING_WEIGHTS = {
+  regular: { name: 'Regular', weight: 400 },
+  bold: { name: 'Bold', weight: 700 },
+} as const;
+export type HeadingWeightId = keyof typeof HEADING_WEIGHTS;
+export const HeadingWeightIdSchema = z.enum(
+  Object.keys(HEADING_WEIGHTS) as [HeadingWeightId, ...HeadingWeightId[]],
+);
 
 /**
  * How the whole document is set. Absent means the template's own defaults — a
@@ -1351,6 +1811,27 @@ export const DocumentStyleSchema = z.object({
   accent: InkIdSchema.optional(),
   /** Absent means the template's own rhythm — see {@link DENSITIES}. */
   density: DensityIdSchema.optional(),
+  /*
+   * The typographic controls a word processor offers, each as a preset over
+   * the template rather than a free value, and each absent unless chosen — so
+   * a document that sets none renders exactly as the template defines it.
+   */
+  /** Letter spacing of the text — see {@link LETTER_SPACINGS}. */
+  tracking: LetterSpacingIdSchema.optional(),
+  /** Line height of the text — see {@link LINE_HEIGHTS}. */
+  leading: LineHeightIdSchema.optional(),
+  /** The typeface of the name and section headings, from the same vetted set. */
+  headingFont: DocumentFontIdSchema.optional(),
+  /** How section headings are cased — see {@link HEADING_CASES}. */
+  headingCase: HeadingCaseIdSchema.optional(),
+  /** How heavy section headings are — see {@link HEADING_WEIGHTS}. */
+  headingWeight: HeadingWeightIdSchema.optional(),
+  /** The name's size, over the template's — see {@link ROLE_SIZE_MIN}. */
+  nameSize: RoleSizeSchema.optional(),
+  /** The section headings' size, over the template's. */
+  headingSize: RoleSizeSchema.optional(),
+  /** The body text's size, over the template's. */
+  bodySize: RoleSizeSchema.optional(),
 });
 export type DocumentStyle = z.infer<typeof DocumentStyleSchema>;
 
@@ -1358,9 +1839,27 @@ export type DocumentStyle = z.infer<typeof DocumentStyleSchema>;
 export const FieldAlignSchema = z.enum(['left', 'center', 'right']);
 export type FieldAlign = z.infer<typeof FieldAlignSchema>;
 
+/**
+ * One step smaller or larger than the template sets the line. A step, not a
+ * size: the template's proportions hold, so a stepped-up bullet still reads
+ * smaller than a heading.
+ */
+export const FIELD_STEPS = {
+  smaller: { name: 'Smaller', factor: 0.9 },
+  larger: { name: 'Larger', factor: 1.12 },
+} as const;
+export type FieldStepId = keyof typeof FIELD_STEPS;
+export const FieldStepSchema = z.enum(
+  Object.keys(FIELD_STEPS) as [FieldStepId, ...FieldStepId[]],
+);
+
 export const FieldFormatSchema = z.object({
   path: ResumeFieldPathSchema,
   bold: z.boolean().optional(),
+  italic: z.boolean().optional(),
+  underline: z.boolean().optional(),
+  /** One step smaller or larger — see {@link FIELD_STEPS}. */
+  step: FieldStepSchema.optional(),
   align: FieldAlignSchema.optional(),
   ink: InkIdSchema.optional(),
   /** Extra space above this field — the one place a section rule cannot reach. */
@@ -1386,6 +1885,9 @@ export type FieldFormat = z.infer<typeof FieldFormatSchema>;
 export function formatIsEmpty(format: FieldFormat): boolean {
   return (
     format.bold === undefined &&
+    format.italic === undefined &&
+    format.underline === undefined &&
+    format.step === undefined &&
     format.align === undefined &&
     format.ink === undefined &&
     format.href === undefined &&
@@ -1438,12 +1940,7 @@ export const THEMES = {
   classic: {
     name: 'Classic',
     description: 'Serif and restrained',
-    style: {
-      font: 'times',
-      ink: 'ink',
-      accent: 'ink',
-      density: 'normal',
-    },
+    style: { font: 'times', ink: 'ink', accent: 'ink', density: 'normal' },
   },
   modern: {
     name: 'Modern',
@@ -1458,21 +1955,100 @@ export const THEMES = {
   compact: {
     name: 'Compact',
     description: 'Tight, fits more',
-    style: {
-      font: 'arial',
-      ink: 'ink',
-      accent: 'grey',
-      density: 'tight',
-    },
+    style: { font: 'arial', ink: 'ink', accent: 'grey', density: 'tight' },
   },
   academic: {
     name: 'Academic',
     description: 'Formal and sober',
+    style: { font: 'georgia', ink: 'ink', accent: 'maroon', density: 'normal' },
+  },
+  minimal: {
+    name: 'Minimal',
+    description: 'Quiet, light headings',
     style: {
-      font: 'georgia',
-      ink: 'ink',
-      accent: 'maroon',
+      font: 'inter',
+      ink: 'charcoal',
+      accent: 'grey',
+      density: 'roomy',
+      headingWeight: 'regular',
+    },
+  },
+  corporate: {
+    name: 'Corporate',
+    description: 'Clean and businesslike',
+    style: {
+      font: 'opensans',
+      ink: 'slate',
+      accent: 'cobalt',
       density: 'normal',
+      headingCase: 'upper',
+    },
+  },
+  tech: {
+    name: 'Tech',
+    description: 'Precise and compact',
+    style: {
+      font: 'plexsans',
+      ink: 'charcoal',
+      accent: 'teal',
+      density: 'tight',
+      headingFont: 'plexserif',
+    },
+  },
+  boardroom: {
+    name: 'Boardroom',
+    description: 'Stately small capitals',
+    style: {
+      font: 'garamond',
+      ink: 'ink',
+      accent: 'navy',
+      density: 'normal',
+      headingCase: 'smallcaps',
+    },
+  },
+  editorial: {
+    name: 'Editorial',
+    description: 'Warm magazine serif',
+    style: {
+      font: 'lora',
+      ink: 'brown',
+      accent: 'rust',
+      density: 'normal',
+      headingFont: 'montserrat',
+      headingCase: 'upper',
+    },
+  },
+  creative: {
+    name: 'Creative',
+    description: 'Expressive display headings',
+    style: {
+      font: 'worksans',
+      ink: 'charcoal',
+      accent: 'plum',
+      density: 'roomy',
+      headingFont: 'playfair',
+    },
+  },
+  fresh: {
+    name: 'Fresh',
+    description: 'Friendly and airy',
+    style: {
+      font: 'nunitosans',
+      ink: 'slate',
+      accent: 'forest',
+      density: 'roomy',
+      leading: 'relaxed',
+    },
+  },
+  latex: {
+    name: 'LaTeX',
+    description: 'The look of a typeset paper',
+    style: {
+      font: 'latinmodern',
+      ink: 'ink',
+      accent: 'ink',
+      density: 'normal',
+      headingCase: 'smallcaps',
     },
   },
 } as const satisfies Record<
@@ -1486,21 +2062,44 @@ export const THEMES = {
       ink: InkId;
       accent: InkId;
       density: DensityId;
+      headingFont?: DocumentFontId;
+      headingCase?: HeadingCaseId;
+      headingWeight?: HeadingWeightId;
+      tracking?: LetterSpacingId;
+      leading?: LineHeightId;
     };
   }
 >;
+
+/**
+ * What a theme speaks to. Applying one clears all of these before setting its
+ * own, so a heading case one theme chose does not leak into the next.
+ */
+export const THEME_KEYS = [
+  'font',
+  'ink',
+  'accent',
+  'density',
+  'headingFont',
+  'headingCase',
+  'headingWeight',
+  'tracking',
+  'leading',
+] as const satisfies readonly (keyof DocumentStyle)[];
 
 export type ThemeId = keyof typeof THEMES;
 
 /**
  * Apply a theme, preserving what the theme does not speak to.
  *
- * The size scale survives: it is how a candidate fits their resume on one page,
+ * The size scale and the role sizes survive: they are how a candidate fits their resume on one page,
  * which is a decision about THEIR document rather than about its styling, and
  * silently resetting it would undo work a theme has no opinion about.
  */
 export function applyTheme(style: DocumentStyle, id: ThemeId): DocumentStyle {
-  return { ...style, ...THEMES[id].style };
+  const kept: Record<string, unknown> = { ...style };
+  for (const key of THEME_KEYS) delete kept[key];
+  return { ...kept, ...THEMES[id].style } as DocumentStyle;
 }
 
 /** Extra space above one named section. */
@@ -1563,6 +2162,8 @@ export const ResumePresentationSchema = z.object({
   section_spacing: ResumeSectionSpacingSchema.optional(),
   /** The language the document prints in. Absent means English. */
   language: LocaleSchema.optional(),
+  /** The candidate's photo, by address (`photo.ts`). Absent draws the initials. */
+  photo: PhotoSourceSchema.optional(),
   updated_at: z.string(),
 });
 export type ResumePresentation = z.infer<typeof ResumePresentationSchema>;
@@ -1575,6 +2176,7 @@ export const PutPresentationRequestSchema = z.object({
   formats: ResumeFormatsSchema.optional(),
   section_spacing: ResumeSectionSpacingSchema.optional(),
   language: LocaleSchema.optional(),
+  photo: PhotoSourceSchema.optional(),
 });
 export type PutPresentationRequest = z.infer<
   typeof PutPresentationRequestSchema

@@ -1,5 +1,10 @@
 import type { CSSProperties } from 'react';
-import { INK_COLORS, type FieldAlign, type InkId } from '@resumekit/schema';
+import {
+  INK_COLORS,
+  type FieldAlign,
+  type FieldStepId,
+  type InkId,
+} from '@resumekit/schema';
 
 /**
  * The formatting a node may carry.
@@ -11,6 +16,10 @@ import { INK_COLORS, type FieldAlign, type InkId } from '@resumekit/schema';
  */
 export interface FieldFormatting {
   bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  /** One step smaller or larger than the template sets the line. */
+  step?: FieldStepId;
   align?: FieldAlign;
   ink?: InkId;
   /*
@@ -37,6 +46,9 @@ export function formatClass(format: FieldFormatting, base: string): string {
   return [
     base,
     format.bold ? 'is-bold' : '',
+    format.italic ? 'is-italic' : '',
+    format.underline ? 'is-underline' : '',
+    format.step ? `is-step-${format.step}` : '',
     format.align ? `is-${format.align}` : '',
   ]
     .filter(Boolean)

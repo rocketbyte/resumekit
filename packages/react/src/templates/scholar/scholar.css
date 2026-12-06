@@ -221,7 +221,7 @@
 .tpl-scholar {
   --tpl-skill-grid-label: var(--sc-label);
   --tpl-skill-grid-gutter: var(--sc-gutter);
-  --tpl-skill-grid-column: calc(112pt * var(--sc-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--sc-scale));
   --tpl-skill-grid-gap: calc(10pt * var(--sc-scale));
   --tpl-skill-grid-lead: 0px;
   --tpl-skill-grid-rhythm: calc(2pt * var(--sc-scale));
@@ -273,7 +273,10 @@
 
 @media print {
   .tpl-scholar {
-    width: auto;
+    /* No `width: auto`: the paginator measures this page in a window wider
+       than the paper, where an auto width wraps fewer lines than it prints,
+       and every page break it planned landed in the wrong place. The paper
+       is 8.5in with no margins, so the screen width is the printed width. */
     margin: 0;
   }
 }

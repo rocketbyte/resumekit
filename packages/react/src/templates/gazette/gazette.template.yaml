@@ -1,0 +1,96 @@
+# Gazette: a front page for journalism, writing, communications and PR. A
+# masthead with the name in heavy display type between a thick and a thin
+# rule, the headline as an italic tagline, a dateline bar of contact details,
+# then two justified serif columns: the lede (the summary, with
+# a drop cap) and the work history in the wide column, everything else in the
+# narrow one. Headings are kickers under a black rule; each role is set like a
+# headline over an italic byline.
+id: gazette
+component: Gazette
+prefix: tpl-gazette
+styleKey: gz
+
+layout:
+  - stack:
+      - name
+      - headline
+      - contact: [location, phone, email]
+        links: true
+        class: dateline
+    tag: header
+    class: head
+    block: true
+  - row:
+      - stack:
+          - { section: summary, paragraph: lede }
+          - experience
+          - custom
+        class: main
+      - stack:
+          - education
+          - { section: skills, groups: grid }
+          - { section: achievements, title: keyAchievements }
+          - { section: certifications, as: bullets, split: true }
+          - courses
+          - languages
+          - { section: passions, title: interests }
+        class: side
+    class: body
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: story, block: true }
+    children:
+      - tag: p
+        class: dates
+        children:
+          - { field: start }
+          - { text: ' – ' }
+          - { field: end }
+      - { tag: p, class: title, children: [{ field: title }] }
+      - tag: p
+        class: byline
+        children:
+          - { field: company }
+          - { separator: ' — ', between: [company, location] }
+          - { field: location, optional: true }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: brief, block: true }
+    children:
+      - tag: p
+        class: brief-title
+        children:
+          - { field: degree, optional: true }
+          - { word: degreeField, between: [degree, field] }
+          - { field: field, optional: true }
+      - tag: p
+        class: byline
+        children:
+          - { field: school }
+          - { separator: ' — ', between: [school, location] }
+          - { field: location, optional: true }
+      - tag: p
+        class: dates
+        children:
+          - { field: start, optional: true }
+          - { separator: ' – ', between: [start, end] }
+          - { field: end, optional: true }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: story, block: true }
+    children:
+      - { tag: p, class: dates, children: [{ field: detail, optional: true }] }
+      - {
+          tag: p,
+          class: title,
+          children: [{ field: title, placeholder: heading }],
+        }
+      - { bullets: bullets }

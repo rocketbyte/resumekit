@@ -20,7 +20,14 @@ layout:
       - stack:
           - { section: achievements, kit: [tpl-described--marked] }
           - custom
-          - { section: skills, groups: tags }
+          - section: skills
+            groups: bullets
+            wrapper:
+              {
+                tag: div,
+                kit: [tpl-keywords, tpl-keywords--boxed],
+                split: true,
+              }
           - courses
           - {
               section: certifications,

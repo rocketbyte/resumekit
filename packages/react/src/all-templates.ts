@@ -33,6 +33,20 @@ import { HipsterDocument } from './templates/hipster/HipsterDocument.js';
 import { ScholarDocument } from './templates/scholar/ScholarDocument.js';
 import { PortraitDocument } from './templates/portrait/PortraitDocument.js';
 import { CurveDocument } from './templates/curve/CurveDocument.js';
+import { LedgerDocument } from './templates/ledger/LedgerDocument.js';
+import { TerminalDocument } from './templates/terminal/TerminalDocument.js';
+import { PosterDocument } from './templates/poster/PosterDocument.js';
+import { TilesDocument } from './templates/tiles/TilesDocument.js';
+import { RegentDocument } from './templates/regent/RegentDocument.js';
+import { GazetteDocument } from './templates/gazette/GazetteDocument.js';
+import { SandstoneDocument } from './templates/sandstone/SandstoneDocument.js';
+import { ClinicDocument } from './templates/clinic/ClinicDocument.js';
+import { IndexGridDocument } from './templates/index-grid/IndexGridDocument.js';
+import { FacetDocument } from './templates/facet/FacetDocument.js';
+import { NordDocument } from './templates/nord/NordDocument.js';
+import { AtelierDocument } from './templates/atelier/AtelierDocument.js';
+import { BlueprintDocument } from './templates/blueprint/BlueprintDocument.js';
+import { RibbonDocument } from './templates/ribbon/RibbonDocument.js';
 
 registerTemplates({
   harvard: HarvardDocument,
@@ -62,4 +76,18 @@ registerTemplates({
   scholar: ScholarDocument,
   portrait: PortraitDocument,
   curve: CurveDocument,
+  ledger: LedgerDocument,
+  terminal: TerminalDocument,
+  poster: PosterDocument,
+  tiles: TilesDocument,
+  regent: RegentDocument,
+  gazette: GazetteDocument,
+  sandstone: SandstoneDocument,
+  clinic: ClinicDocument,
+  'index-grid': IndexGridDocument,
+  facet: FacetDocument,
+  nord: NordDocument,
+  atelier: AtelierDocument,
+  blueprint: BlueprintDocument,
+  ribbon: RibbonDocument,
 });

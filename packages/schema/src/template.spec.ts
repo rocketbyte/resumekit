@@ -12,6 +12,9 @@ import {
   ResumeSectionSpacingSchema,
   THEMES,
   applyTheme,
+  FONT_CATEGORIES,
+  ROLE_SIZE_MAX,
+  normalizeRoleSize,
   spacingFor,
   spaceAtStep,
   spaceSteps,
@@ -477,6 +480,58 @@ describe('document formatting catalogs', () => {
     expect(luminance).toBeLessThan(0.55);
   });
 
+  it.each(inkIds)('%s holds WCAG AA contrast against white', (id) => {
+    const channel = (i: number) => {
+      const c = parseInt(INK_COLORS[id].hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+    expect(1.05 / (lum + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('accepts the typographic presets and refuses anything outside them', () => {
+    const ok = { font: 'georgia', ink: 'navy', scale: 1 };
+    const styled = {
+      ...ok,
+      tracking: 'wide',
+      leading: 'relaxed',
+      headingFont: 'lato',
+      headingCase: 'smallcaps',
+      headingWeight: 'bold',
+    };
+    expect(DocumentStyleSchema.parse(styled)).toEqual(styled);
+    for (const [field, value] of [
+      ['tracking', '0.3em'],
+      ['leading', 2],
+      ['headingFont', 'comic-sans'],
+      ['headingCase', 'lowercase'],
+      ['headingWeight', 900],
+    ] as const) {
+      expect(
+        DocumentStyleSchema.safeParse({ ...ok, [field]: value }).success,
+      ).toBe(false);
+    }
+  });
+
+  it('sizes a role within its bounds, on its step', () => {
+    const ok = { font: 'georgia', ink: 'navy', scale: 1 };
+    expect(
+      DocumentStyleSchema.safeParse({ ...ok, nameSize: 1.2, bodySize: 0.9 })
+        .success,
+    ).toBe(true);
+    expect(
+      DocumentStyleSchema.safeParse({ ...ok, headingSize: 2 }).success,
+    ).toBe(false);
+    expect(normalizeRoleSize(1.07)).toBe(1.05);
+    expect(normalizeRoleSize(9)).toBe(ROLE_SIZE_MAX);
+  });
+
+  it('groups every typeface under a category the picker shows', () => {
+    for (const font of Object.values(DOCUMENT_FONTS)) {
+      expect(FONT_CATEGORIES).toContain(font.category);
+    }
+  });
+
   it('offers a scale range that is bounded and centred on the template', () => {
     expect(SCALE_MIN).toBeLessThan(SCALE_DEFAULT);
     expect(SCALE_MAX).toBeGreaterThan(SCALE_DEFAULT);
@@ -514,6 +569,18 @@ describe('per-field formatting', () => {
         { path: 'summary', bold: true },
         { path: 'summary', align: 'center' },
       ]).success,
+    ).toBe(false);
+  });
+
+  it('stores italic, underline and a size step, and nothing outside the steps', () => {
+    expect(
+      ResumeFormatsSchema.safeParse([
+        { path: 'summary', italic: true, underline: true, step: 'larger' },
+      ]).success,
+    ).toBe(true);
+    expect(
+      ResumeFormatsSchema.safeParse([{ path: 'summary', step: 'huge' }])
+        .success,
     ).toBe(false);
   });
 
@@ -811,6 +878,10 @@ describe('document styling — bounded spacing, accent and themes', () => {
     // their document, not about its styling. A theme has no opinion on it.
     const fitted = { ...base, scale: SCALE_MIN };
     expect(applyTheme(fitted, 'compact').scale).toBe(SCALE_MIN);
+    // A theme's heading choices do not leak into the next theme applied.
+    expect(
+      applyTheme(applyTheme(fitted, 'boardroom'), 'modern'),
+    ).not.toHaveProperty('headingCase');
   });
 
   it('draws every theme from the catalogs the controls offer', () => {

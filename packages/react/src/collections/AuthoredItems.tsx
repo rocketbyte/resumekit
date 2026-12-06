@@ -133,6 +133,9 @@ function AuthoredItem<T>({
        * field, this overlay acts on the entry, and neither has to win.
        */
       onClick: () => select(id),
+      /* And when the keyboard arrives — Tab into a field of another entry
+         moves the entry's tools with it, as a click there would. */
+      onFocus: () => select(id),
       ...(gap ? space.rootProps : {}),
       /*
        * Merged rather than spread over: the sortable transform and the recorded

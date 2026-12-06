@@ -14,9 +14,12 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { BulletSkillGroup } from '../../kit/BulletSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -49,6 +52,7 @@ export function CreativeDocument({ resume }: CreativeDocumentProps) {
     <article
       className="tpl-creative"
       style={documentStyle('cr', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >
@@ -70,18 +74,20 @@ export function CreativeDocument({ resume }: CreativeDocumentProps) {
 
           {(contact.length > 0 || resume.links.length > 0 || authoring) && (
             <p className="tpl-creative__contact tpl-contact-icons">
-              {contact.map(({ field, path, value, placeholder }) => (
-                <span
-                  key={path}
-                  className={`tpl-creative__contact-item tpl-contact--${field}`}
-                >
-                  <EditableText
-                    path={path}
-                    value={value}
-                    placeholder={placeholder}
-                  />
-                </span>
-              ))}
+              {contact
+                .filter(({ field }) => ['phone', 'email'].includes(field))
+                .map(({ field, path, value, placeholder }) => (
+                  <span
+                    key={path}
+                    className={`tpl-creative__contact-item tpl-contact--${field}`}
+                  >
+                    <EditableText
+                      path={path}
+                      value={value}
+                      placeholder={placeholder}
+                    />
+                  </span>
+                ))}
               <Collection
                 section="links"
                 items={resume.links}
@@ -101,11 +107,25 @@ export function CreativeDocument({ resume }: CreativeDocumentProps) {
                   </span>
                 )}
               </Collection>
+              {contact
+                .filter(({ field }) => ['location'].includes(field))
+                .map(({ field, path, value, placeholder }) => (
+                  <span
+                    key={path}
+                    className={`tpl-creative__contact-item tpl-contact--${field}`}
+                  >
+                    <EditableText
+                      path={path}
+                      value={value}
+                      placeholder={placeholder}
+                    />
+                  </span>
+                ))}
             </p>
           )}
         </div>
 
-        <InitialsAvatar name={resume.name} className="tpl-creative__avatar" />
+        <Avatar name={resume.name} className="tpl-creative__avatar" />
       </header>
 
       <div className="tpl-creative__body" data-layout="row">

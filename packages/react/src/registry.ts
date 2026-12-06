@@ -137,6 +137,56 @@ const LOADERS: Record<TemplateId, () => Promise<DocumentComponent>> = {
     ),
   curve: () =>
     import('./templates/curve/CurveDocument.js').then((m) => m.CurveDocument),
+  ledger: () =>
+    import('./templates/ledger/LedgerDocument.js').then(
+      (m) => m.LedgerDocument,
+    ),
+  terminal: () =>
+    import('./templates/terminal/TerminalDocument.js').then(
+      (m) => m.TerminalDocument,
+    ),
+  poster: () =>
+    import('./templates/poster/PosterDocument.js').then(
+      (m) => m.PosterDocument,
+    ),
+  tiles: () =>
+    import('./templates/tiles/TilesDocument.js').then((m) => m.TilesDocument),
+  regent: () =>
+    import('./templates/regent/RegentDocument.js').then(
+      (m) => m.RegentDocument,
+    ),
+  gazette: () =>
+    import('./templates/gazette/GazetteDocument.js').then(
+      (m) => m.GazetteDocument,
+    ),
+  sandstone: () =>
+    import('./templates/sandstone/SandstoneDocument.js').then(
+      (m) => m.SandstoneDocument,
+    ),
+  clinic: () =>
+    import('./templates/clinic/ClinicDocument.js').then(
+      (m) => m.ClinicDocument,
+    ),
+  'index-grid': () =>
+    import('./templates/index-grid/IndexGridDocument.js').then(
+      (m) => m.IndexGridDocument,
+    ),
+  facet: () =>
+    import('./templates/facet/FacetDocument.js').then((m) => m.FacetDocument),
+  nord: () =>
+    import('./templates/nord/NordDocument.js').then((m) => m.NordDocument),
+  atelier: () =>
+    import('./templates/atelier/AtelierDocument.js').then(
+      (m) => m.AtelierDocument,
+    ),
+  blueprint: () =>
+    import('./templates/blueprint/BlueprintDocument.js').then(
+      (m) => m.BlueprintDocument,
+    ),
+  ribbon: () =>
+    import('./templates/ribbon/RibbonDocument.js').then(
+      (m) => m.RibbonDocument,
+    ),
 };
 
 const loaded = new Map<TemplateId, DocumentComponent>();

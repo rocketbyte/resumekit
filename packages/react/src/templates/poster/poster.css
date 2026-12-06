@@ -1,0 +1,310 @@
+/*
+ * Poster: a bold page for marketing, advertising and creative roles.
+ *
+ * The name is the poster. It is set in heavy Montserrat at more than four
+ * times the body size, broken into two lines — the given name in ink, the
+ * surname in the accent — and the rest of the page is kept plain beneath it:
+ * a wide main column, a narrow side column, and headings in heavy lowercase
+ * closed by a small square of the accent, drawn rather than typed.
+ */
+
+.tpl-poster {
+  --tpl-heading-gap: calc(7pt * var(--ps-scale) * var(--ps-density));
+  --tpl-space-unit: calc(2pt * var(--ps-scale) * var(--ps-density));
+  --tpl-space-margin: var(--ps-margin);
+  --tpl-marker: calc(10pt * var(--ps-scale));
+
+  --ps-scale: 1;
+  --ps-ink: #16161d;
+  --ps-font: 'Work Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ps-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --ps-accent: #e4572e;
+  --ps-muted: #6b6b76;
+  --ps-density: 1;
+  --ps-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--ps-scale)) var(--ps-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: calc(9.5pt * var(--ps-scale));
+  line-height: 1.45;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-poster__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(20pt * var(--ps-scale));
+  padding-bottom: calc(18pt * var(--ps-scale));
+  border-bottom: calc(1.5pt * var(--ps-scale)) solid var(--ps-ink);
+}
+
+.tpl-poster__identity {
+  min-width: 0;
+}
+
+.tpl-poster__name {
+  margin: 0;
+  font-family: var(--ps-display);
+  font-size: calc(46pt * var(--ps-scale));
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+/* Two lines from one field: a flex column drops the typed space between the
+   spans from the layout while it stays in the text, so the name still
+   extracts as "Isabella Watson". */
+.tpl-poster__name > .tpl-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.tpl-poster__name-last {
+  color: var(--ps-accent);
+}
+
+/* A short bar of the accent over the headline: the poster's one rule. */
+.tpl-poster__headline {
+  margin: calc(14pt * var(--ps-scale)) 0 0;
+  padding-top: calc(9pt * var(--ps-scale));
+  background: linear-gradient(var(--ps-accent), var(--ps-accent)) left top /
+    calc(40pt * var(--ps-scale)) calc(4pt * var(--ps-scale)) no-repeat;
+  font-family: var(--ps-display);
+  font-size: calc(10pt * var(--ps-scale));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-poster__reach {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(10pt * var(--ps-scale));
+  max-width: 40%;
+}
+
+.tpl-poster__avatar {
+  --tpl-avatar-size: calc(84pt * var(--ps-scale));
+  --tpl-avatar-text: calc(28pt * var(--ps-scale));
+
+  border: calc(3pt * var(--ps-scale)) solid var(--ps-accent);
+  border-radius: 50%;
+  background: #fdeee9;
+  color: var(--ps-accent);
+  font-family: var(--ps-display);
+  font-weight: 700;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-poster__contact {
+  --tpl-contact-icon-ink: var(--ps-accent);
+  --tpl-contact-icon-size: calc(9pt * var(--ps-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--ps-scale));
+
+  margin: 0;
+  font-size: calc(9pt * var(--ps-scale));
+  line-height: 1.55;
+  text-align: right;
+}
+
+.tpl-poster__contact-item {
+  margin: 0;
+}
+
+.tpl-poster__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+
+.tpl-poster__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(178pt * var(--ps-scale));
+  column-gap: calc(28pt * var(--ps-scale));
+}
+
+/* The side column stands against the right edge: its rails go in the right
+   margin. */
+.tpl-poster__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--tpl-space-margin) + 12px);
+}
+
+.tpl-poster__section {
+  margin-top: calc(
+    17pt * var(--ps-scale) * var(--ps-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-poster__section + .tpl-poster__section {
+  margin-top: calc(
+    17pt * var(--ps-scale) * var(--ps-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Heavy lowercase, closed by a square of the accent — a full stop drawn. */
+.tpl-poster__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  font-family: var(--ps-display);
+  font-size: calc(17pt * var(--ps-scale));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: lowercase;
+}
+
+.tpl-poster__heading::after {
+  content: '';
+  display: inline-block;
+  width: 0.24em;
+  height: 0.24em;
+  margin-left: 0.08em;
+  background: var(--ps-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-poster__side .tpl-poster__heading {
+  font-size: calc(13.5pt * var(--ps-scale));
+}
+
+.tpl-poster__prose {
+  margin: 0;
+  font-size: calc(10.2pt * var(--ps-scale));
+  line-height: 1.5;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-poster__entry {
+  margin-top: calc(
+    11pt * var(--ps-scale) * var(--ps-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-poster__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+/* The dates first, small and tracked, as a poster prints its date line. */
+.tpl-poster__when {
+  margin: 0;
+  color: var(--ps-muted);
+  font-family: var(--ps-display);
+  font-size: calc(7.6pt * var(--ps-scale));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tpl-poster__title {
+  margin: calc(1pt * var(--ps-scale)) 0 0;
+  font-family: var(--ps-display);
+  font-size: calc(11.5pt * var(--ps-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-poster__org {
+  margin: calc(1pt * var(--ps-scale)) 0 0;
+  color: var(--ps-accent);
+  font-weight: 700;
+}
+
+.tpl-poster .tpl-bullets {
+  margin: calc(4pt * var(--ps-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-poster .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-poster .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--ps-scale));
+}
+
+/* A short dash of ink: drawn, so it extracts nothing. */
+.tpl-poster .tpl-bullet::before {
+  content: '';
+  width: calc(5pt * var(--ps-scale));
+  height: calc(1.6pt * var(--ps-scale));
+  margin-top: calc(6pt * var(--ps-scale));
+  background: var(--ps-ink);
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-poster {
+  --tpl-skill-tags-label-ink: var(--ps-muted);
+  --tpl-skill-tags-label-size: calc(7.6pt * var(--ps-scale));
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-gap: calc(4pt * var(--ps-scale));
+  --tpl-skill-tags-rhythm: calc(9pt * var(--ps-scale) * var(--ps-density));
+  --tpl-keyword-gap: calc(4pt * var(--ps-scale));
+  --tpl-keyword-span: calc(4pt * var(--ps-scale));
+  --tpl-described-gap: calc(8pt * var(--ps-scale) * var(--ps-density));
+  --tpl-described-lead: calc(1pt * var(--ps-scale));
+  --tpl-language-name: calc(62pt * var(--ps-scale));
+  --tpl-language-gap: calc(6pt * var(--ps-scale));
+  --tpl-language-lead: calc(4pt * var(--ps-scale) * var(--ps-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.9em;
+  --tpl-language-step: calc(6pt * var(--ps-scale));
+  --tpl-language-step-gap: calc(2pt * var(--ps-scale));
+  --tpl-language-meter-ink: var(--ps-accent);
+}
+
+.tpl-poster .tpl-skill-tags__label {
+  font-family: var(--ps-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Skills as solid ink pills, the accent kept for the name and headings. */
+.tpl-poster .tpl-keywords--tags .tpl-bullets .tpl-bullet {
+  display: block;
+  padding: calc(1.5pt * var(--ps-scale)) calc(7pt * var(--ps-scale));
+  border: 0;
+  border-radius: calc(20pt * var(--ps-scale));
+  background: var(--ps-ink);
+  color: #ffffff;
+  font-size: calc(8.6pt * var(--ps-scale));
+  font-weight: 400;
+  line-height: 1.45;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-poster .tpl-keywords--tags .tpl-bullet + .tpl-bullet {
+  margin-top: 0;
+}
+
+.tpl-poster .tpl-keywords--tags .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-poster .tpl-described__title {
+  font-family: var(--ps-display);
+  font-weight: 700;
+}
+
+.tpl-poster__side .tpl-bullets {
+  margin-top: 0;
+}

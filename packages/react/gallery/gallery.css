@@ -64,3 +64,17 @@ body {
   color: #334;
   cursor: pointer;
 }
+.g__events {
+  margin: 12px 0 0;
+  padding: 8px;
+  list-style: none;
+  font:
+    11px/1.45 ui-monospace,
+    monospace;
+  color: #445;
+  background: #f6f8fb;
+  border-radius: 6px;
+  max-height: 260px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,6 @@
 {
   "name": "@resumekit/react",
-  "version": "0.1.0",
+  "version": "0.7.1",
   "description": "Editable, print-accurate resume templates for React: paginated documents, an in-place editing kit and the typefaces they are set in. Each template loads, with its stylesheet, on first use.",
   "keywords": [
     "resume",

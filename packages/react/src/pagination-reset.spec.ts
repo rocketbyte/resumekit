@@ -7,10 +7,11 @@ import { describe, expect, it } from 'vitest';
  * Every property a pagination pass WRITES, the next pass CLEARS.
  *
  * The bug this exists to stop shipped in exported PDFs. Printing writes
- * `break-before` and `padding-top` as well as `margin-top`, and only the margin
- * was reset — so the second pass measured a document still carrying the first
- * pass's page breaks. Under `emulatedMediaType: print` the renderer's layout is
- * genuinely fragmented, so those breaks move the rects the plan is built from:
+ * `break-before` (and, until it became a margin, `padding-top`) as well as
+ * `margin-top`, and only the margin was reset — so the second pass measured a
+ * document still carrying the first pass's page breaks. Under
+ * `emulatedMediaType: print` the renderer's layout is genuinely fragmented,
+ * so those breaks move the rects the plan is built from:
  * it read a heading already at the top of page two, decided what followed no
  * longer fitted, and broke again. Every pass added one break, and several run.
  *
@@ -46,7 +47,6 @@ describe('a pagination pass measures a document it has not already moved', () =>
     // vacuously, and the invariant would be unprotected rather than satisfied.
     expect(written).toContain('marginTop');
     expect(written).toContain('breakBefore');
-    expect(written).toContain('paddingTop');
   });
 
   it('clears every one of them before measuring again', () => {

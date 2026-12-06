@@ -7,3 +7,6 @@ test-output
 *.tgz
 .DS_Store
 vite.config.*.timestamp*
+
+# Offload: local state for `offload up` (offload.yml is committed)
+.offload/

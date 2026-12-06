@@ -392,8 +392,7 @@
   padding-left: calc(3pt * var(--pt-scale));
 }
 
-.tpl-portrait__aside .tpl-portrait__language .tpl-language__level,
-.tpl-portrait__aside .tpl-portrait__language .tpl-language__choice {
+.tpl-portrait__aside .tpl-portrait__language .tpl-language__level {
   grid-column: 2;
   justify-self: end;
   color: var(--pt-grey);

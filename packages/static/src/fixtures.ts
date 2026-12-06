@@ -36,7 +36,7 @@ export const FULL = {
       start: '2020-01',
       end: 'Present',
       bullets: ['Built it.'],
-      tech: [],
+      tech: ['Python', 'Postgres'],
     },
   ],
   education: [

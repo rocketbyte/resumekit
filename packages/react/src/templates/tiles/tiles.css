@@ -1,0 +1,325 @@
+/*
+ * Tiles: a card-built page for product, UX and project roles.
+ *
+ * Every ENTRY is a card — a role, a degree, a skill group, an achievement, the
+ * summary — and the section headings sit outside the cards as small indigo
+ * labels. Cards are drawn on blocks the paginator moves whole, never on a
+ * section, so a card is never cut by a page break and never stretched across
+ * one. The banner at the top is one such block, kept on the first page.
+ */
+
+.tpl-tiles {
+  --tpl-heading-gap: calc(6pt * var(--ti-scale) * var(--ti-density));
+  --tpl-space-unit: calc(2pt * var(--ti-scale) * var(--ti-density));
+  --tpl-space-margin: var(--ti-margin);
+  --tpl-marker: calc(10pt * var(--ti-scale));
+
+  --ti-scale: 1;
+  --ti-ink: #1e1b3a;
+  --ti-font: 'Nunito Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ti-accent: #4f46e5;
+  --ti-muted: #63637a;
+  --ti-card: #f5f6fe;
+  --ti-edge: #e3e5fa;
+  --ti-radius: calc(8pt * var(--ti-scale));
+  --ti-pad: calc(9pt * var(--ti-scale));
+  --ti-density: 1;
+  --ti-margin: 0.5in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.5in * var(--ti-scale)) var(--ti-margin) 0.5in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--ti-ink);
+  font-family: var(--ti-font);
+  font-size: calc(9.3pt * var(--ti-scale));
+  line-height: 1.42;
+}
+
+/* ── Banner ─────────────────────────────────────────────────────────────── */
+
+.tpl-tiles__head {
+  display: flex;
+  align-items: center;
+  gap: calc(16pt * var(--ti-scale));
+  padding: calc(16pt * var(--ti-scale)) calc(18pt * var(--ti-scale));
+  border-radius: calc(12pt * var(--ti-scale));
+  background: var(--ti-accent);
+  color: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-tiles__avatar {
+  --tpl-avatar-size: calc(72pt * var(--ti-scale));
+  --tpl-avatar-text: calc(24pt * var(--ti-scale));
+
+  flex: none;
+  border: calc(3pt * var(--ti-scale)) solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tpl-tiles__identity {
+  min-width: 0;
+}
+
+.tpl-tiles__name {
+  margin: 0;
+  font-size: calc(24pt * var(--ti-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tpl-tiles__headline {
+  margin: calc(2pt * var(--ti-scale)) 0 0;
+  font-size: calc(11pt * var(--ti-scale));
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* The contact details as pills on the banner. */
+.tpl-tiles__contact {
+  --tpl-contact-icon-ink: #ffffff;
+  --tpl-contact-icon-size: calc(8.5pt * var(--ti-scale));
+  --tpl-contact-icon-gap: calc(4pt * var(--ti-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4pt * var(--ti-scale));
+  margin: calc(9pt * var(--ti-scale)) 0 0;
+  font-size: calc(8.6pt * var(--ti-scale));
+}
+
+.tpl-tiles__contact-item {
+  padding: calc(2pt * var(--ti-scale)) calc(8pt * var(--ti-scale));
+  border-radius: calc(20pt * var(--ti-scale));
+  background: rgb(255 255 255 / 16%);
+}
+
+.tpl-tiles__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+
+.tpl-tiles__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(190pt * var(--ti-scale));
+  column-gap: calc(14pt * var(--ti-scale));
+}
+
+/* The side column stands against the right edge: its rails go in the right
+   margin. */
+.tpl-tiles__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--tpl-space-margin) + 12px);
+}
+
+.tpl-tiles__section {
+  margin-top: calc(
+    14pt * var(--ti-scale) * var(--ti-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-tiles__section + .tpl-tiles__section {
+  margin-top: calc(
+    14pt * var(--ti-scale) * var(--ti-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* A small indigo label with a dot, outside the cards it heads. */
+.tpl-tiles__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(6pt * var(--ti-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--ti-accent);
+  font-size: calc(8.6pt * var(--ti-scale));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-tiles__heading::before {
+  content: '';
+  flex: none;
+  width: calc(6pt * var(--ti-scale));
+  height: calc(6pt * var(--ti-scale));
+  border-radius: 50%;
+  background: currentcolor;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+
+.tpl-tiles__card,
+.tpl-tiles__prose,
+.tpl-tiles .tpl-described__entry,
+.tpl-tiles .tpl-skill-tags__group {
+  padding: var(--ti-pad) calc(var(--ti-pad) + 1pt);
+  border: 0.75pt solid var(--ti-edge);
+  border-radius: var(--ti-radius);
+  background: var(--ti-card);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-tiles__prose {
+  margin: 0;
+}
+
+.tpl-tiles__card {
+  margin-top: calc(
+    7pt * var(--ti-scale) * var(--ti-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-tiles__card:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-tiles__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(10pt * var(--ti-scale));
+}
+
+.tpl-tiles__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.6pt * var(--ti-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* The dates as a small tinted pill. */
+.tpl-tiles__when {
+  flex: none;
+  margin: 0;
+  padding: 0 calc(7pt * var(--ti-scale));
+  border-radius: calc(20pt * var(--ti-scale));
+  background: #e4e2fd;
+  color: var(--ti-accent);
+  font-size: calc(8pt * var(--ti-scale));
+  font-weight: 700;
+  line-height: 1.75;
+  white-space: nowrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-tiles__when:empty {
+  display: none;
+}
+
+.tpl-tiles__org {
+  margin: calc(1pt * var(--ti-scale)) 0 0;
+  color: var(--ti-accent);
+  font-weight: 700;
+}
+
+.tpl-tiles__where {
+  color: var(--ti-muted);
+  font-weight: 700;
+}
+
+.tpl-tiles .tpl-bullets {
+  margin: calc(4pt * var(--ti-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-tiles .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-tiles .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--ti-scale));
+}
+
+/* A small ring: drawn, so it extracts nothing. */
+.tpl-tiles .tpl-bullet::before {
+  content: '';
+  width: calc(3.5pt * var(--ti-scale));
+  height: calc(3.5pt * var(--ti-scale));
+  margin-top: calc(4.4pt * var(--ti-scale));
+  border: calc(1.2pt * var(--ti-scale)) solid var(--ti-accent);
+  border-radius: 50%;
+}
+
+/* The role's tools, on a hairline at the foot of its card. */
+.tpl-tiles__tools {
+  margin: calc(6pt * var(--ti-scale)) 0 0;
+  padding-top: calc(5pt * var(--ti-scale));
+  border-top: 0.75pt dashed var(--ti-edge);
+  color: var(--ti-muted);
+  font-size: calc(8.4pt * var(--ti-scale));
+  font-weight: 700;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-tiles {
+  --tpl-skill-tags-label-ink: var(--ti-ink);
+  --tpl-skill-tags-label-size: calc(9pt * var(--ti-scale));
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-gap: calc(5pt * var(--ti-scale));
+  --tpl-skill-tags-rhythm: calc(6pt * var(--ti-scale) * var(--ti-density));
+  --tpl-keyword-gap: calc(3.5pt * var(--ti-scale));
+  --tpl-keyword-span: calc(3.5pt * var(--ti-scale));
+  --tpl-described-gap: calc(6pt * var(--ti-scale) * var(--ti-density));
+  --tpl-described-lead: calc(1pt * var(--ti-scale));
+  --tpl-language-name: calc(58pt * var(--ti-scale));
+  --tpl-language-gap: calc(6pt * var(--ti-scale));
+  --tpl-language-lead: calc(4pt * var(--ti-scale) * var(--ti-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.92em;
+  --tpl-language-step: calc(6pt * var(--ti-scale));
+  --tpl-language-step-gap: calc(2pt * var(--ti-scale));
+  --tpl-language-meter-ink: var(--ti-accent);
+}
+
+.tpl-tiles .tpl-skill-tags__group + .tpl-skill-tags__group {
+  margin-top: calc(
+    6pt * var(--ti-scale) * var(--ti-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Skills as white chips on their group's card. */
+.tpl-tiles .tpl-keywords--tags .tpl-bullets .tpl-bullet {
+  display: block;
+  padding: calc(1pt * var(--ti-scale)) calc(7pt * var(--ti-scale));
+  border: 0.75pt solid var(--ti-edge);
+  border-radius: calc(20pt * var(--ti-scale));
+  background: #ffffff;
+  font-size: calc(8.5pt * var(--ti-scale));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tpl-tiles .tpl-keywords--tags .tpl-bullet + .tpl-bullet {
+  margin-top: 0;
+}
+
+.tpl-tiles .tpl-keywords--tags .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-tiles .tpl-described__title {
+  font-weight: 700;
+}
+
+.tpl-tiles__side .tpl-bullets {
+  margin-top: 0;
+}

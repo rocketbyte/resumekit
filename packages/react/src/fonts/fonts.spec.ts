@@ -38,8 +38,8 @@ const REQUIRED = [
  * Faces a TEMPLATE sets, which the catalog does not offer.
  *
  * A design whose identity is its typeface — Computer Modern, Raleway — is drawn
- * in that face, but it is not a typeface the candidate picks, so it is no entry
- * in `DOCUMENT_FONTS`. Each ships only the styles its templates set, rather
+ * in that face. Some of them are also offered in the picker; for those, what is
+ * listed here is only what they ship beyond the catalog's four. Each ships only the styles its templates set, rather
  * than the catalog's four; `README.md` says which template sets which.
  *
  * `Lato` is also a catalog entry: what is listed here is only what it ships
@@ -51,7 +51,7 @@ const TEMPLATE_FACES: Record<
 > = {
   'Latin Modern Roman': {
     licence: 'latinmodern-GUST-FONT-LICENSE.txt',
-    styles: ['400 normal', '400 italic', '700 normal', '700 italic'],
+    styles: [],
   },
   'Latin Modern Roman Caps': {
     licence: 'latinmodern-GUST-FONT-LICENSE.txt',
@@ -63,34 +63,15 @@ const TEMPLATE_FACES: Record<
   },
   'Source Sans 3': {
     licence: 'sourcesans3-OFL.txt',
-    styles: [
-      '300 normal',
-      '300 italic',
-      '400 normal',
-      '400 italic',
-      '700 normal',
-    ],
+    styles: ['300 normal', '300 italic'],
   },
   Roboto: {
     licence: 'roboto-OFL.txt',
-    styles: [
-      '100 normal',
-      '300 normal',
-      '300 italic',
-      '400 normal',
-      '400 italic',
-      '700 normal',
-    ],
+    styles: ['100 normal', '300 normal', '300 italic'],
   },
   Raleway: {
     licence: 'raleway-OFL.txt',
-    styles: [
-      '300 normal',
-      '400 normal',
-      '400 italic',
-      '500 normal',
-      '700 normal',
-    ],
+    styles: ['300 normal', '500 normal'],
   },
   Lato: {
     licence: 'lato-OFL.txt',
@@ -142,9 +123,13 @@ describe('the supplied typefaces', () => {
     const { supplied } = DOCUMENT_FONTS[id];
     const stem = faces.find((f) => f.family === supplied)?.file.split('-')[0];
     const licences = join(here, 'licenses');
-    const found = [`${stem}-OFL.txt`, `${stem}-GUST-FONT-LICENSE.txt`].some(
-      (n) => existsSync(join(licences, n)),
-    );
+    // A template face that joined the catalog keeps the licence it shipped with.
+    const named = TEMPLATE_FACES[supplied]?.licence;
+    const found = [
+      `${stem}-OFL.txt`,
+      `${stem}-GUST-FONT-LICENSE.txt`,
+      ...(named ? [named] : []),
+    ].some((n) => existsSync(join(licences, n)));
     expect(found, `no licence recorded for ${supplied}`).toBe(true);
   });
 

@@ -1,6 +1,6 @@
 {
   "name": "@resumekit/export",
-  "version": "0.1.0",
+  "version": "0.7.1",
   "description": "Resumekit's document as one self-contained browser bundle \u2014 React, every template and the fonts inlined \u2014 for rendering PDFs in a headless browser.",
   "keywords": [
     "resume",

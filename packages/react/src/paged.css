@@ -44,7 +44,9 @@
    * that decides how long it waits. Where a browser will not interpolate `zoom`,
    * this degrades to the jump it does today and nothing else changes.
    */
-  transition: zoom var(--zoom-ms, 200ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    zoom var(--zoom-ms, 200ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 140ms ease-out;
   /* Hold the paper open to every sheet the paginator drew. Absolutely
      positioned sheets contribute no height, so without this a one-line record
      is a clipped strip rather than a page. */
@@ -56,6 +58,31 @@
 @media (prefers-reduced-motion: reduce) {
   .tpl-pages {
     transition: none;
+  }
+}
+
+/*
+ * Held back until it is right (`PagedSheet`, readiness).
+ *
+ * Laid out but not painted — `opacity` rather than `display` or `visibility`,
+ * so the paginator measures the real thing — while the typefaces arrive and the
+ * first pagination settles. Without it a candidate watched the page draw in a
+ * fallback face, reflow, and jump its blocks onto the next sheet. The attribute
+ * is set by a layout effect, so markup rendered on a server or by `/static`
+ * never carries it, and paper always shows the page.
+ */
+.tpl-pages[data-pending] {
+  opacity: 0;
+  pointer-events: none;
+  /* Into hiding at once: had anything read layout before the attribute
+     landed, a transition would FADE the unready page out, on screen. Only
+     the reveal eases. */
+  transition: none;
+}
+
+@media print {
+  .tpl-pages[data-pending] {
+    opacity: 1;
   }
 }
 
