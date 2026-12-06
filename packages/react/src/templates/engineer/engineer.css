@@ -255,7 +255,10 @@
 
 @media print {
   .tpl-engineer {
-    width: auto;
+    /* No `width: auto`: the paginator measures this page in a window wider
+       than the paper, where an auto width wraps fewer lines than it prints,
+       and every page break it planned landed in the wrong place. The paper
+       is 8.5in with no margins, so the screen width is the printed width. */
     margin: 0;
   }
 }

@@ -55,7 +55,9 @@ describe('the Index document', () => {
     expect(section?.firstElementChild?.className).toContain(
       'tpl-index__heading',
     );
-    expect(css).toMatch(/\.tpl-index__heading \{[^}]*float: left;/);
+    // In the flow, never floated: a page break moves a float alone, and the
+    // heading printed on the page after the entries it labels.
+    expect(css).not.toMatch(/\.tpl-index__heading \{[^}]*float:/);
   });
 
   /* ats: one column; drawn marks; one skill per unit. */
