@@ -56,7 +56,8 @@ hand. Every template in the catalog is described; read one close to what you wan
     `websites`) + `headingClass`, and `when` (`headline` |
     `location` | `links` | `contact`: shown only when the resume has it).
 - **Parts:** `name`, `headline` (`prefix`: a `doc.t.labels` key), `avatar`, `monogram`, `contact` (fields, `links`, `tag`,
-  `item`, `itemTag`, `icons`; several lines may each take different fields), `links` (as a list,
+  `item`, `itemTag`, `icons`; several lines may each take different fields; `links` among the fields, as in
+  `[phone, email, links, location]`, prints the links at that place on the line), `links` (as a list,
   `icons`), `location` (plain text) and `{ text: … }`. Every contact detail carries its field's
   class, `tpl-contact--phone | email | location | link` (on its item, or on a line of one bare
   field), which the picture render keeps. `icons: true` draws an icon before each detail

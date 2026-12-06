@@ -74,18 +74,20 @@ export function CreativeDocument({ resume }: CreativeDocumentProps) {
 
           {(contact.length > 0 || resume.links.length > 0 || authoring) && (
             <p className="tpl-creative__contact tpl-contact-icons">
-              {contact.map(({ field, path, value, placeholder }) => (
-                <span
-                  key={path}
-                  className={`tpl-creative__contact-item tpl-contact--${field}`}
-                >
-                  <EditableText
-                    path={path}
-                    value={value}
-                    placeholder={placeholder}
-                  />
-                </span>
-              ))}
+              {contact
+                .filter(({ field }) => ['phone', 'email'].includes(field))
+                .map(({ field, path, value, placeholder }) => (
+                  <span
+                    key={path}
+                    className={`tpl-creative__contact-item tpl-contact--${field}`}
+                  >
+                    <EditableText
+                      path={path}
+                      value={value}
+                      placeholder={placeholder}
+                    />
+                  </span>
+                ))}
               <Collection
                 section="links"
                 items={resume.links}
@@ -105,6 +107,20 @@ export function CreativeDocument({ resume }: CreativeDocumentProps) {
                   </span>
                 )}
               </Collection>
+              {contact
+                .filter(({ field }) => ['location'].includes(field))
+                .map(({ field, path, value, placeholder }) => (
+                  <span
+                    key={path}
+                    className={`tpl-creative__contact-item tpl-contact--${field}`}
+                  >
+                    <EditableText
+                      path={path}
+                      value={value}
+                      placeholder={placeholder}
+                    />
+                  </span>
+                ))}
             </p>
           )}
         </div>

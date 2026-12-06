@@ -302,8 +302,7 @@
   font-weight: 300;
 }
 
-.tpl-prism__language .tpl-language__level,
-.tpl-prism__language .tpl-language__choice {
+.tpl-prism__language .tpl-language__level {
   margin-left: 0.35em;
   color: var(--pr-light);
   font-size: calc(8pt * var(--pr-scale));

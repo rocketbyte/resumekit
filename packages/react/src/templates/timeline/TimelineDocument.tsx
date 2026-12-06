@@ -71,18 +71,20 @@ export function TimelineDocument({ resume }: TimelineDocumentProps) {
 
         {(contact.length > 0 || resume.links.length > 0 || authoring) && (
           <p className="tpl-timeline__contact tpl-contact-icons">
-            {contact.map(({ field, path, value, placeholder }) => (
-              <span
-                key={path}
-                className={`tpl-timeline__contact-item tpl-contact--${field}`}
-              >
-                <EditableText
-                  path={path}
-                  value={value}
-                  placeholder={placeholder}
-                />
-              </span>
-            ))}
+            {contact
+              .filter(({ field }) => ['phone', 'email'].includes(field))
+              .map(({ field, path, value, placeholder }) => (
+                <span
+                  key={path}
+                  className={`tpl-timeline__contact-item tpl-contact--${field}`}
+                >
+                  <EditableText
+                    path={path}
+                    value={value}
+                    placeholder={placeholder}
+                  />
+                </span>
+              ))}
             <Collection
               section="links"
               items={resume.links}
@@ -98,6 +100,20 @@ export function TimelineDocument({ resume }: TimelineDocumentProps) {
                 </span>
               )}
             </Collection>
+            {contact
+              .filter(({ field }) => ['location'].includes(field))
+              .map(({ field, path, value, placeholder }) => (
+                <span
+                  key={path}
+                  className={`tpl-timeline__contact-item tpl-contact--${field}`}
+                >
+                  <EditableText
+                    path={path}
+                    value={value}
+                    placeholder={placeholder}
+                  />
+                </span>
+              ))}
           </p>
         )}
       </header>

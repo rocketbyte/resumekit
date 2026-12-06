@@ -201,12 +201,15 @@
   color: var(--cp-muted);
 }
 
-/* Skills as keywords over a rule — the shape is `kit/keywords.css`; this
-   template states only its colour and its rhythm. */
+/* Skills as underlined tags, several to a row, as the reference sets them —
+   the shape is `kit/keywords.css`; this template states only its colour and
+   its rhythm. */
 .tpl-compact .tpl-keywords {
   --tpl-keyword-line: var(--cp-line);
-  --tpl-keyword-gap: calc(5pt * var(--cp-scale));
-  --tpl-keyword-lead: calc(1.5pt * var(--cp-scale));
+  --tpl-keyword-gap: calc(7pt * var(--cp-scale));
+  --tpl-keyword-span: calc(6pt * var(--cp-scale));
+  --tpl-keyword-pad: calc(4pt * var(--cp-scale));
+  --tpl-keyword-lead: calc(2.5pt * var(--cp-scale));
 }
 
 /*

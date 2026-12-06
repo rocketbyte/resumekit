@@ -311,6 +311,23 @@ describe('the emitter', () => {
     expect(document).toContain(`const contact2 = useContactLines(`);
   });
 
+  it('prints the links where the description places them among the fields', () => {
+    const { document } = emit(
+      TemplateDescriptionSchema.parse({
+        ...NESTED,
+        layout: [
+          { stack: ['name', { contact: ['phone', 'links', 'location'] }] },
+        ],
+      }),
+    );
+    const phone = document.indexOf(`.filter(({ field }) => ['phone']`);
+    const links = document.indexOf('section="links"');
+    const location = document.indexOf(`.filter(({ field }) => ['location']`);
+    expect(phone).toBeGreaterThan(-1);
+    expect(links).toBeGreaterThan(phone);
+    expect(location).toBeGreaterThan(links);
+  });
+
   it('names each contact detail by its field, and draws icons only when asked', () => {
     const line = (part: object) =>
       emit(

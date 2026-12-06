@@ -372,8 +372,7 @@
   font-weight: 700;
 }
 
-.tpl-harvard__languages .tpl-language__level,
-.tpl-harvard__languages .tpl-language__choice {
+.tpl-harvard__languages .tpl-language__level {
   font-size: inherit;
 }
 
@@ -383,10 +382,6 @@
 
 .tpl-harvard__languages .tpl-language__level:not(:empty)::after {
   content: ')';
-}
-
-.tpl-harvard__languages .tpl-language__choice {
-  margin-left: 0.5em;
 }
 
 .tpl-harvard__languages .tpl-language__meter {

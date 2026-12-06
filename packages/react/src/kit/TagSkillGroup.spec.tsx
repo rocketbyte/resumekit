@@ -27,7 +27,7 @@ const RESUME: ResumeObject = {
   section_headings: {},
 };
 
-const { Document } = TEMPLATE_RENDERERS.stylish;
+const { Document } = TEMPLATE_RENDERERS.alta;
 
 const read = () =>
   render(
