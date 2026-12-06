@@ -8,9 +8,9 @@
  * every section across both columns, and the type is one grotesque at a few
  * weights and sizes — hierarchy by size and position, never by ornament.
  *
- * The heading is floated into the section's left padding rather than placed in
- * a grid track: the section stays one block of flowing entries, so the
- * paginator moves and splits it exactly as it does a stacked section.
+ * The heading hangs in the section's left padding rather than in a grid
+ * track: the section stays one block of flowing entries, so the paginator
+ * moves and splits it exactly as it does a stacked section.
  */
 
 .tpl-index {
@@ -109,21 +109,24 @@
   );
 }
 
-/* Contains the floated heading, so a short section still clears it. */
-.tpl-index__section::after {
-  content: '';
-  display: block;
-  clear: both;
-}
-
-/* The heading, hung in the narrow column, level with the first line. */
+/*
+ * The heading, hung in the narrow column, level with the first line.
+ *
+ * In the flow, not floated: the negative left margin hangs it in the narrow
+ * column and a negative bottom margin of exactly one of its lines lifts what
+ * follows level with it. It was a float, and the paginator moves a block to the
+ * next page by its top margin on screen and `break-before` in print — on a
+ * float both move the heading alone, so a section that met a page end kept its
+ * rule and first entry on one page and printed its heading on the next, below
+ * the entry it labels. In the flow, moving the heading moves the section.
+ */
 .tpl-index__heading {
-  float: left;
+  --ix-heading-line: calc(9.4pt * 1.4 * var(--ix-scale));
   width: calc(var(--ix-hang) - 14pt * var(--ix-scale));
-  margin: 0 0 0 calc(-1 * var(--ix-hang));
+  margin: 0 0 calc(-1 * var(--ix-heading-line)) calc(-1 * var(--ix-hang));
   font-size: calc(9.4pt * var(--ix-scale));
   font-weight: 700;
-  line-height: 1.4;
+  line-height: var(--ix-heading-line);
 }
 
 .tpl-index__prose {

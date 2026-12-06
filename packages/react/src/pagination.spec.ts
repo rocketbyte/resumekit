@@ -255,6 +255,44 @@ describe('planPagination', () => {
     });
   });
 
+  describe('columns nested inside a column — Hipster’s lower pair', () => {
+    /*
+     * The main column runs past the first sheet's foot and pushes a section
+     * onto the second; then a pair of columns starts inside it. The pair sits
+     * on the second sheet — it must be planned there, not measured against
+     * the first and pushed onto a sheet it is already on.
+     */
+    const blocks = (): MeasuredBlock<string>[] => {
+      const main = column('main', [400, 400, 200]);
+      const tail = main[2].top + main[2].height;
+      return [
+        ...main,
+        {
+          flow: 'left',
+          within: 'main',
+          top: tail + 20,
+          height: 80,
+          keepWithNext: false,
+        },
+        {
+          flow: 'right',
+          within: 'main',
+          top: tail + 20,
+          height: 80,
+          keepWithNext: false,
+        },
+      ];
+    };
+
+    it('starts the pair on the sheet the main column has reached', () => {
+      const plan = planPagination(blocks());
+      expect(plan.pushes.has(2)).toBe(true);
+      expect(plan.pushes.has(3)).toBe(false);
+      expect(plan.pushes.has(4)).toBe(false);
+      expect(plan.pages).toBe(2);
+    });
+  });
+
   it('never plans a push that starts a block above the text area', () => {
     const plan = planPagination(column('main', [USABLE - 5, 300, 300, 300]));
     for (const target of plan.targets.values()) {

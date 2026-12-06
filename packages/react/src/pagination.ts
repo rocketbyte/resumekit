@@ -56,6 +56,19 @@ export interface MeasuredBlock<TFlow> {
    * between two things, and at the top of a sheet there is nothing above it.
    */
   lead?: number;
+  /**
+   * The flow this block's flow sits inside: the document for a top-level
+   * column, the main column for a pair of columns set within it (Hipster's
+   * certifications beside its skills). Absent for a block of the document's
+   * own flow.
+   *
+   * A nested flow starts where its enclosing flow has got to: on that flow's
+   * sheet, carrying its offset. Started from nothing it measured its first
+   * block against the first sheet whatever had been pushed above it, found it
+   * past that sheet's foot, and pushed it to a sheet it was already on — in
+   * print a forced break, and a page left two-thirds empty.
+   */
+  within?: TFlow;
 }
 
 export interface PaginationPlan {
@@ -140,10 +153,35 @@ export function planPagination<TFlow>(
   /** Per flow: how far its content has been pushed, and the sheet it is on. */
   const shifts = new Map<TFlow, number>();
   const sheets = new Map<TFlow, number>();
+  /** Per enclosing flow: the nested flows started inside it so far. */
+  const nested = new Map<TFlow, Set<TFlow>>();
   /** How far down the document reaches once every push is applied. */
   let bottom = 0;
 
   for (const [index, block] of blocks.entries()) {
+    const { within } = block;
+    if (within !== undefined && !shifts.has(block.flow)) {
+      // A nested flow begins where the flow around it has got to.
+      shifts.set(block.flow, shifts.get(within) ?? 0);
+      sheets.set(block.flow, sheets.get(within) ?? 0);
+      nested.set(within, (nested.get(within) ?? new Set()).add(block.flow));
+    }
+    const inner = nested.get(block.flow);
+    if (inner) {
+      // Back in an enclosing flow: what follows the nested columns starts
+      // below the furthest of them, so it carries the furthest offset and sheet.
+      for (const flow of inner) {
+        shifts.set(
+          block.flow,
+          Math.max(shifts.get(block.flow) ?? 0, shifts.get(flow) ?? 0),
+        );
+        sheets.set(
+          block.flow,
+          Math.max(sheets.get(block.flow) ?? 0, sheets.get(flow) ?? 0),
+        );
+      }
+      nested.delete(block.flow);
+    }
     const shift = shifts.get(block.flow) ?? 0;
     let sheet = sheets.get(block.flow) ?? 0;
     let top = block.top + shift;

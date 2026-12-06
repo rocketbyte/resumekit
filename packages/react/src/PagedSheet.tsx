@@ -288,8 +288,8 @@ export function PagedSheet({
      * just the margin.
      *
      * The bug this fixes, which reached exported PDFs: printing writes
-     * `break-before` and `padding-top` as well (see the print branch below), and
-     * only the margin was ever reset. So the second pass measured a document
+     * `break-before` as well (see the print branch below), and only the margin
+     * was ever reset. So the second pass measured a document
      * that was still carrying the FIRST pass's page breaks. Under
      * `emulatedMediaType: print` the renderer's layout is genuinely fragmented,
      * so those breaks move the rects `getBoundingClientRect` reports — the plan
@@ -316,7 +316,6 @@ export function PagedSheet({
       if (block.style.marginTop) block.style.transition = 'none';
       block.style.marginTop = '';
       block.style.breakBefore = '';
-      block.style.paddingTop = '';
     }
 
     /*
@@ -392,6 +391,17 @@ export function PagedSheet({
       return lead;
     });
 
+    /**
+     * Read from the block's PARENT, so a block that is itself a flow root
+     * belongs to the flow around it rather than to itself.
+     */
+    const flowOf = (block: Element): Element =>
+      block.parentElement?.closest<Element>('[data-flow]') ?? root;
+    /** The flow a nested flow sits in; undefined for a top-level one. */
+    const withinOf = (block: Element): Element | undefined => {
+      const flow = flowOf(block);
+      return flow === root ? undefined : flowOf(flow);
+    };
     const measured: MeasuredBlock<Element>[] = blocks.map((block, index) => {
       const rect = block.getBoundingClientRect();
       return {
@@ -403,7 +413,13 @@ export function PagedSheet({
          * Read from the block's PARENT, so a block that is itself a flow root
          * belongs to the flow around it rather than to itself.
          */
-        flow: block.parentElement?.closest<Element>('[data-flow]') ?? root,
+        flow: flowOf(block),
+        /*
+         * The flow around this block's flow, when that one is nested — so a
+         * pair of columns inside the main column starts where the main column
+         * has got to (`MeasuredBlock.within`).
+         */
+        within: withinOf(block),
         top: rect.top / scale - origin,
         height: rect.height / scale,
         keepWithNext: block.hasAttribute('data-keep-with-next'),
@@ -428,8 +444,14 @@ export function PagedSheet({
      * So printing asks the browser for the break instead of positioning it.
      * `break-before: page` puts the block at the top of a new sheet — the SAME
      * block the shared paginator chose, so the decision is still made in one
-     * place — and `padding-top` re-establishes the page's inner margin, because
-     * padding at the start of a fragment is preserved where a margin is not.
+     * place — and a `margin-top` re-establishes the page's inner margin. A
+     * margin after a FORCED break is preserved (CSS Fragmentation §5.2; it is
+     * the unforced break that truncates), and unlike padding it is not painted.
+     * Padding was used here until the first heading of a page carried a
+     * background: Ledger's bars and Ribbon's ribbons printed as a block half an
+     * inch tall, the inner margin filled with their colour. Measured, the margin
+     * also starts page two's text where page one's starts (0.50in against
+     * 0.49in), where the padding sat 0.14in lower.
      *
      * The correction pass below is skipped for the same reason: it exists to
      * verify a block landed where it was pushed, and nothing is being pushed.
@@ -438,19 +460,16 @@ export function PagedSheet({
       for (const index of plan.pushes.keys()) {
         const el = blocks[index];
         /*
-         * Zero, not cleared. Clearing restores the block's own CSS margin — the
-         * space a section carries above itself — and at the top of a fresh page
-         * that is not space between sections, it is space above the first line
-         * of the page. It measured as 1.31in where the first page reads 0.59in.
+         * Replaced, not cleared. Clearing restores the block's own CSS margin —
+         * the space a section carries above itself — and at the top of a fresh
+         * page that is not space between sections, it is space above the first
+         * line of the page. It measured as 1.31in where the first page reads
+         * 0.59in. The page's inner margin, plus the space the candidate recorded
+         * above this block, replaces it.
          */
         el.style.transition = 'none';
-        el.style.marginTop = '0px';
+        el.style.marginTop = `${PAGE_MARGIN + (plan.leads.get(index) ?? 0)}px`;
         el.style.breakBefore = 'page';
-        /*
-         * Plus the space the candidate recorded above this block, as padding
-         * for the same reason: a margin at the start of a page does not print.
-         */
-        el.style.paddingTop = `${PAGE_MARGIN + (plan.leads.get(index) ?? 0)}px`;
       }
       still(new Set([...plan.pushes.keys()].map((index) => blocks[index])));
       setPages((current) => (current === plan.pages ? current : plan.pages));

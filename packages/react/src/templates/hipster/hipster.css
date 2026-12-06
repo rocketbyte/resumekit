@@ -82,8 +82,29 @@
 
 /* ── Columns ────────────────────────────────────────────────────────────── */
 
-/* The sidebar is a stretched grid item (`tpl-sheet-tall`), so its grey runs the
-   length of every sheet the body reaches. */
+/*
+ * The sidebar is a stretched grid item, so its grey runs the length of every
+ * sheet the body reaches.
+ *
+ * The DOCUMENT takes the sheets' height (`tpl-sheet-tall`'s arithmetic) and
+ * the body fills what the charcoal band leaves of it. The body used to take
+ * that height itself, starting below the band, so it ran one band's depth past
+ * the last sheet and every export printed a blank page with a stub of grey.
+ */
+.tpl-hipster {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(
+    var(--pages, 1) * (var(--page-h, 11in) + var(--page-gap, 0px)) -
+      var(--page-gap, 0px) - 1px
+  );
+}
+
+.tpl-hipster__body.tpl-sheet-tall {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
 .tpl-hipster__body {
   display: grid;
   grid-template-columns: calc(168pt * var(--hp-scale)) minmax(0, 1fr);
@@ -435,7 +456,10 @@
 
 @media print {
   .tpl-hipster {
-    width: auto;
+    /* No `width: auto`: the paginator measures this page in a window wider
+       than the paper, where an auto width wraps fewer lines than it prints,
+       and every page break it planned landed in the wrong place. The paper
+       is 8.5in with no margins, so the screen width is the printed width. */
     margin: 0;
     box-shadow: none;
   }
