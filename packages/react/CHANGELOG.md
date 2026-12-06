@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/rocketbyte/resumekit/compare/react-v0.7.0...react-v0.7.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* what prints is what the template draws, and where the paginator planned ([#29](https://github.com/rocketbyte/resumekit/issues/29)) ([d8aca68](https://github.com/rocketbyte/resumekit/commit/d8aca68a3b723de778e22ce7a4c0a6c142fe5fc4))
+
 ## [0.7.0](https://github.com/rocketbyte/resumekit/compare/react-v0.6.0...react-v0.7.0) (2026-12-06)
 
 
