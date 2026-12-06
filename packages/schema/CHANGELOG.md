@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.5.0...schema-v0.6.0) (2026-12-06)
+
+
+### Features
+
+* a candidate's photo, uploaded by the host and drawn in every portrait slot ([#25](https://github.com/rocketbyte/resumekit/issues/25)) ([2670165](https://github.com/rocketbyte/resumekit/commit/26701651ceeeb1f1928c078ad93facaec1c2337d))
+
 ## [0.5.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.4.0...schema-v0.5.0) (2026-12-06)
 
 
