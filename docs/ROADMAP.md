@@ -17,6 +17,7 @@ its row moves to **Done** with the release it went out in.
 
 ## Done
 
-| Item                                                                                                                                                                                                                        | Release            |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| One press opens any field, caret where it landed; Tab and Shift+Tab walk the fields; Enter, Backspace, Delete, arrows and multi-line paste in bullet lists; `onSelectionChange`, `onFieldChange`, `onReady`; readiness gate | next minor release |
+| Item                                                                                                                                                                                                                                  | Release            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| One press opens any field, caret where it landed; Tab and Shift+Tab walk the fields; Enter, Backspace, Delete, arrows and multi-line paste in bullet lists; `onSelectionChange`, `onFieldChange`, `onReady`; readiness gate           | 0.5.0              |
+| A candidate's photo in every template with a portrait slot: `PhotoUploadProvider` (`upload`, `onChange`, `onError`), `presentation.photo`, client-side preparation (square, upright, EXIF stripped), readiness and export wait for it | next minor release |

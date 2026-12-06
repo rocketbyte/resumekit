@@ -14,7 +14,7 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { BulletSkillGroup } from '../../kit/BulletSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
 import {
   documentStyle,
@@ -125,7 +125,7 @@ export function DoubleColumnDocument({ resume }: DoubleColumnDocumentProps) {
           )}
         </div>
 
-        <InitialsAvatar name={resume.name} className="tpl-dc__avatar" />
+        <Avatar name={resume.name} className="tpl-dc__avatar" />
       </header>
 
       <div className="tpl-dc__body" data-layout="row">

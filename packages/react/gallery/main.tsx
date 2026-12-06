@@ -28,6 +28,7 @@ import { TEMPLATE_RENDERERS } from '../src/registry.js';
 import { DocumentAuthoringProvider } from '../src/collections/authoring-context.js';
 import { DocumentSpacingProvider } from '../src/spacing/spacing-context.js';
 import { DocumentPresentationProvider } from '../src/presentation-context.js';
+import { PhotoUploadProvider } from '../src/photo/PhotoUploadProvider.js';
 import { DocumentAutosaveProvider } from '../src/autosave-context.js';
 import { DateIssuesProvider } from '../src/fields/date-issues-context.js';
 import {
@@ -76,6 +77,27 @@ function EventLog() {
 
 /* Repaginate as text changes, as a host does: a bullet that wraps to a new
    line can push a block onto the next sheet. */
+/**
+ * A host's upload, without a server: the prepared file becomes a data URL
+ * after a pause the size of a real request. A host sends it to its own
+ * storage and resolves the address it is served from.
+ */
+function uploadToMemory(
+  file: File,
+  { signal }: { signal: AbortSignal },
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    const timer = setTimeout(() => reader.readAsDataURL(file), 600);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    signal.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    });
+  });
+}
+
 function RepaginateOnChange() {
   const repaginate = useRepaginate();
   const registry = useFieldRegistry();
@@ -102,6 +124,7 @@ function Authored({ id }: { id: TemplateId }) {
   const { Document } = TEMPLATE_RENDERERS[id];
   const [structural, setStructural] = useState<ResumeEdits>([]);
   const [spacing, setSpacing] = useState<ResumeSectionSpacing>([]);
+  const [photo, setPhoto] = useState<string | undefined>();
   const typed = useRef<Record<string, EditValue>>({});
   const shape = documentShapeKey(structural);
 
@@ -137,49 +160,63 @@ function Authored({ id }: { id: TemplateId }) {
       }}
     >
       <DocumentAutosaveProvider value={autosave}>
-        <DocumentPresentationProvider>
-          <DocumentSpacingProvider
-            value={{
-              sections: spacing,
-              onChange: (target, space) => {
-                events.push(`space ${JSON.stringify(target)} → ${space}`);
-                if ('section' in target) {
-                  setSpacing((all) => [
-                    ...all.filter((s) => s.section !== target.section),
-                    ...(space === 'none'
-                      ? []
-                      : [{ section: target.section, space }]),
-                  ]);
-                }
-              },
+        <DocumentPresentationProvider photo={photo}>
+          <PhotoUploadProvider
+            upload={(file, context) => {
+              events.push(
+                `photo upload ${file.type} ${Math.round(file.size / 1024)} KB`,
+              );
+              return uploadToMemory(file, context);
             }}
+            onChange={(next) => {
+              events.push(next ? 'photo changed' : 'photo removed');
+              setPhoto(next ?? undefined);
+            }}
+            onError={(error) => events.push(`photo refused: ${error.code}`)}
           >
-            <div className="tpl-editor">
-              <PagedSheet
-                measureKey={`${id}:${JSON.stringify(spacing)}`}
-                maxZoom={1.15}
-                minZoom={ZOOM_MIN}
-                onReady={() => events.push(`ready (${id})`)}
-              >
-                <FieldRegistryProvider
-                  key={`${id}:${shape}`}
-                  enabled
-                  onSelectionChange={(path) =>
-                    events.push(`select ${path ?? '—'}`)
+            <DocumentSpacingProvider
+              value={{
+                sections: spacing,
+                onChange: (target, space) => {
+                  events.push(`space ${JSON.stringify(target)} → ${space}`);
+                  if ('section' in target) {
+                    setSpacing((all) => [
+                      ...all.filter((s) => s.section !== target.section),
+                      ...(space === 'none'
+                        ? []
+                        : [{ section: target.section, space }]),
+                    ]);
                   }
-                  onFieldChange={(path, value) => {
-                    typed.current[path] = value;
-                    events.push(`change ${path}`);
-                  }}
+                },
+              }}
+            >
+              <div className="tpl-editor">
+                <PagedSheet
+                  measureKey={`${id}:${JSON.stringify(spacing)}`}
+                  maxZoom={1.15}
+                  minZoom={ZOOM_MIN}
+                  onReady={() => events.push(`ready (${id})`)}
                 >
-                  <DateIssuesProvider>
-                    <Document resume={presented} />
-                  </DateIssuesProvider>
-                  <RepaginateOnChange />
-                </FieldRegistryProvider>
-              </PagedSheet>
-            </div>
-          </DocumentSpacingProvider>
+                  <FieldRegistryProvider
+                    key={`${id}:${shape}`}
+                    enabled
+                    onSelectionChange={(path) =>
+                      events.push(`select ${path ?? '—'}`)
+                    }
+                    onFieldChange={(path, value) => {
+                      typed.current[path] = value;
+                      events.push(`change ${path}`);
+                    }}
+                  >
+                    <DateIssuesProvider>
+                      <Document resume={presented} />
+                    </DateIssuesProvider>
+                    <RepaginateOnChange />
+                  </FieldRegistryProvider>
+                </PagedSheet>
+              </div>
+            </DocumentSpacingProvider>
+          </PhotoUploadProvider>
         </DocumentPresentationProvider>
       </DocumentAutosaveProvider>
     </DocumentAuthoringProvider>

@@ -534,7 +534,7 @@ function emitLayout(c: Ctx, n: LayoutNode, flow = false): string {
         `</${n.tag}>\n)}`
       );
     case 'avatar':
-      return `<InitialsAvatar name={resume.name} className=${q(cls(d, n.class))} />`;
+      return `<Avatar name={resume.name} className=${q(cls(d, n.class))} />`;
     case 'monogram': {
       const initials = n.inner
         ? `<span>{monogram(resume.name)}</span>`
@@ -693,8 +693,7 @@ function emitDocument(d: TemplateDescription): string {
       `import { GridSkillGroup } from '../../kit/GridSkillGroup.js';`,
     groups === 'tags' &&
       `import { TagSkillGroup } from '../../kit/TagSkillGroup.js';`,
-    has('avatar') &&
-      `import { InitialsAvatar } from '../../kit/InitialsAvatar.js';`,
+    has('avatar') && `import { Avatar } from '../../kit/Avatar.js';`,
     has('monogram') && `import { monogram } from '../../kit/monogram.js';`,
     textShapes.length > 0 &&
       `import { ${textShapes.join(', ')} } from '../../kit/textShapes.js';`,

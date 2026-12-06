@@ -36,7 +36,7 @@ styles them.
 
 - **Use the kit through the description, and grow it rather than copy.** The emitter composes
   `DocumentSection`, `DescribedEntries`, `LanguageList`, `Collection`, `CustomSections`, the skill
-  groups, `InitialsAvatar`, `InitialsChip`, `monogram` and `documentStyle` for you. A new shared
+  groups, `Avatar` (photo or initials), `InitialsChip`, `monogram` and `documentStyle` for you. A new shared
   piece goes into `kit/` first and into the format second, never into one template.
 - **The library stays decoupled.** Everything the compiler and the templates need is declared in
   `packages/react/package.json`; nothing imports from an application.

@@ -14,7 +14,7 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { GridSkillGroup } from '../../kit/GridSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
 import {
   documentStyle,
@@ -77,10 +77,7 @@ export function ContemporaryDocument({ resume }: ContemporaryDocumentProps) {
           )}
         </div>
 
-        <InitialsAvatar
-          name={resume.name}
-          className="tpl-contemporary__avatar"
-        />
+        <Avatar name={resume.name} className="tpl-contemporary__avatar" />
       </header>
 
       <div className="tpl-contemporary__body" data-layout="row">

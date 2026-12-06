@@ -241,8 +241,11 @@ On the template root:
 
 ## What a design asks for and the resume does not hold
 
-A template never invents content. Where a reference shows a **portrait** draw
-`InitialsAvatar`, where it shows a **logo** draw `InitialsChip`, and where it
+A template never invents content. Where a reference shows a **portrait** use the
+`avatar` part (`Avatar`): it draws the candidate's photo when the host gave one
+(`presentation.photo`) and their initials otherwise, and lets them change it
+while editing. Size and shape it on the slot's class; the photo fills whatever
+the slot is. Where a reference shows a **logo** draw `InitialsChip`, and where it
 shows a **chart** draw nothing: no stored value backs one, and a chart of
 invented proportions is something a candidate would be sending to an employer.
 

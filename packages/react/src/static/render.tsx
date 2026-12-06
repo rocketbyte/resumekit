@@ -13,7 +13,10 @@ export const renderStatic: RenderStatic = (template, resume, options = {}) => {
   const { Document } = TEMPLATE_RENDERERS[template];
   const page = (
     <div className="tpl-editor tpl-editor--static">
-      <DocumentPresentationProvider language={options.language}>
+      <DocumentPresentationProvider
+        language={options.language}
+        photo={options.photo}
+      >
         <Document resume={resume} />
       </DocumentPresentationProvider>
     </div>

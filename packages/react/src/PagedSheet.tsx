@@ -698,7 +698,15 @@ export function PagedSheet({
        controls in the margins, an empty bullet drawn — so it is part of what
        the page looks like while editing. */
     const layer = authoring ? preloadEditingLayer() : Promise.resolve();
-    void Promise.all([fonts, layer])
+    /* A photo is sized by its slot, so it moves nothing — but a slot that
+       fills in after the page appears is the change this gate exists to hide.
+       A photo that fails to load is the initials' ring, drawn at once. */
+    const images = Promise.all(
+      Array.from(el.querySelectorAll('img'), (img) =>
+        img.decode?.().catch(() => undefined),
+      ),
+    );
+    void Promise.all([fonts, layer, images])
       .catch(() => undefined)
       .then(async () => {
         if (done) return;
