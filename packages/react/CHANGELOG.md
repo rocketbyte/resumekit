@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/rocketbyte/resumekit/compare/react-v0.4.0...react-v0.5.0) (2026-12-06)
+
+
+### Features
+
+* **react:** one press opens a field, keyboard editing, editor events and a readiness gate ([#23](https://github.com/rocketbyte/resumekit/issues/23)) ([0728a21](https://github.com/rocketbyte/resumekit/commit/0728a21c6b50eb441d2e02d54f3771440d451d23))
+
 ## [0.4.0](https://github.com/rocketbyte/resumekit/compare/react-v0.3.0...react-v0.4.0) (2026-12-06)
 
 
