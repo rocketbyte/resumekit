@@ -20,6 +20,8 @@
 export {
   TEMPLATE_RENDERERS,
   REGISTERED_NODES,
+  preloadTemplate,
+  preloadTemplates,
   type TemplateRenderer,
   type TemplateDocumentProps,
 } from './registry.js';
@@ -100,6 +102,8 @@ export {
   type DocumentPresentation,
 } from './presentation-context.js';
 
+/** Draw a document as a picture of itself, for embedding in another page. */
+export { PictureProvider, usePicture } from './picture-context.js';
 /** The candidate's photo: the host stores it, the document draws it. */
 export {
   DEFAULT_PHOTO_MAX_BYTES,
