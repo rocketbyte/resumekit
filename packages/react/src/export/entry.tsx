@@ -69,7 +69,9 @@ const frame = () =>
  */
 function layoutFingerprint(): string {
   const pages = document.querySelector<HTMLElement>('.tpl-pages');
-  if (!pages) return '';
+  /* Not settled while the sheet is still holding itself back: a raster taken
+     then would be blank, whatever print would show. */
+  if (!pages || pages.hasAttribute('data-pending')) return '';
   const blocks = Array.from(
     pages.querySelectorAll<HTMLElement>('.tpl-pages__flow *'),
   )

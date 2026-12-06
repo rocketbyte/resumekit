@@ -11,6 +11,13 @@ import {
   type ReactNode,
 } from 'react';
 import type { EditValue } from '@resumekit/schema';
+import {
+  documentRoot,
+  fieldStops,
+  neighbourStop,
+  type CaretRequest,
+  type FieldStop,
+} from './caret.js';
 
 /**
  * The editor's own field model, keyed by the résumé's own paths.
@@ -151,6 +158,33 @@ export interface FieldRegistry {
    * nothing, which is the worse of the two failures.
    */
   write: (path: string, next: EditValue) => void;
+  /**
+   * Open the field at `path` with the caret where `request` says.
+   *
+   * What a press, Tab and a new bullet all go through, so "select the field"
+   * and "put the caret in it" are one step and never two clicks. A field that
+   * is already open is told directly; one that is not is selected and reads
+   * the request as it mounts ({@link takeCaret}).
+   */
+  focus: (path: string, request?: CaretRequest) => void;
+  /** The pending request for `path`, read once by the field as it opens. */
+  takeCaret: (path: string) => CaretRequest | undefined;
+  /**
+   * Listen for requests while a field is open, for a move within it — Tab from
+   * one bullet to the next is a request to a list that is already selected.
+   */
+  onCaret: (
+    path: string,
+    listener: (request: CaretRequest) => void,
+  ) => () => void;
+  /**
+   * Move to the field `step` places away in reading order (Tab, Shift+Tab).
+   * `false` past either end of the document, where the key is left to the
+   * browser: the editor never traps the keyboard.
+   */
+  move: (from: FieldStop, step: 1 | -1, origin: Element) => boolean;
+  /** A candidate changed a field — see {@link FieldRegistryProviderProps}. */
+  changed: (path: string, value: EditValue) => void;
 }
 
 const FieldRegistryContext = createContext<FieldRegistry | null>(null);
@@ -158,11 +192,25 @@ const FieldRegistryContext = createContext<FieldRegistry | null>(null);
 export interface FieldRegistryProviderProps {
   /** `false` for the preview and the export renderer — see `TemplateDocument`. */
   enabled?: boolean;
+  /**
+   * The field being edited changed — its path, or `null` when none is. Fires
+   * once per change, after it is committed.
+   */
+  onSelectionChange?: (path: string | null, previous: string | null) => void;
+  /**
+   * A candidate changed a field's value: typing, a bullet split or merged, a
+   * link's text set from its popover. Not fired for a value adopted from
+   * upstream (a reload, a template switch), which nobody typed. Called per
+   * keystroke: debounce in the handler if it does real work.
+   */
+  onFieldChange?: (path: string, value: EditValue) => void;
   children: ReactNode;
 }
 
 export function FieldRegistryProvider({
   enabled = false,
+  onSelectionChange,
+  onFieldChange,
   children,
 }: FieldRegistryProviderProps) {
   const values = useRef(new Map<string, EditValue>());
@@ -175,12 +223,98 @@ export function FieldRegistryProvider({
     setters.current.get(path)?.(next);
   }, []);
 
+  /* The host's handlers, read through a ref so a new function per render never
+     makes a new registry — and so every field never re-renders for it. */
+  const handlers = useRef({ onSelectionChange, onFieldChange });
+  handlers.current = { onSelectionChange, onFieldChange };
+  const changed = useCallback((path: string, value: EditValue) => {
+    handlers.current.onFieldChange?.(path, value);
+  }, []);
+  useEffect(() => {
+    let previous = selection.get();
+    return selection.subscribe(() => {
+      const next = selection.get();
+      if (next === previous) return;
+      const was = previous;
+      previous = next;
+      handlers.current.onSelectionChange?.(next, was);
+    });
+  }, [selection]);
+
+  const pending = useRef<{ path: string; request: CaretRequest } | null>(null);
+  const caretListeners = useRef(
+    new Map<string, (request: CaretRequest) => void>(),
+  );
+  const focus = useCallback(
+    (path: string, request: CaretRequest = { at: 'end' }) => {
+      const listener = caretListeners.current.get(path);
+      if (listener && selection.get() === path) {
+        listener(request);
+        return;
+      }
+      pending.current = { path, request };
+      selection.set(path);
+    },
+    [selection],
+  );
+  const takeCaret = useCallback((path: string) => {
+    const request = pending.current;
+    if (request?.path !== path) return undefined;
+    pending.current = null;
+    return request.request;
+  }, []);
+  const onCaret = useCallback(
+    (path: string, listener: (request: CaretRequest) => void) => {
+      caretListeners.current.set(path, listener);
+      return () => {
+        if (caretListeners.current.get(path) === listener) {
+          caretListeners.current.delete(path);
+        }
+      };
+    },
+    [],
+  );
+  const move = useCallback(
+    (from: FieldStop, step: 1 | -1, origin: Element) => {
+      const to = neighbourStop(fieldStops(documentRoot(origin)), from, step);
+      if (!to) return false;
+      /* Forward lands at the end of what is there, as a form does; backward
+         too — the candidate is returning to text they already wrote. */
+      focus(to.path, { index: to.index, at: 'end' });
+      return true;
+    },
+    [focus],
+  );
+
   /* Stable, so a document being typed into never re-renders because its
      registry object is new. `values` is a ref and the store a fixed reference;
      only `enabled` can change it, and it does not change. */
   const registry = useMemo<FieldRegistry>(
-    () => ({ enabled, values, setters, defaults, selection, revision, write }),
-    [enabled, selection, revision, write],
+    () => ({
+      enabled,
+      values,
+      setters,
+      defaults,
+      selection,
+      revision,
+      write,
+      focus,
+      takeCaret,
+      onCaret,
+      move,
+      changed,
+    }),
+    [
+      enabled,
+      selection,
+      revision,
+      write,
+      focus,
+      takeCaret,
+      onCaret,
+      move,
+      changed,
+    ],
   );
 
   return (
@@ -299,8 +433,9 @@ export function useField<T extends EditValue>(
          character. */
       map?.current.set(path, next);
       revision?.bump();
+      registry?.changed(path, next);
     },
-    [map, revision, path],
+    [map, revision, path, registry],
   );
 
   const select = useCallback(() => selection?.set(path), [selection, path]);

@@ -1,5 +1,6 @@
 import { isSafeLinkTarget } from '@resumekit/schema';
 import { useField } from '../fields/field-registry.js';
+import { useFieldPress } from '../fields/useFieldPress.js';
 import { formatClass, formatInk, inkAttr } from './formatting.js';
 import { useFieldFormat } from '../presentation-context.js';
 import { PlainTextField } from './PlainTextField.js';
@@ -110,11 +111,7 @@ export function EditableText({
    * way, which is what matters for the export: printing emits a Link annotation
    * from the markup, not from the click handler.
    */
-  const { value, editing, selected, select, set } = useField(
-    path,
-    given,
-    defaultValue,
-  );
+  const { value, editing, selected, set } = useField(path, given, defaultValue);
 
   /*
    * Typing, so the DEFERRED request: this fires per character, and a field that
@@ -145,14 +142,11 @@ export function EditableText({
   };
 
   /*
-   * A press selects the field. Craft's `connect` used to attach this; without
-   * it the element is ordinary markup and has to say so itself.
-   *
-   * `mousedown` rather than `click`, and NOT prevented: the browser places the
-   * caret where the candidate pressed, and this puts the field in the state
-   * where that caret is inside a real editable box.
+   * A press opens the field with the caret where it landed — one press, on
+   * every field, however many spans its text is drawn in (`useFieldPress`).
+   * Once open, presses inside it are the browser's to place.
    */
-  const onMouseDown = editing && !readOnly ? () => select() : undefined;
+  const onMouseDown = useFieldPress(path, editing && !readOnly && !selected);
 
   /*
    * A read-only field never enters the typing state, even if something else
@@ -238,7 +232,6 @@ export function EditableText({
 
   return (
     <span
-      onMouseDown={onMouseDown}
       /*
        * A plain inline box, and nothing more. The field inside it flows and
        * wraps on its own now, so there is no mirror to measure it and no grid
@@ -254,6 +247,7 @@ export function EditableText({
         placeholder={placeholder}
         multiline={multiline}
         label={path}
+        path={path}
         onChange={change}
       />
     </span>
