@@ -52,11 +52,16 @@ export async function preparePhoto(
       target,
       target,
     );
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, type, quality),
-    );
-    /* A browser without an encoder for `type` falls back to PNG; keep what
-       it actually made, and name the file for it. */
+    const encode = (as: string) =>
+      new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, as, quality),
+      );
+    /* A browser with no encoder for `type` hands back a PNG, which for a
+       photo is several times the size. JPEG every browser encodes. */
+    let blob = await encode(type);
+    if (blob && blob.type !== type && type !== 'image/png') {
+      blob = await encode('image/jpeg');
+    }
     if (!blob) return file;
     const extension = blob.type.split('/')[1] ?? 'png';
     const name = `${file.name.replace(/\.[^.]*$/, '') || 'photo'}.${extension}`;
