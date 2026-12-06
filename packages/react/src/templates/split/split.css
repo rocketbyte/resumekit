@@ -335,3 +335,23 @@
   margin: 0;
   white-space: normal;
 }
+
+/* Stacked, so a chip's controls go beside it rather than over the line
+   above (the kit floats them above chips laid out in rows). */
+.tpl-split .tpl-keywords--tags .tpl-bullet__tools {
+  top: 50%;
+  bottom: auto;
+  right: auto;
+  left: 100%;
+  transform: translate(-4px, -50%);
+}
+
+.tpl-split
+  .tpl-keywords--tags
+  .tpl-bullet:hover:not(:has(.tpl-input:focus))
+  > .tpl-bullet__tools,
+.tpl-split .tpl-keywords--tags .tpl-bullet__tools:focus-within {
+  /* Touching the chip, so the pointer can reach the pill without leaving
+     the row's hover. */
+  transform: translate(0, -50%);
+}

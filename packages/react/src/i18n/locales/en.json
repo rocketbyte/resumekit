@@ -53,6 +53,20 @@
       "url": "Link",
       "ok": "Ok"
     },
+    "photo": {
+      "add": "Add a photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "pick": "Photo",
+      "uploading": "Uploading…",
+      "errors": {
+        "type": "Choose a JPEG, PNG or WebP image.",
+        "size": "Choose an image smaller than {size}.",
+        "decode": "This file could not be read as an image.",
+        "upload": "The photo could not be uploaded. Try again.",
+        "source": "The photo could not be saved. Try again."
+      }
+    },
     "library": {
       "action": "Add from your career profile",
       "actionLabel": "Add from your career profile to {this}",
@@ -288,7 +302,8 @@
       "course_description": "One or two lines: what it covered, and who ran it.",
       "passion_title": "An interest",
       "passion_description": "One or two lines on what draws you to it.",
-      "language": "e.g. Spanish"
+      "language": "e.g. Spanish",
+      "tech": "Tools and technologies, separated by commas"
     },
     "dateIssues": {
       "ends-before-start": "This ends before it starts — check the dates.",

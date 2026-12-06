@@ -1,0 +1,110 @@
+# Ledger: a one-page record for finance, banking, accounting and consulting.
+# The name and headline at the left against the contact details stacked at the
+# right, over a heavy-and-hairline double rule; every section heading set in a
+# solid bar of the accent with white letter-spaced capitals; entries in two
+# dense lines — the organisation and its place, then the role and its dates.
+id: ledger
+component: Ledger
+prefix: tpl-ledger
+styleKey: lg
+
+layout:
+  - row:
+      - stack:
+          - name
+          - headline
+        class: identity
+      - contact: [email, phone, location]
+        links: true
+        tag: div
+        itemTag: p
+    tag: header
+    class: head
+    block: true
+  - { section: summary, title: professionalSummary }
+  - experience
+  - education
+  - { section: skills, groups: grid }
+  - { section: achievements, title: keyAchievements }
+  - { section: certifications, as: bullets, class: columns, split: true }
+  - courses
+  - languages
+  - { section: passions, title: interests }
+  - custom
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: line
+        children:
+          - { tag: span, class: org, children: [{ field: company }] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - tag: div
+        class: line
+        children:
+          - { tag: span, class: role, children: [{ field: title }] }
+          - tag: span
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: line
+        children:
+          - { tag: span, class: org, children: [{ field: school }] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - tag: div
+        class: line
+        children:
+          - tag: span
+            class: role
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: span
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: line
+        children:
+          - {
+              tag: span,
+              class: org,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

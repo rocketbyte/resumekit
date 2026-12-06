@@ -1,0 +1,114 @@
+# Clinic: a calm single column for healthcare, nursing, allied health and
+# pharma. The name and headline beside a rounded tinted card of contact
+# details; every heading a pill trailing a hairline; licences and
+# certifications brought up under the summary as outlined badges with a drawn
+# check, since credentials are what a clinical reader looks for first.
+id: clinic
+component: Clinic
+prefix: tpl-clinic
+styleKey: ck
+
+layout:
+  - row:
+      - stack:
+          - name
+          - headline
+        class: identity
+      - contact: [phone, email, location]
+        links: true
+        icons: true
+        tag: div
+        itemTag: p
+        class: card
+    tag: header
+    class: head
+    block: true
+  - summary
+  - { section: certifications, as: bullets, class: badges, split: true }
+  - experience
+  - education
+  - { section: skills, groups: tags }
+  - languages
+  - achievements
+  - courses
+  - { section: passions, title: interests }
+  - custom
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ' | ', between: [company, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ' | ', between: [school, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

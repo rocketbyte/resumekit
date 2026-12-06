@@ -160,6 +160,7 @@ export const PLACEHOLDERS: Record<string, string> = {
      guidance string appears as document text, and "Language" is a substring
      of the "Languages" heading right above the field. */
   language: 'e.g. Spanish',
+  tech: 'Tools and technologies, separated by commas',
 };
 
 /** A blank experience entry: every field empty, every field guided. */

@@ -106,8 +106,14 @@ describe('there is nothing that could move a part of the document', () => {
      * within a collection — a domain operation the overlay records — and lives
      * in `collections/`, which is not this surface.
      */
+    /*
+     * The photo slot takes a FILE dropped from outside the page — the same
+     * operation as its "choose a photo" button — and moves nothing within it.
+     */
+    const receivesFiles = new Set([join('photo', 'PhotoSlot.tsx')]);
     const offenders: string[] = [];
     sources(SURFACE, (path) => {
+      if (receivesFiles.has(relative(SURFACE, path))) return;
       const src = readFileSync(path, 'utf8');
       for (const bad of ['onDrop', 'onDragOver', 'draggable=']) {
         if (src.includes(bad))

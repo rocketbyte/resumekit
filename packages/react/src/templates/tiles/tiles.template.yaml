@@ -1,0 +1,124 @@
+# Tiles: a card-built page for product, UX and project roles. A rounded indigo
+# banner holds the photo, the name, the headline and the contact details as
+# pills; below it every entry is a soft card of its own — a role, a degree, a
+# skill group, an achievement — in a main column beside a side column, so the
+# page reads as a board of pieces rather than a wall of text. Cards are drawn
+# on entries, which move to a new page whole, so a card never splits.
+id: tiles
+component: Tiles
+prefix: tpl-tiles
+styleKey: ti
+
+layout:
+  - row:
+      - avatar
+      - stack:
+          - name
+          - headline
+          - contact: [email, phone, location]
+            links: true
+            icons: true
+            tag: div
+        class: identity
+    tag: header
+    class: head
+    block: true
+  - row:
+      - stack:
+          - summary
+          - experience
+          - education
+          - custom
+        class: main
+      - stack:
+          - { section: skills, groups: tags }
+          - { section: achievements, title: keyAchievements }
+          - courses
+          - { section: certifications, as: bullets, split: true }
+          - languages
+          - { section: passions, title: interests }
+        class: side
+    class: body
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: card, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: when
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ' · ', between: [company, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - { bullets: bullets }
+      - tag: p
+        class: tools
+        offer: tech
+        children: [{ inlineList: tech, placeholder: tech }]
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: card, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: when
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ' · ', between: [school, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: card, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: when,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

@@ -15,7 +15,10 @@ import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { GridSkillGroup } from '../../kit/GridSkillGroup.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -46,6 +49,7 @@ export function EngineerDocument({ resume }: EngineerDocumentProps) {
     <article
       className="tpl-engineer"
       style={documentStyle('eng', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >

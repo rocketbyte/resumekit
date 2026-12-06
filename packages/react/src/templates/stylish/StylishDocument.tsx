@@ -13,10 +13,13 @@ import { Collection } from '../../collections/Collection.js';
 import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
-import { TagSkillGroup } from '../../kit/TagSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { BulletSkillGroup } from '../../kit/BulletSkillGroup.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -49,6 +52,7 @@ export function StylishDocument({ resume }: StylishDocumentProps) {
     <article
       className="tpl-stylish"
       style={documentStyle('st', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >
@@ -105,7 +109,7 @@ export function StylishDocument({ resume }: StylishDocumentProps) {
           )}
         </div>
 
-        <InitialsAvatar name={resume.name} className="tpl-stylish__avatar" />
+        <Avatar name={resume.name} className="tpl-stylish__avatar" />
       </header>
 
       <div className="tpl-stylish__body" data-layout="row">
@@ -135,15 +139,19 @@ export function StylishDocument({ resume }: StylishDocumentProps) {
               className="tpl-stylish__section"
               headingClassName="tpl-stylish__heading"
             >
-              <div className="tpl-skill-tags">
-                <Collection section="skills" items={resume.skills}>
-                  {({ item, path, chrome, itemProps }) => (
-                    <TagSkillGroup
-                      item={item}
-                      path={path}
-                      chrome={chrome}
-                      itemProps={itemProps}
-                    />
+              <div
+                className="tpl-keywords tpl-keywords--boxed"
+                data-block
+                data-split
+              >
+                <Collection
+                  section="skills"
+                  items={resume.skills}
+                  noun="skill"
+                  gap={false}
+                >
+                  {({ item, path }) => (
+                    <BulletSkillGroup item={item} path={path} />
                   )}
                 </Collection>
               </div>

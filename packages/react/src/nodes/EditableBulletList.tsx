@@ -1,5 +1,5 @@
 import { Suspense, lazy, useMemo } from 'react';
-import { useField } from '../fields/field-registry.js';
+import { useField, useFieldRegistry } from '../fields/field-registry.js';
 import { formatClass, formatInk, inkAttr } from './formatting.js';
 import { useFieldFormat } from '../presentation-context.js';
 import {
@@ -73,7 +73,7 @@ export function EditableBulletList({
    * What it owns is the one thing `useCollection` cannot see: a keystroke.
    */
   const { saveSoon } = useAutosave();
-  const { value: live, editing, selected, select, set } = useField(path, items);
+  const { value: live, editing, selected, set } = useField(path, items);
 
   /*
    * COPIES, where this used to `splice` an Immer draft inside `setProp`.
@@ -126,8 +126,71 @@ export function EditableBulletList({
     saveSoon();
   };
 
-  /* A press selects the field — Craft's `connect` used to attach this. */
-  const onMouseDown = editing ? () => select() : undefined;
+  /*
+   * Replace `remove` bullets from `start` with `insert` — the one operation
+   * behind the keyboard: Enter splits a bullet in two, Backspace at its start
+   * joins it to the one above, a multi-line paste becomes one bullet a line.
+   *
+   * Held to the collection's rules like the buttons are: a list that cannot
+   * grow is not split, and a join that would take a list under its minimum is
+   * refused. `false` when refused, so the caret is left where it was.
+   */
+  const splice = (start: number, remove: number, insert: string[]) => {
+    const current = guided ? [''] : live;
+    const length = current.length - remove + insert.length;
+    if (length > current.length && !bullets.canAdd) return false;
+    if (length < current.length && bullets.removeReason(start) !== undefined) {
+      return false;
+    }
+    set([
+      ...current.slice(0, start),
+      ...insert,
+      ...current.slice(start + remove),
+    ]);
+    saveSoon();
+    return true;
+  };
+
+  /*
+   * A press on the list but on no bullet — the gap between two, the margin
+   * beside a short one — opens the bullet NEAREST the pointer, caret at its
+   * end. A bullet's own text handles its press first (`AuthoredBullets`), and
+   * a control in the list is the control's.
+   */
+  const registry = useFieldRegistry();
+  const onMouseDown =
+    editing && registry
+      ? (event: React.MouseEvent<HTMLUListElement>) => {
+          const target = event.target as Element;
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (target.closest('[data-chrome], .tpl-input')) return;
+          event.preventDefault();
+          const rows = Array.from(
+            event.currentTarget.querySelectorAll(':scope > .tpl-bullet'),
+          );
+          let index = rows.length - 1;
+          let best = Infinity;
+          rows.forEach((row, at) => {
+            const r = row.getBoundingClientRect();
+            const dx = Math.max(
+              r.left - event.clientX,
+              0,
+              event.clientX - r.right,
+            );
+            const dy = Math.max(
+              r.top - event.clientY,
+              0,
+              event.clientY - r.bottom,
+            );
+            const distance = dx * dx + dy * dy;
+            if (distance < best) {
+              best = distance;
+              index = at;
+            }
+          });
+          registry.focus(path, { index: Math.max(index, 0), at: 'end' });
+        }
+      : undefined;
 
   const plain = shown.map((item, index) => (
     // Bullets have no identity of their own — they are strings the candidate
@@ -175,6 +238,7 @@ export function EditableBulletList({
             bullets={bullets}
             editing={selected}
             onEdit={edit}
+            onSplice={splice}
             placeholder={placeholder}
           />
         </Suspense>

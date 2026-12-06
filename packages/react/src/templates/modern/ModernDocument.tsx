@@ -14,9 +14,12 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { BulletSkillGroup } from '../../kit/BulletSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -49,6 +52,7 @@ export function ModernDocument({ resume }: ModernDocumentProps) {
     <article
       className="tpl-modern"
       style={documentStyle('md', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >
@@ -105,7 +109,7 @@ export function ModernDocument({ resume }: ModernDocumentProps) {
           )}
         </div>
 
-        <InitialsAvatar name={resume.name} className="tpl-modern__avatar" />
+        <Avatar name={resume.name} className="tpl-modern__avatar" />
       </header>
 
       <div className="tpl-modern__body" data-layout="row">
@@ -206,7 +210,11 @@ export function ModernDocument({ resume }: ModernDocumentProps) {
               className="tpl-modern__section"
               headingClassName="tpl-modern__heading"
             >
-              <div className="tpl-keywords" data-block data-split>
+              <div
+                className="tpl-keywords tpl-keywords--tags"
+                data-block
+                data-split
+              >
                 <Collection
                   section="skills"
                   items={resume.skills}

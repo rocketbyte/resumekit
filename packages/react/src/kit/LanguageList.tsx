@@ -39,23 +39,29 @@ function LevelChoice({ path, value }: { path: string; value: string }) {
 
   return (
     <>
-      {editing ? (
-        <select
-          className="tpl-language__choice"
-          value={live}
-          aria-label={t.language.level}
-          onChange={(e) => set(e.target.value)}
-        >
-          <option value="">{t.language.choose}</option>
-          {LANGUAGE_LEVELS.map((level) => (
-            <option key={level} value={level}>
-              {levels[level]}
-            </option>
-          ))}
-        </select>
-      ) : (
-        <span className="tpl-language__level">{word}</span>
-      )}
+      {/* The control sits INSIDE the word's box rather than replacing it, so
+          whatever a template draws around the level — Harvard's parentheses,
+          a colour, a column — is drawn around the control too, and editing
+          the document shows the line it prints. */}
+      <span className="tpl-language__level">
+        {editing ? (
+          <select
+            className="tpl-language__choice"
+            value={live}
+            aria-label={t.language.level}
+            onChange={(e) => set(e.target.value)}
+          >
+            <option value="">{t.language.choose}</option>
+            {LANGUAGE_LEVELS.map((level) => (
+              <option key={level} value={level}>
+                {levels[level]}
+              </option>
+            ))}
+          </select>
+        ) : (
+          word
+        )}
+      </span>
 
       {word && (
         <span className="tpl-language__meter" aria-hidden="true">

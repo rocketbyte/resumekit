@@ -1,0 +1,260 @@
+/*
+ * Ledger: a dense one-page record for finance, banking, accounting and
+ * consulting.
+ *
+ * One column. The heading bars are the template's whole voice: a solid band of
+ * the accent across the measure with the heading in white letter-spaced
+ * capitals, forced to print. Everything else is quiet — a serif body in black,
+ * entries in two tight lines with the dates and places flush right, square
+ * bullets — so a reader scanning for firms and years finds them at the margins.
+ */
+
+.tpl-ledger {
+  --tpl-heading-gap: calc(5pt * var(--lg-scale) * var(--lg-density));
+  --tpl-space-unit: calc(2pt * var(--lg-scale) * var(--lg-density));
+  --tpl-space-margin: var(--lg-margin);
+  --tpl-marker: calc(9pt * var(--lg-scale));
+
+  --lg-scale: 1;
+  --lg-ink: #111111;
+  --lg-font: 'Source Serif 4', 'Georgia', 'Times New Roman', serif;
+  --lg-sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --lg-accent: #1b2a41;
+  --lg-muted: #4a4f57;
+  --lg-density: 1;
+  --lg-margin: 0.55in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.5in * var(--lg-scale)) var(--lg-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--lg-ink);
+  font-family: var(--lg-font);
+  font-size: calc(9.8pt * var(--lg-scale));
+  line-height: 1.32;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+/* The double rule: a heavy band of the accent over a hairline, the ledger's
+   own closing lines. */
+.tpl-ledger__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(18pt * var(--lg-scale));
+  padding-bottom: calc(7pt * var(--lg-scale));
+  position: relative;
+  border-bottom: calc(3pt * var(--lg-scale)) solid var(--lg-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-ledger__head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: calc(-5pt * var(--lg-scale));
+  left: 0;
+  height: calc(0.8pt * var(--lg-scale));
+  background: var(--lg-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-ledger__identity {
+  min-width: 0;
+}
+
+.tpl-ledger__name {
+  margin: 0;
+  color: var(--lg-accent);
+  font-family: var(--lg-sans);
+  font-size: calc(23pt * var(--lg-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.tpl-ledger__headline {
+  margin: calc(3pt * var(--lg-scale)) 0 0;
+  color: var(--lg-muted);
+  font-family: var(--lg-sans);
+  font-size: calc(10pt * var(--lg-scale));
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.tpl-ledger__contact {
+  flex: none;
+  max-width: 46%;
+  margin: 0;
+  font-family: var(--lg-sans);
+  font-size: calc(8.6pt * var(--lg-scale));
+  line-height: 1.42;
+  text-align: right;
+}
+
+.tpl-ledger__contact-item {
+  margin: 0;
+}
+
+.tpl-ledger__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-ledger__section {
+  margin-top: calc(
+    11pt * var(--lg-scale) * var(--lg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-ledger__head + .tpl-ledger__section {
+  margin-top: calc(
+    13pt * var(--lg-scale) * var(--lg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-ledger__section + .tpl-ledger__section {
+  margin-top: calc(
+    11pt * var(--lg-scale) * var(--lg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The bar: a band of the accent, forced to print, the heading reversed out. */
+.tpl-ledger__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  padding: calc(2.4pt * var(--lg-scale)) calc(6pt * var(--lg-scale))
+    calc(2pt * var(--lg-scale));
+  background: var(--lg-accent);
+  color: #ffffff;
+  font-family: var(--lg-sans);
+  font-size: calc(8.8pt * var(--lg-scale));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-ledger__prose {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-ledger__entry {
+  margin-top: calc(
+    6pt * var(--lg-scale) * var(--lg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-ledger__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-ledger__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--lg-scale));
+}
+
+.tpl-ledger__org {
+  font-family: var(--lg-sans);
+  font-size: calc(9.4pt * var(--lg-scale));
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tpl-ledger__role {
+  font-style: italic;
+}
+
+.tpl-ledger__where,
+.tpl-ledger__dates {
+  flex: none;
+  color: var(--lg-muted);
+  font-family: var(--lg-sans);
+  font-size: calc(8.8pt * var(--lg-scale));
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tpl-ledger__where {
+  font-weight: 700;
+}
+
+.tpl-ledger .tpl-bullets {
+  margin: calc(2pt * var(--lg-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-ledger .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* A small square in the accent: drawn, so it extracts nothing. */
+.tpl-ledger .tpl-bullet::before {
+  content: '';
+  width: calc(3.2pt * var(--lg-scale));
+  height: calc(3.2pt * var(--lg-scale));
+  margin-top: calc(4.4pt * var(--lg-scale));
+  background: var(--lg-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* Certifications: two to a line, each its own row. */
+.tpl-ledger__columns .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(18pt * var(--lg-scale));
+  row-gap: calc(1.5pt * var(--lg-scale));
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-ledger {
+  --tpl-skill-grid-label: calc(112pt * var(--lg-scale));
+  --tpl-skill-grid-gutter: calc(10pt * var(--lg-scale));
+  --tpl-skill-grid-column: calc(150pt * var(--lg-scale));
+  --tpl-skill-grid-gap: calc(10pt * var(--lg-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(2pt * var(--lg-scale) * var(--lg-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-described-gap: calc(5pt * var(--lg-scale) * var(--lg-density));
+  --tpl-described-lead: 0pt;
+  --tpl-language-name: calc(112pt * var(--lg-scale));
+  --tpl-language-gap: calc(10pt * var(--lg-scale));
+  --tpl-language-lead: calc(2pt * var(--lg-scale) * var(--lg-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--lg-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--lg-scale));
+  --tpl-language-meter-ink: var(--lg-accent);
+}
+
+.tpl-ledger .tpl-skill-grid__label {
+  font-family: var(--lg-sans);
+  font-size: calc(8.8pt * var(--lg-scale));
+  letter-spacing: 0.02em;
+}
+
+.tpl-ledger .tpl-described__title {
+  font-family: var(--lg-sans);
+  font-size: calc(9.2pt * var(--lg-scale));
+  font-weight: 700;
+}

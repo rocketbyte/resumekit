@@ -31,6 +31,8 @@ export interface TemplateDocumentProps {
    * the page.
    */
   shrinkToFit?: boolean;
+  /** The page is ready to be seen — see `PagedSheetProps.onReady`. */
+  onReady?: () => void;
 }
 
 /**
@@ -54,6 +56,7 @@ export function TemplateDocument({
   presentation,
   sheetGap,
   shrinkToFit = false,
+  onReady,
 }: TemplateDocumentProps) {
   const templateId = presentation?.template_id ?? DEFAULT_TEMPLATE_ID;
   const { Document } = TEMPLATE_RENDERERS[templateId];
@@ -70,6 +73,7 @@ export function TemplateDocument({
         style={presentation?.style}
         formats={presentation?.formats}
         language={presentation?.language}
+        photo={presentation?.photo}
       >
         {/*
          * The recorded space, with no way to change it.
@@ -95,6 +99,7 @@ export function TemplateDocument({
             value={{ sections: presentation?.section_spacing }}
           >
             <PagedSheet
+              onReady={onReady}
               sheetGap={sheetGap}
               minZoom={shrinkToFit ? SHRINK_MIN : 1}
               measureKey={JSON.stringify([

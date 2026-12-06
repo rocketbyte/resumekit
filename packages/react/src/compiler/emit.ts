@@ -49,10 +49,12 @@ interface EntryUses {
   separator: boolean;
   placeholder: boolean;
   chip: boolean;
+  authoring: boolean;
 }
 
 function walk(nodes: EntryNode[] | undefined, uses: EntryUses): void {
   for (const n of nodes ?? []) {
+    if (n.offer) uses.authoring = true;
     if ('tag' in n) walk(n.children, uses);
     else if ('fragment' in n) walk(n.fragment, uses);
     else if ('field' in n) {
@@ -70,6 +72,7 @@ function walk(nodes: EntryNode[] | undefined, uses: EntryUses): void {
 
 /** The node's own condition, as a JS expression over `item`; or none. */
 function condition(n: EntryNode): string | undefined {
+  if (n.offer) return `(item.${n.offer}.length > 0 || authoring)`;
   if (n.whenAny) return `(${n.whenAny.map((f) => `item.${f}`).join(' || ')})`;
   if (n.when === undefined) return undefined;
   const all = typeof n.when === 'string' ? [n.when] : n.when;
@@ -142,6 +145,7 @@ function emitEntry(d: TemplateDescription, entry: Entry): string {
     `  item,\n  path,\n  chrome,\n  itemProps,\n}: {\n` +
     `  item: ${entry.type};\n  path: string;\n  chrome: ReactNode;\n  itemProps: ItemRootProps;\n}) {\n` +
     (uses.placeholder ? `  const { placeholder } = useEditorText();\n` : '') +
+    (uses.authoring ? `  const authoring = useAuthoring() !== null;\n` : '') +
     `  return (\n<${r.tag}${attrs}>\n{chrome}\n${children}\n</${r.tag}>\n  );\n}\n`
   );
 }
@@ -154,6 +158,7 @@ function emptyUses(): EntryUses {
     separator: false,
     placeholder: false,
     chip: false,
+    authoring: false,
   };
 }
 
@@ -175,6 +180,8 @@ function emitEntries(d: TemplateDescription): string {
     uses.placeholder && `import { useEditorText } from '../../i18n/index.js';`,
     uses.separator && `import { Separator } from '../../kit/Separator.js';`,
     uses.chip && `import { InitialsChip } from '../../kit/InitialsChip.js';`,
+    uses.authoring &&
+      `import { useAuthoring } from '../../collections/authoring-context.js';`,
   ].filter(Boolean);
   return (
     generatedHeader(d.id) +
@@ -534,7 +541,7 @@ function emitLayout(c: Ctx, n: LayoutNode, flow = false): string {
         `</${n.tag}>\n)}`
       );
     case 'avatar':
-      return `<InitialsAvatar name={resume.name} className=${q(cls(d, n.class))} />`;
+      return `<Avatar name={resume.name} className=${q(cls(d, n.class))} />`;
     case 'monogram': {
       const initials = n.inner
         ? `<span>{monogram(resume.name)}</span>`
@@ -566,11 +573,22 @@ function emitLayout(c: Ctx, n: LayoutNode, flow = false): string {
           : []),
         ...(n.icons ? ['tpl-contact-icons'] : []),
       ].join(' ');
+      /* The details in their order; with `linksAt`, the links stand between
+         the fields before it and the fields after it. */
+      const details = (only?: string[]) =>
+        `{${v}${only ? `.filter(({ field }) => ${JSON.stringify(only).replace(/"/g, "'")}.includes(field))` : ''}.map(({ ${n.item ? 'field, ' : ''}path, value, placeholder }) => (\n${each}\n))}\n`;
+      const at = n.linksAt;
+      const body =
+        at !== undefined && at < n.fields.length
+          ? details(n.fields.slice(0, at)) +
+            `${links}\n` +
+            details(n.fields.slice(at))
+          : details() + `${links}\n`;
       return (
         `{${contactCondition(c, n)} && (\n` +
         `<${n.tag} className=${q(own)}${n.block ? ' data-block' : ''}>\n` +
-        `{${v}.map(({ ${n.item ? 'field, ' : ''}path, value, placeholder }) => (\n${each}\n))}\n` +
-        `${links}\n</${n.tag}>\n)}`
+        body +
+        `</${n.tag}>\n)}`
       );
     }
     case 'links':
@@ -682,14 +700,13 @@ function emitDocument(d: TemplateDescription): string {
       `import { GridSkillGroup } from '../../kit/GridSkillGroup.js';`,
     groups === 'tags' &&
       `import { TagSkillGroup } from '../../kit/TagSkillGroup.js';`,
-    has('avatar') &&
-      `import { InitialsAvatar } from '../../kit/InitialsAvatar.js';`,
+    has('avatar') && `import { Avatar } from '../../kit/Avatar.js';`,
     has('monogram') && `import { monogram } from '../../kit/monogram.js';`,
     textShapes.length > 0 &&
       `import { ${textShapes.join(', ')} } from '../../kit/textShapes.js';`,
     contactNodes.length > 0 &&
       `import { useContactLines } from '../../kit/contact.js';`,
-    `import { documentStyle } from '../../kit/documentStyle.js';`,
+    `import { documentStyle, documentStyleAttributes } from '../../kit/documentStyle.js';`,
     `import { Heading } from '../../kit/Heading.js';`,
     linkFields && `import { LinkField } from '../../nodes/LinkField.js';`,
     entryNames.length > 0 &&
@@ -728,7 +745,7 @@ function emitDocument(d: TemplateDescription): string {
     (d.headingAccent !== undefined
       ? `  const headingLead = { count: ${d.headingAccent}, className: ${q(cls(d, 'heading-lead'))} };\n\n`
       : '') +
-    `  return (\n<article\nclassName=${q(d.prefix)}\nstyle={documentStyle(${q(d.styleKey)}, style)}\n` +
+    `  return (\n<article\nclassName=${q(d.prefix)}\nstyle={documentStyle(${q(d.styleKey)}, style)}\n{...documentStyleAttributes(style)}\n` +
     `aria-label={doc.t.resume}\nlang={doc.locale}\n>\n` +
     d.layout.map((n) => emitLayout(c, n)).join('\n\n') +
     `\n</article>\n  );\n}\n`

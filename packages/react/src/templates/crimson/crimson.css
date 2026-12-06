@@ -267,7 +267,7 @@
  */
 .tpl-crimson {
   --tpl-skill-grid-label: calc(78pt * var(--crm-scale));
-  --tpl-skill-grid-column: calc(100pt * var(--crm-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--crm-scale));
   --tpl-skill-grid-gutter: calc(10pt * var(--crm-scale));
   --tpl-skill-grid-gap: calc(8pt * var(--crm-scale));
   --tpl-skill-grid-lead: 0pt;

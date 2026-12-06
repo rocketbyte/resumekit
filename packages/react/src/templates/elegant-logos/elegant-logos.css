@@ -50,7 +50,7 @@
 
 .tpl-ell__name {
   margin: 0;
-  font-size: calc(20pt * var(--ell-scale));
+  font-size: calc(18pt * var(--ell-scale));
   font-weight: 700;
   line-height: 1.1;
   color: var(--ell-ink);
@@ -59,7 +59,7 @@
 
 .tpl-ell__headline {
   margin: calc(3pt * var(--ell-scale)) 0 0;
-  font-size: calc(12.5pt * var(--ell-scale));
+  font-size: calc(10.5pt * var(--ell-scale));
   font-weight: 400;
   line-height: 1.25;
   color: var(--ell-accent);
@@ -184,7 +184,7 @@
   margin: 0 0 calc(6pt * var(--ell-scale));
   padding-bottom: calc(3pt * var(--ell-scale));
   border-bottom: 1pt solid var(--ell-line);
-  font-size: calc(13pt * var(--ell-scale));
+  font-size: calc(10pt * var(--ell-scale));
   font-weight: 400;
   line-height: 1.2;
   text-transform: uppercase;
@@ -245,7 +245,7 @@
 }
 
 .tpl-ell__role {
-  font-size: calc(11pt * var(--ell-scale));
+  font-size: calc(9.5pt * var(--ell-scale));
   line-height: 1.25;
   color: var(--ell-ink);
 }
@@ -261,7 +261,7 @@
 
 .tpl-ell__org {
   margin-top: calc(1pt * var(--ell-scale));
-  font-size: calc(10pt * var(--ell-scale));
+  font-size: calc(8.5pt * var(--ell-scale));
   line-height: 1.25;
   color: var(--ell-accent);
 }
@@ -337,7 +337,7 @@
   --tpl-described-gap: calc(9pt * var(--ell-scale));
   --tpl-described-lead: calc(2pt * var(--ell-scale));
   --tpl-described-title-ink: var(--ell-ink);
-  --tpl-described-title-size: calc(10.5pt * var(--ell-scale));
+  --tpl-described-title-size: calc(9pt * var(--ell-scale));
   --tpl-described-title-weight: 400;
   --tpl-described-title-leading: 1.25;
   --tpl-described-body-size: calc(7.8pt * var(--ell-scale));

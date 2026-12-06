@@ -1,0 +1,106 @@
+# Facet: a sharp single column for sales, business development and account
+# management. Cut navy and gold facets fill the top corner; the name is set in
+# condensed capitals with the surname in navy; every heading is a slanted navy
+# tab trailing a gold rule; dates sit in slanted gold tags; and the key
+# achievements come straight after the summary as a two-up grid of wins, since
+# numbers are what a sales reader scans for.
+id: facet
+component: Facet
+prefix: tpl-facet
+styleKey: fc
+
+layout:
+  - stack:
+      - { name: name, split: true }
+      - headline
+      - contact: [phone, email, location]
+        links: true
+        icons: true
+    tag: header
+    class: head
+    block: true
+  - summary
+  - {
+      section: achievements,
+      title: keyAchievements,
+      kit: [tpl-described--grid],
+    }
+  - experience
+  - { section: skills, groups: tags }
+  - education
+  - { section: certifications, as: bullets, class: listed, split: true }
+  - languages
+  - courses
+  - { section: passions, title: interests }
+  - custom
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { tag: span, class: company, children: [{ field: company }] }
+          - { separator: ' · ', between: [company, location] }
+          - { field: location, optional: true }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { tag: span, class: company, children: [{ field: school }] }
+          - { separator: ' · ', between: [school, location] }
+          - { field: location, optional: true }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

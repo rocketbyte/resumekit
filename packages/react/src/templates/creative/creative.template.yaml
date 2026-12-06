@@ -9,7 +9,7 @@ layout:
           [
             name,
             headline,
-            { contact: [phone, email, location], links: true, icons: true },
+            { contact: [phone, email, links, location], icons: true },
           ]
         class: identity
       - avatar

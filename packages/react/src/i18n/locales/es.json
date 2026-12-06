@@ -53,6 +53,20 @@
       "url": "Enlace",
       "ok": "Aceptar"
     },
+    "photo": {
+      "add": "Añadir una foto",
+      "change": "Cambiar la foto",
+      "remove": "Quitar la foto",
+      "pick": "Foto",
+      "uploading": "Subiendo…",
+      "errors": {
+        "type": "Elige una imagen JPEG, PNG o WebP.",
+        "size": "Elige una imagen de menos de {size}.",
+        "decode": "Este archivo no se pudo leer como imagen.",
+        "upload": "No se pudo subir la foto. Inténtalo de nuevo.",
+        "source": "No se pudo guardar la foto. Inténtalo de nuevo."
+      }
+    },
     "library": {
       "action": "Añadir desde tu perfil profesional",
       "actionLabel": "Añadir desde tu perfil profesional a {this}",
@@ -288,7 +302,8 @@
       "course_description": "Una o dos líneas: qué abarcó y quién lo impartió.",
       "passion_title": "Un interés",
       "passion_description": "Una o dos líneas sobre qué te atrae de él.",
-      "language": "p. ej. Inglés"
+      "language": "p. ej. Inglés",
+      "tech": "Herramientas y tecnologías, separadas por comas"
     },
     "dateIssues": {
       "ends-before-start": "Termina antes de empezar: revisa las fechas.",

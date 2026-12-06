@@ -1,5 +1,6 @@
 /*
- * The initials a template draws where its reference shows a portrait.
+ * The photo, or the initials, a template draws where its reference shows a
+ * portrait.
  *
  * Every measurement is a template's to set — it is the template that knows how
  * big the slot is — so this file holds only what is true of all of them: a
@@ -20,6 +21,159 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
+  /* Holds the photo; offsets nothing. A template that positions its slot
+     overrides this, and the photo follows. */
+  position: relative;
+}
+
+/*
+ * The photo fills the slot's padding box, inside its ring, in its shape. A
+ * template's decoration on the slot's own pseudo-elements stays where it was:
+ * `::before` behind, `::after` above.
+ */
+.tpl-avatar__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Editing the photo ──────────────────────────────────────────────────────
+ * Every control is absolutely positioned and `data-chrome`, so the slot
+ * measures the same in the editor as on paper. */
+
+.tpl-avatar__pick {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 12%;
+  border: 0;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 0);
+  color: #ffffff;
+  font:
+    600 9px/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.tpl-avatar__pick > span {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tpl-avatar__pick:hover,
+.tpl-avatar__pick:focus-visible,
+.tpl-avatar[data-dropping] .tpl-avatar__pick,
+.tpl-avatar[aria-busy] .tpl-avatar__pick {
+  background: rgb(0 0 0 / 0.42);
+}
+
+.tpl-avatar__pick:hover > span,
+.tpl-avatar__pick:focus-visible > span,
+.tpl-avatar[data-dropping] .tpl-avatar__pick > span,
+.tpl-avatar[aria-busy] .tpl-avatar__pick > span {
+  opacity: 1;
+}
+
+.tpl-avatar__pick:focus-visible {
+  outline: 2px solid var(--tpl-accent-ink, currentcolor);
+  outline-offset: 2px;
+}
+
+.tpl-avatar[data-dropping] .tpl-avatar__pick {
+  outline: 2px dashed #ffffff;
+  outline-offset: -4px;
+}
+
+.tpl-avatar[aria-busy] .tpl-avatar__pick {
+  cursor: progress;
+}
+
+.tpl-avatar__remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgb(var(--tpl-chrome-line, 0 0 0) / 0.08);
+  border-radius: 50%;
+  background: var(--tpl-chrome, #ffffff);
+  color: var(--tpl-chrome-ink, #373742);
+  font:
+    500 14px/1 system-ui,
+    sans-serif;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+
+.tpl-avatar--editable:hover .tpl-avatar__remove,
+.tpl-avatar__remove:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tpl-avatar__remove:hover {
+  color: var(--tpl-danger, #b42318);
+}
+
+.tpl-avatar__remove:focus-visible {
+  outline: 2px solid var(--tpl-accent-ink, currentcolor);
+  outline-offset: 1px;
+}
+
+.tpl-avatar__error {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: 180px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--tpl-danger, #b42318);
+  color: #ffffff;
+  font:
+    500 11px/1.35 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpl-avatar__pick,
+  .tpl-avatar__pick > span,
+  .tpl-avatar__remove {
+    transition: none;
+  }
+}
+
+@media print {
+  .tpl-avatar__pick,
+  .tpl-avatar__remove,
+  .tpl-avatar__error {
+    display: none !important;
+  }
 }
 
 /*

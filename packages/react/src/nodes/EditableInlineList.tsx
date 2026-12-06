@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useField } from '../fields/field-registry.js';
+import { useFieldPress } from '../fields/useFieldPress.js';
 import { formatClass, formatInk, inkAttr } from './formatting.js';
 import { useFieldFormat } from '../presentation-context.js';
 import { useAutosave } from '../autosave-context.js';
@@ -49,7 +50,7 @@ export function EditableInlineList({
 }: EditableInlineListProps) {
   const format = useFieldFormat(path);
   const picture = usePicture();
-  const { value, editing, selected, select, set } = useField(path, items);
+  const { value, editing, selected, set } = useField(path, items);
 
   /* Typing, so deferred — the same bargain `EditableText` makes. */
   const { saveSoon } = useAutosave();
@@ -73,7 +74,7 @@ export function EditableInlineList({
   };
 
   /* A press selects the field — Craft's `connect` used to attach this. */
-  const onMouseDown = editing ? () => select() : undefined;
+  const onMouseDown = useFieldPress(path, editing && !selected);
 
   return (
     <span
@@ -99,6 +100,7 @@ export function EditableInlineList({
           value={text}
           placeholder={placeholder}
           label={path}
+          path={path}
           onChange={change}
         />
       ) : (

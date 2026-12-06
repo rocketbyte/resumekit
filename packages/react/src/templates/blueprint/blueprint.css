@@ -1,0 +1,283 @@
+/*
+ * Blueprint: a technical page for engineering, construction, manufacturing
+ * and operations.
+ *
+ * The header is a drawing's title block: a blueprint-blue panel ruled with a
+ * fine grid, divided into cells by white rules — the name and the headline in
+ * the top row, one contact detail to a cell in the row beneath. Below it the
+ * page turns white, and each heading carries a dimension line, ticked at both
+ * ends, across the rest of its column. The grid, the cell rules and the ticks
+ * are backgrounds and borders: none of them is text.
+ */
+
+.tpl-blueprint {
+  --tpl-heading-gap: calc(8pt * var(--bp-scale) * var(--bp-density));
+  --tpl-space-unit: calc(2pt * var(--bp-scale) * var(--bp-density));
+  --tpl-space-margin: var(--bp-margin);
+  --tpl-marker: calc(10pt * var(--bp-scale));
+
+  --bp-scale: 1;
+  --bp-ink: #18202b;
+  --bp-font: 'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --bp-accent: #1f4e8c;
+  --bp-deep: #173c6d;
+  --bp-muted: #5a6677;
+  --bp-cell: rgb(255 255 255 / 55%);
+  --bp-grid: rgb(255 255 255 / 9%);
+  --bp-density: 1;
+  --bp-margin: 0.55in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.5in * var(--bp-scale)) var(--bp-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--bp-ink);
+  font-family: var(--bp-font);
+  font-size: calc(9.3pt * var(--bp-scale));
+  line-height: 1.45;
+}
+
+/* ── Title block ────────────────────────────────────────────────────────── */
+
+.tpl-blueprint__head {
+  border: calc(2pt * var(--bp-scale)) solid var(--bp-deep);
+  background-color: var(--bp-accent);
+  background-image:
+    linear-gradient(var(--bp-grid) 0.75pt, transparent 0.75pt),
+    linear-gradient(90deg, var(--bp-grid) 0.75pt, transparent 0.75pt);
+  background-size: calc(10pt * var(--bp-scale)) calc(10pt * var(--bp-scale));
+  color: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-blueprint__titles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+}
+
+.tpl-blueprint__name {
+  margin: 0;
+  padding: calc(14pt * var(--bp-scale)) calc(16pt * var(--bp-scale));
+  font-size: calc(26pt * var(--bp-scale));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.tpl-blueprint__headline {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: calc(10pt * var(--bp-scale)) calc(16pt * var(--bp-scale));
+  border-left: 0.75pt solid var(--bp-cell);
+  font-size: calc(10.6pt * var(--bp-scale));
+  line-height: 1.35;
+}
+
+/* One contact detail to a cell, the row ruled off from the titles above. */
+.tpl-blueprint__cells {
+  --tpl-contact-icon-ink: #ffffff;
+  --tpl-contact-icon-size: calc(9pt * var(--bp-scale));
+  --tpl-contact-icon-gap: calc(6pt * var(--bp-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  border-top: 0.75pt solid var(--bp-cell);
+  font-size: calc(8.8pt * var(--bp-scale));
+}
+
+.tpl-blueprint__contact-item {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: calc(5pt * var(--bp-scale)) calc(12pt * var(--bp-scale));
+}
+
+.tpl-blueprint__contact-item + .tpl-blueprint__contact-item {
+  border-left: 0.75pt solid var(--bp-cell);
+}
+
+.tpl-blueprint__cells .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Columns and sections ───────────────────────────────────────────────── */
+
+.tpl-blueprint__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(168pt * var(--bp-scale));
+  column-gap: calc(24pt * var(--bp-scale));
+}
+
+/* The side column stands against the right edge: its rails go in the right
+   margin. */
+.tpl-blueprint__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--tpl-space-margin) + 12px);
+}
+
+.tpl-blueprint__section {
+  margin-top: calc(
+    16pt * var(--bp-scale) * var(--bp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-blueprint__section + .tpl-blueprint__section {
+  margin-top: calc(
+    16pt * var(--bp-scale) * var(--bp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading and its dimension line: a hairline across the column with a
+   tick at each end, drawn as one box's borders and a centred stroke. */
+.tpl-blueprint__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(8pt * var(--bp-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--bp-accent);
+  font-size: calc(9.6pt * var(--bp-scale));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-blueprint__heading::after {
+  content: '';
+  flex: 1 1 auto;
+  height: calc(7pt * var(--bp-scale));
+  border-right: 0.75pt solid currentcolor;
+  border-left: 0.75pt solid currentcolor;
+  background: linear-gradient(currentcolor, currentcolor) center / 100% 0.75pt
+    no-repeat;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-blueprint__prose {
+  margin: 0;
+  font-size: calc(9.8pt * var(--bp-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-blueprint__entry {
+  margin-top: calc(
+    11pt * var(--bp-scale) * var(--bp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-blueprint__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-blueprint__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--bp-scale));
+}
+
+.tpl-blueprint__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.8pt * var(--bp-scale));
+  font-weight: 700;
+}
+
+.tpl-blueprint__dates {
+  flex: none;
+  margin: 0;
+  color: var(--bp-accent);
+  font-size: calc(8.6pt * var(--bp-scale));
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tpl-blueprint__org {
+  margin: 0;
+  color: var(--bp-accent);
+}
+
+.tpl-blueprint__where {
+  color: var(--bp-muted);
+}
+
+.tpl-blueprint .tpl-bullets {
+  margin: calc(4pt * var(--bp-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-blueprint .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* Room between an entry's bullets only. */
+.tpl-blueprint__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(1.5pt * var(--bp-scale));
+}
+
+/* A small outlined square, drawn: it extracts nothing. */
+.tpl-blueprint .tpl-bullet::before {
+  content: '';
+  box-sizing: border-box;
+  width: calc(4.5pt * var(--bp-scale));
+  height: calc(4.5pt * var(--bp-scale));
+  margin-top: calc(4.4pt * var(--bp-scale));
+  border: calc(1pt * var(--bp-scale)) solid var(--bp-accent);
+}
+
+/* The role's tools, as a spec line under its bullets. */
+.tpl-blueprint__stack {
+  margin: calc(5pt * var(--bp-scale)) 0 0;
+  padding-left: calc(8pt * var(--bp-scale));
+  border-left: calc(2pt * var(--bp-scale)) solid var(--bp-accent);
+  color: var(--bp-muted);
+  font-size: calc(8.6pt * var(--bp-scale));
+}
+
+.tpl-blueprint__side .tpl-bullets {
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-blueprint {
+  --tpl-skill-grid-label: calc(160pt * var(--bp-scale));
+  --tpl-skill-grid-gutter: calc(8pt * var(--bp-scale));
+  --tpl-skill-grid-column: calc(160pt * var(--bp-scale));
+  --tpl-skill-grid-gap: calc(8pt * var(--bp-scale));
+  --tpl-skill-grid-lead: calc(1pt * var(--bp-scale));
+  --tpl-skill-grid-rhythm: calc(6pt * var(--bp-scale) * var(--bp-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--bp-accent);
+  --tpl-described-gap: calc(8pt * var(--bp-scale) * var(--bp-density));
+  --tpl-described-lead: calc(1pt * var(--bp-scale));
+  --tpl-language-name: calc(52pt * var(--bp-scale));
+  --tpl-language-gap: calc(6pt * var(--bp-scale));
+  --tpl-language-lead: calc(4pt * var(--bp-scale) * var(--bp-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.92em;
+  --tpl-language-step: calc(5.5pt * var(--bp-scale));
+  --tpl-language-step-gap: calc(2pt * var(--bp-scale));
+  --tpl-language-meter-ink: var(--bp-accent);
+}
+
+.tpl-blueprint .tpl-skill-grid__label {
+  font-size: calc(8.2pt * var(--bp-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tpl-blueprint .tpl-described__title {
+  font-weight: 700;
+}

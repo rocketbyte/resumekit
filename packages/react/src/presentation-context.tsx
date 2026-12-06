@@ -26,6 +26,11 @@ export interface DocumentPresentation {
   formats?: ResumeFormats;
   /** The document's language, which its printed words follow. Absent is English. */
   language?: string;
+  /**
+   * The candidate's photo, by address (`ResumePresentation.photo`). Absent, or
+   * not a safe photo source, draws the initials in its place.
+   */
+  photo?: string;
 }
 
 const PresentationContext = createContext<DocumentPresentation>({});
@@ -34,13 +39,14 @@ export function DocumentPresentationProvider({
   style,
   formats,
   language,
+  photo,
   children,
 }: DocumentPresentation & { children: ReactNode }) {
   // Keyed on the values themselves, so a parent re-render that changed neither
   // does not cascade a new context object through the whole document.
   const value = useMemo(
-    () => ({ style, formats, language }),
-    [style, formats, language],
+    () => ({ style, formats, language, photo }),
+    [style, formats, language, photo],
   );
   return (
     <PresentationContext.Provider value={value}>
@@ -63,6 +69,11 @@ export function useDocumentStyle(): DocumentStyle | undefined {
  */
 export function useDocumentLanguage(): string | undefined {
   return useContext(PresentationContext).language;
+}
+
+/** The photo the document draws, as given: check it before drawing it. */
+export function useDocumentPhoto(): string | undefined {
+  return useContext(PresentationContext).photo;
 }
 
 export function useDocumentFormats(): ResumeFormats | undefined {

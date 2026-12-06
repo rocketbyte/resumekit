@@ -1,0 +1,272 @@
+/*
+ * Regent: a centred, formal page for law, hospitality, luxury and executive
+ * support.
+ *
+ * Symmetry is the design. The monogram, the name, the headline, the contact
+ * line, every heading and the summary are centred on the page's axis; only the
+ * entries are set flush, as four corners, because a reader scans down their
+ * left edge for roles and down the right for years. The ornaments — the double
+ * ring, the hairlines either side of a heading, the diamonds between contact
+ * details — are drawn, and carry no text.
+ */
+
+.tpl-regent {
+  --tpl-heading-gap: calc(8pt * var(--rg-scale) * var(--rg-density));
+  --tpl-space-unit: calc(2pt * var(--rg-scale) * var(--rg-density));
+  --tpl-space-margin: var(--rg-margin);
+  --tpl-marker: calc(12pt * var(--rg-scale));
+
+  --rg-scale: 1;
+  --rg-ink: #1d1d1b;
+  --rg-font: 'EB Garamond', 'Garamond', 'Times New Roman', serif;
+  --rg-display: 'Playfair Display', 'Georgia', serif;
+  --rg-accent: #1f4d3a;
+  --rg-muted: #5a5a55;
+  --rg-hair: #b9b6ad;
+  --rg-density: 1;
+  --rg-margin: 0.75in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.6in * var(--rg-scale)) var(--rg-margin) 0.65in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--rg-ink);
+  font-family: var(--rg-font);
+  font-size: calc(11pt * var(--rg-scale));
+  line-height: 1.34;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-regent__head {
+  text-align: center;
+}
+
+/* The initials in a fine double ring: a border and an outline, both drawn. */
+.tpl-regent__monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(46pt * var(--rg-scale));
+  height: calc(46pt * var(--rg-scale));
+  border: 0.75pt solid var(--rg-accent);
+  border-radius: 50%;
+  outline: 0.75pt solid var(--rg-accent);
+  outline-offset: calc(2.5pt * var(--rg-scale));
+  color: var(--rg-accent);
+  font-family: var(--rg-display);
+  font-size: calc(15pt * var(--rg-scale));
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.tpl-regent__name {
+  margin: calc(14pt * var(--rg-scale)) 0 0;
+  font-family: var(--rg-display);
+  font-size: calc(25pt * var(--rg-scale));
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.tpl-regent__headline {
+  margin: calc(4pt * var(--rg-scale)) 0 0;
+  color: var(--rg-accent);
+  font-size: calc(12.5pt * var(--rg-scale));
+  font-style: italic;
+}
+
+.tpl-regent__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(2pt * var(--rg-scale)) 0;
+  margin: calc(8pt * var(--rg-scale)) 0 0;
+  color: var(--rg-muted);
+  font-size: calc(10pt * var(--rg-scale));
+  letter-spacing: 0.04em;
+}
+
+.tpl-regent__contact-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* A small diamond between details, drawn — the line still extracts as the
+   details alone. */
+.tpl-regent__contact-item + .tpl-regent__contact-item::before {
+  content: '';
+  width: calc(3.4pt * var(--rg-scale));
+  height: calc(3.4pt * var(--rg-scale));
+  margin: 0 calc(9pt * var(--rg-scale));
+  background: var(--rg-accent);
+  transform: rotate(45deg);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-regent__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-regent__section {
+  margin-top: calc(
+    15pt * var(--rg-scale) * var(--rg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-regent__head + .tpl-regent__section {
+  margin-top: calc(
+    18pt * var(--rg-scale) * var(--rg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-regent__section + .tpl-regent__section {
+  margin-top: calc(
+    15pt * var(--rg-scale) * var(--rg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Centred small capitals between two hairlines. */
+.tpl-regent__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(12pt * var(--rg-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--rg-accent);
+  font-family: var(--rg-display);
+  font-size: calc(10.5pt * var(--rg-scale));
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tpl-regent__heading::before,
+.tpl-regent__heading::after {
+  content: '';
+  flex: 1 1 0;
+  border-top: 0.6pt solid var(--rg-hair);
+}
+
+/* The summary on the axis, in italics, on a narrower measure. */
+.tpl-regent__prose {
+  max-width: 88%;
+  margin: 0 auto;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-regent__entry {
+  margin-top: calc(
+    9pt * var(--rg-scale) * var(--rg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-regent__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-regent__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(14pt * var(--rg-scale));
+}
+
+.tpl-regent__title {
+  font-size: calc(11.5pt * var(--rg-scale));
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.tpl-regent__org {
+  color: var(--rg-accent);
+  font-style: italic;
+}
+
+.tpl-regent__dates,
+.tpl-regent__where {
+  flex: none;
+  color: var(--rg-muted);
+  font-size: calc(10pt * var(--rg-scale));
+  letter-spacing: 0.04em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tpl-regent__where {
+  font-style: italic;
+}
+
+.tpl-regent .tpl-bullets {
+  margin: calc(3pt * var(--rg-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-regent .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* A short rule, drawn: it extracts nothing. */
+.tpl-regent .tpl-bullet::before {
+  content: '';
+  width: calc(6pt * var(--rg-scale));
+  margin-top: 0.68em;
+  border-top: 0.75pt solid var(--rg-accent);
+}
+
+.tpl-regent__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(18pt * var(--rg-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-regent {
+  --tpl-skill-grid-label: calc(120pt * var(--rg-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--rg-scale));
+  --tpl-skill-grid-column: calc(140pt * var(--rg-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--rg-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(3pt * var(--rg-scale) * var(--rg-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--rg-accent);
+  --tpl-described-gap: calc(7pt * var(--rg-scale) * var(--rg-density));
+  --tpl-described-lead: calc(1pt * var(--rg-scale));
+  --tpl-language-name: calc(120pt * var(--rg-scale));
+  --tpl-language-gap: calc(12pt * var(--rg-scale));
+  --tpl-language-lead: calc(3pt * var(--rg-scale) * var(--rg-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--rg-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--rg-scale));
+  --tpl-language-meter-ink: var(--rg-accent);
+}
+
+.tpl-regent .tpl-skill-grid__label {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.tpl-regent .tpl-described__title {
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}

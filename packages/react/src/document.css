@@ -28,6 +28,7 @@
 @import './kit/described.css';
 @import './kit/language.css';
 @import './kit/contact-icons.css';
+@import './kit/typography.css';
 @import './paged.css';
 @import './nodes/template-node.css';
 @import './templates/harvard/harvard.css';
@@ -57,6 +58,20 @@
 @import './templates/scholar/scholar.css';
 @import './templates/portrait/portrait.css';
 @import './templates/curve/curve.css';
+@import './templates/ledger/ledger.css';
+@import './templates/terminal/terminal.css';
+@import './templates/poster/poster.css';
+@import './templates/tiles/tiles.css';
+@import './templates/regent/regent.css';
+@import './templates/gazette/gazette.css';
+@import './templates/sandstone/sandstone.css';
+@import './templates/clinic/clinic.css';
+@import './templates/index-grid/index-grid.css';
+@import './templates/facet/facet.css';
+@import './templates/nord/nord.css';
+@import './templates/atelier/atelier.css';
+@import './templates/blueprint/blueprint.css';
+@import './templates/ribbon/ribbon.css';
 .tpl-editor {
   /*
    * The editing palette, taken from the APP's primary rather than stated here.

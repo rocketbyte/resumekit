@@ -14,9 +14,12 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { BulletSkillGroup } from '../../kit/BulletSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
-import { documentStyle } from '../../kit/documentStyle.js';
+import {
+  documentStyle,
+  documentStyleAttributes,
+} from '../../kit/documentStyle.js';
 import { Heading } from '../../kit/Heading.js';
 import { LinkField } from '../../nodes/LinkField.js';
 import {
@@ -49,6 +52,7 @@ export function DoubleColumnDocument({ resume }: DoubleColumnDocumentProps) {
     <article
       className="tpl-dc"
       style={documentStyle('dc', style)}
+      {...documentStyleAttributes(style)}
       aria-label={doc.t.resume}
       lang={doc.locale}
     >
@@ -70,18 +74,20 @@ export function DoubleColumnDocument({ resume }: DoubleColumnDocumentProps) {
 
           {(contact.length > 0 || resume.links.length > 0 || authoring) && (
             <p className="tpl-dc__contact tpl-contact-icons">
-              {contact.map(({ field, path, value, placeholder }) => (
-                <span
-                  key={path}
-                  className={`tpl-dc__contact-item tpl-contact--${field}`}
-                >
-                  <EditableText
-                    path={path}
-                    value={value}
-                    placeholder={placeholder}
-                  />
-                </span>
-              ))}
+              {contact
+                .filter(({ field }) => ['phone', 'email'].includes(field))
+                .map(({ field, path, value, placeholder }) => (
+                  <span
+                    key={path}
+                    className={`tpl-dc__contact-item tpl-contact--${field}`}
+                  >
+                    <EditableText
+                      path={path}
+                      value={value}
+                      placeholder={placeholder}
+                    />
+                  </span>
+                ))}
               <Collection
                 section="links"
                 items={resume.links}
@@ -101,11 +107,25 @@ export function DoubleColumnDocument({ resume }: DoubleColumnDocumentProps) {
                   </span>
                 )}
               </Collection>
+              {contact
+                .filter(({ field }) => ['location'].includes(field))
+                .map(({ field, path, value, placeholder }) => (
+                  <span
+                    key={path}
+                    className={`tpl-dc__contact-item tpl-contact--${field}`}
+                  >
+                    <EditableText
+                      path={path}
+                      value={value}
+                      placeholder={placeholder}
+                    />
+                  </span>
+                ))}
             </p>
           )}
         </div>
 
-        <InitialsAvatar name={resume.name} className="tpl-dc__avatar" />
+        <Avatar name={resume.name} className="tpl-dc__avatar" />
       </header>
 
       <div className="tpl-dc__body" data-layout="row">

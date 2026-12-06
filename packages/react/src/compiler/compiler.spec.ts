@@ -251,6 +251,14 @@ describe('the emitter', () => {
     expect(entries).toContain(`{item.field && item.end && ", "}`);
   });
 
+  it('offers a list field while authoring, and draws it read only when filled', () => {
+    const entries = emit(
+      TemplateDescriptionSchema.parse(description('terminal')),
+    ).entries;
+    expect(entries).toContain('{(item.tech.length > 0 || authoring) && (');
+    expect(entries).toContain('const authoring = useAuthoring() !== null;');
+  });
+
   it('places a hand-written piece where the description names it', () => {
     const { document } = emit(
       TemplateDescriptionSchema.parse(description('cobalt')),
@@ -309,6 +317,23 @@ describe('the emitter', () => {
     );
     expect(document).toContain(`const contact = useContactLines(`);
     expect(document).toContain(`const contact2 = useContactLines(`);
+  });
+
+  it('prints the links where the description places them among the fields', () => {
+    const { document } = emit(
+      TemplateDescriptionSchema.parse({
+        ...NESTED,
+        layout: [
+          { stack: ['name', { contact: ['phone', 'links', 'location'] }] },
+        ],
+      }),
+    );
+    const phone = document.indexOf(`.filter(({ field }) => ['phone']`);
+    const links = document.indexOf('section="links"');
+    const location = document.indexOf(`.filter(({ field }) => ['location']`);
+    expect(phone).toBeGreaterThan(-1);
+    expect(links).toBeGreaterThan(phone);
+    expect(location).toBeGreaterThan(links);
   });
 
   it('names each contact detail by its field, and draws icons only when asked', () => {

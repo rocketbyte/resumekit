@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useFieldRegistry } from '../fields/field-registry.js';
+import { placeCaret, type CaretAt } from '../fields/caret.js';
 
 /**
  * The field a candidate types a line of the résumé into.
@@ -34,6 +36,13 @@ export interface PlainTextFieldProps {
   multiline?: boolean;
   /** The field's accessible name — its path in the résumé. */
   label: string;
+  /**
+   * The field's path in the document's field registry. Given, the field opens
+   * with the caret where it was asked for (the character that was pressed, or
+   * where Tab lands) and takes part in the keyboard: Tab and Shift+Tab move
+   * to the next and previous field, Escape puts the field away.
+   */
+  path?: string;
   onChange: (next: string) => void;
 }
 
@@ -45,9 +54,11 @@ export function PlainTextField({
   placeholder,
   multiline,
   label,
+  path,
   onChange,
 }: PlainTextFieldProps) {
   const el = useRef<HTMLSpanElement>(null);
+  const registry = useFieldRegistry();
 
   /**
    * The text is written into the DOM ONCE, when the field opens, and React is
@@ -70,31 +81,31 @@ export function PlainTextField({
   const [empty, setEmpty] = useState(value.length === 0);
 
   /*
-   * Selection is what reveals the field, so the click that selected it has to
-   * land in it — and the caret goes to the END, where a form control would have
-   * put it. Without this the caret sits before the first character and typing
-   * prepends.
+   * Selection is what reveals the field, so the press that selected it has to
+   * land in it — at the character pressed (`useFieldPress`), and at the end when
+   * nothing says where. Without this the caret sits before the first character
+   * and typing prepends.
    */
   useEffect(() => {
     const node = el.current;
     if (!node) return;
-    /*
-     * `preventScroll`, because the field is revealed by a CLICK — it is already
-     * under the pointer, and there is nothing to scroll to. Without it the
-     * browser scrolls every ancestor to reveal the newly focused element, and
-     * inside a zoomed sheet its idea of "revealed" is not the reader's: the
-     * canvas jumped by a line or two as the caret appeared, on a page the
-     * candidate was already looking at.
-     */
-    node.focus({ preventScroll: true });
-    const selection = window.getSelection?.();
-    if (!selection) return;
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    range.collapse(false);
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }, []);
+    const open = (at: CaretAt) => {
+      /*
+       * `preventScroll`, because the field is revealed by a CLICK — it is
+       * already under the pointer, and there is nothing to scroll to. Without
+       * it the browser scrolls every ancestor to reveal the newly focused
+       * element, and inside a zoomed sheet its idea of "revealed" is not the
+       * reader's: the canvas jumped by a line or two as the caret appeared.
+       */
+      node.focus({ preventScroll: true });
+      placeCaret(node, at);
+    };
+    /* At the character that was pressed, or where Tab landed; at the END
+       otherwise, where a form control would have put it. */
+    open((path ? registry?.takeCaret(path)?.at : undefined) ?? 'end');
+    if (!path || !registry) return;
+    return registry.onCaret(path, (request) => open(request.at));
+  }, [path, registry]);
 
   const read = (node: HTMLSpanElement) => {
     const text = node.textContent ?? '';
@@ -124,6 +135,14 @@ export function PlainTextField({
         // A line stays a line. The value is flattened too, for the paste that
         // gets a newline in anyway.
         if (!multiline && e.key === 'Enter') e.preventDefault();
+        if (!path || !registry || e.nativeEvent.isComposing) return;
+        if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+          if (registry.move({ path }, e.shiftKey ? -1 : 1, e.currentTarget)) {
+            e.preventDefault();
+          }
+        } else if (e.key === 'Escape') {
+          registry.selection.set(null);
+        }
       }}
     >
       {initial}

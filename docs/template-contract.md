@@ -56,7 +56,8 @@ hand. Every template in the catalog is described; read one close to what you wan
     `websites`) + `headingClass`, and `when` (`headline` |
     `location` | `links` | `contact`: shown only when the resume has it).
 - **Parts:** `name`, `headline` (`prefix`: a `doc.t.labels` key), `avatar`, `monogram`, `contact` (fields, `links`, `tag`,
-  `item`, `itemTag`, `icons`; several lines may each take different fields), `links` (as a list,
+  `item`, `itemTag`, `icons`; several lines may each take different fields; `links` among the fields, as in
+  `[phone, email, links, location]`, prints the links at that place on the line), `links` (as a list,
   `icons`), `location` (plain text) and `{ text: … }`. Every contact detail carries its field's
   class, `tpl-contact--phone | email | location | link` (on its item, or on a line of one bare
   field), which the picture render keeps. `icons: true` draws an icon before each detail
@@ -229,11 +230,22 @@ On the template root:
   so that its rails stand in the right margin.
 - **Colours and fonts come from variables** on the root: `--<p>-font`, `--<p>-ink`, `--<p>-scale`,
   `--<p>-accent` and `--<p>-density`, with defaults declared in the stylesheet.
+- **The typographic presets are not the template's.** Letter spacing, line height, the heading
+  typeface, heading case and heading weight (`DocumentStyle.tracking`, `leading`, `headingFont`,
+  `headingCase`, `headingWeight`) and the per-line `italic`, `underline` and `step` are applied by
+  `kit/typography.css`, keyed on `data-rk-*` attributes the generated root carries only when one
+  is chosen. Draw the name with `Heading level={1}` and section headings with level 2 (the kit
+  does), keep text in `.tpl-text` fields, and do not restate those properties with `!important`.
+  A template that sets none of them is unaffected; a candidate who chooses one sees it in every
+  template.
 
 ## What a design asks for and the resume does not hold
 
-A template never invents content. Where a reference shows a **portrait** draw
-`InitialsAvatar`, where it shows a **logo** draw `InitialsChip`, and where it
+A template never invents content. Where a reference shows a **portrait** use the
+`avatar` part (`Avatar`): it draws the candidate's photo when the host gave one
+(`presentation.photo`) and their initials otherwise, and lets them change it
+while editing. Size and shape it on the slot's class; the photo fills whatever
+the slot is. Where a reference shows a **logo** draw `InitialsChip`, and where it
 shows a **chart** draw nothing: no stored value backs one, and a chart of
 invented proportions is something a candidate would be sending to an employer.
 
