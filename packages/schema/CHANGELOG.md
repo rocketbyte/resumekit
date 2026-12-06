@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.6.0...schema-v0.7.0) (2026-12-06)
+
+
+### Features
+
+* fourteen new templates, each a distinct design for its industry ([#27](https://github.com/rocketbyte/resumekit/issues/27)) ([6ed8d9b](https://github.com/rocketbyte/resumekit/commit/6ed8d9be405e4601317f13b34a40b37e873f42dc))
+
 ## [0.6.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.5.0...schema-v0.6.0) (2026-12-06)
 
 
