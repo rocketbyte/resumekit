@@ -280,7 +280,7 @@
 .tpl-curve {
   --tpl-skill-grid-label: calc(var(--cv-hang) - var(--cv-gutter));
   --tpl-skill-grid-gutter: var(--cv-gutter);
-  --tpl-skill-grid-column: calc(118pt * var(--cv-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--cv-scale));
   --tpl-skill-grid-gap: calc(10pt * var(--cv-scale));
   --tpl-skill-grid-lead: 0pt;
   --tpl-skill-grid-rhythm: calc(3.4pt * var(--cv-scale) * var(--cv-density));

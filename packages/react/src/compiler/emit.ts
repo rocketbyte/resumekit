@@ -566,11 +566,22 @@ function emitLayout(c: Ctx, n: LayoutNode, flow = false): string {
           : []),
         ...(n.icons ? ['tpl-contact-icons'] : []),
       ].join(' ');
+      /* The details in their order; with `linksAt`, the links stand between
+         the fields before it and the fields after it. */
+      const details = (only?: string[]) =>
+        `{${v}${only ? `.filter(({ field }) => ${JSON.stringify(only).replace(/"/g, "'")}.includes(field))` : ''}.map(({ ${n.item ? 'field, ' : ''}path, value, placeholder }) => (\n${each}\n))}\n`;
+      const at = n.linksAt;
+      const body =
+        at !== undefined && at < n.fields.length
+          ? details(n.fields.slice(0, at)) +
+            `${links}\n` +
+            details(n.fields.slice(at))
+          : details() + `${links}\n`;
       return (
         `{${contactCondition(c, n)} && (\n` +
         `<${n.tag} className=${q(own)}${n.block ? ' data-block' : ''}>\n` +
-        `{${v}.map(({ ${n.item ? 'field, ' : ''}path, value, placeholder }) => (\n${each}\n))}\n` +
-        `${links}\n</${n.tag}>\n)}`
+        body +
+        `</${n.tag}>\n)}`
       );
     }
     case 'links':

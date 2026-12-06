@@ -210,7 +210,11 @@ export function ModernDocument({ resume }: ModernDocumentProps) {
               className="tpl-modern__section"
               headingClassName="tpl-modern__heading"
             >
-              <div className="tpl-keywords" data-block data-split>
+              <div
+                className="tpl-keywords tpl-keywords--tags"
+                data-block
+                data-split
+              >
                 <Collection
                   section="skills"
                   items={resume.skills}

@@ -53,7 +53,7 @@
 
 .tpl-elegant__name {
   margin: 0;
-  font-size: calc(20pt * var(--el-scale));
+  font-size: calc(18pt * var(--el-scale));
   font-weight: 700;
   line-height: 1.1;
   color: var(--el-ink);
@@ -62,7 +62,7 @@
 
 .tpl-elegant__headline {
   margin: calc(3pt * var(--el-scale)) 0 0;
-  font-size: calc(12.5pt * var(--el-scale));
+  font-size: calc(10.5pt * var(--el-scale));
   font-weight: 400;
   line-height: 1.25;
   color: var(--el-accent);
@@ -194,7 +194,7 @@
   margin: 0 0 calc(6pt * var(--el-scale));
   padding-bottom: calc(3pt * var(--el-scale));
   border-bottom: 1pt solid var(--el-line);
-  font-size: calc(13pt * var(--el-scale));
+  font-size: calc(10pt * var(--el-scale));
   font-weight: 400;
   line-height: 1.2;
   text-transform: uppercase;
@@ -237,7 +237,7 @@
 }
 
 .tpl-elegant__role {
-  font-size: calc(11pt * var(--el-scale));
+  font-size: calc(9.5pt * var(--el-scale));
   line-height: 1.25;
   color: var(--el-ink);
 }
@@ -253,7 +253,7 @@
 
 .tpl-elegant__org {
   margin-top: calc(1pt * var(--el-scale));
-  font-size: calc(10pt * var(--el-scale));
+  font-size: calc(8.5pt * var(--el-scale));
   line-height: 1.25;
   color: var(--el-accent);
 }
@@ -325,7 +325,7 @@
   --tpl-described-gap: calc(9pt * var(--el-scale));
   --tpl-described-lead: calc(2pt * var(--el-scale));
   --tpl-described-title-ink: var(--el-ink);
-  --tpl-described-title-size: calc(10.5pt * var(--el-scale));
+  --tpl-described-title-size: calc(9pt * var(--el-scale));
   --tpl-described-title-weight: 400;
   --tpl-described-title-leading: 1.25;
   --tpl-described-body-size: calc(7.8pt * var(--el-scale));

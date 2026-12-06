@@ -48,8 +48,7 @@
   font-weight: var(--tpl-language-name-weight, 600);
 }
 
-.tpl-language__level,
-.tpl-language__choice {
+.tpl-language__level {
   grid-column: 2;
   justify-self: start;
 }
@@ -96,9 +95,21 @@
  */
 .tpl-language__choice {
   font: inherit;
-  font-size: var(--tpl-language-level-size, 0.9em);
   color: inherit;
   background: transparent;
   border: 0;
   padding: 0;
+  margin: 0;
+  border-radius: 2px;
+  /* As wide as the chosen word, not the widest option, and no arrow: the
+     control is the word until it is pointed at. */
+  field-sizing: content;
+  appearance: none;
+  cursor: pointer;
+}
+
+.tpl-language__choice:hover,
+.tpl-language__choice:focus-visible {
+  outline: 1px dashed currentcolor;
+  outline-offset: 1px;
 }

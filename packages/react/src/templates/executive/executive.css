@@ -74,6 +74,9 @@
   box-sizing: border-box;
   width: 8.5in;
   margin: 0 auto;
+  /* Its own paper, like every other template: the builder shows the
+     document on whatever the host draws behind it. */
+  background: #ffffff;
   color: var(--e-ink);
   font-family: var(--e-font);
   font-size: var(--e-body);
@@ -249,6 +252,22 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/*
+ * The editor's bullet controls are absolutely positioned, and Chrome counts
+ * an absolutely positioned box when it balances columns — so the builder drew
+ * this list one row taller than the page it prints. Clipping each row makes it
+ * a box of its own that the balancer measures by its height alone, and the
+ * slimmer pill fits the 20pt row it is clipped to. The printed page has no
+ * controls and is unchanged.
+ */
+.tpl-exec .tpl-exec__columns .tpl-bullet {
+  overflow: hidden;
+}
+
+.tpl-exec .tpl-exec__columns .tpl-bullet__tools {
+  padding: 1px;
 }
 
 /* ── Entries ────────────────────────────────────────────────────────────── */

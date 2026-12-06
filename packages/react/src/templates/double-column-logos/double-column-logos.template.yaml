@@ -7,7 +7,7 @@ layout:
   - stack:
       - name
       - headline
-      - { contact: [phone, email, location], links: true, icons: true }
+      - { contact: [phone, email, links, location], icons: true }
     tag: header
     class: head-block
     block: true

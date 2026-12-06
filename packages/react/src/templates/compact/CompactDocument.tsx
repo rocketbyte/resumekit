@@ -201,7 +201,11 @@ export function CompactDocument({ resume }: CompactDocumentProps) {
               className="tpl-compact__section"
               headingClassName="tpl-compact__heading"
             >
-              <div className="tpl-keywords" data-block data-split>
+              <div
+                className="tpl-keywords tpl-keywords--tags"
+                data-block
+                data-split
+              >
                 <Collection
                   section="skills"
                   items={resume.skills}

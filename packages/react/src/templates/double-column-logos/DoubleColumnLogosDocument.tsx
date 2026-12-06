@@ -74,18 +74,20 @@ export function DoubleColumnLogosDocument({
 
         {(contact.length > 0 || resume.links.length > 0 || authoring) && (
           <p className="tpl-dcl__contact tpl-contact-icons">
-            {contact.map(({ field, path, value, placeholder }) => (
-              <span
-                key={path}
-                className={`tpl-dcl__contact-item tpl-contact--${field}`}
-              >
-                <EditableText
-                  path={path}
-                  value={value}
-                  placeholder={placeholder}
-                />
-              </span>
-            ))}
+            {contact
+              .filter(({ field }) => ['phone', 'email'].includes(field))
+              .map(({ field, path, value, placeholder }) => (
+                <span
+                  key={path}
+                  className={`tpl-dcl__contact-item tpl-contact--${field}`}
+                >
+                  <EditableText
+                    path={path}
+                    value={value}
+                    placeholder={placeholder}
+                  />
+                </span>
+              ))}
             <Collection
               section="links"
               items={resume.links}
@@ -101,6 +103,20 @@ export function DoubleColumnLogosDocument({
                 </span>
               )}
             </Collection>
+            {contact
+              .filter(({ field }) => ['location'].includes(field))
+              .map(({ field, path, value, placeholder }) => (
+                <span
+                  key={path}
+                  className={`tpl-dcl__contact-item tpl-contact--${field}`}
+                >
+                  <EditableText
+                    path={path}
+                    value={value}
+                    placeholder={placeholder}
+                  />
+                </span>
+              ))}
           </p>
         )}
       </header>

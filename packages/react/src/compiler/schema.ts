@@ -389,6 +389,9 @@ export type LayoutNode =
       kind: 'contact';
       fields: z.infer<typeof ContactField>[];
       links: boolean;
+      /** Where the links print among the fields: the index of the field they
+       *  come before. After every field when absent. */
+      linksAt?: number;
       tag: 'p' | 'div';
       class: string;
       /** The class of the element around each detail; `false` for none. */
@@ -440,6 +443,17 @@ function withKind(node: unknown): unknown {
   }
   if ('contact' in o) {
     const { contact, ...rest } = o;
+    /* `links` standing among the fields places the links there, and is the
+       same as `links: true` otherwise. */
+    if (Array.isArray(contact) && contact.includes('links')) {
+      return {
+        kind: 'contact',
+        fields: contact.filter((f) => f !== 'links'),
+        links: true,
+        linksAt: contact.indexOf('links'),
+        ...rest,
+      };
+    }
     return { kind: 'contact', fields: contact, ...rest };
   }
   if ('links' in o && !('contact' in o)) {
@@ -515,6 +529,7 @@ export const LayoutNodeSchema: z.ZodType<LayoutNode, unknown> = z.lazy(() =>
           kind: z.literal('contact'),
           fields: z.array(ContactField).min(1),
           links: z.boolean().default(false),
+          linksAt: z.number().int().min(0).optional(),
           tag: z.enum(['p', 'div']).default('p'),
           class: ClassName.default('contact'),
           item: z.union([ClassName, z.literal(false)]).default('contact-item'),
