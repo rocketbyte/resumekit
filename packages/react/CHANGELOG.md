@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/rocketbyte/resumekit/compare/react-v0.3.0...react-v0.4.0) (2026-12-06)
+
+
+### Features
+
+* place contact links among the fields, and bring templates closer to their references ([#21](https://github.com/rocketbyte/resumekit/issues/21)) ([9a690fb](https://github.com/rocketbyte/resumekit/commit/9a690fb383f3d6a46337cfd167e9810137a7284f))
+
 ## [0.3.0](https://github.com/rocketbyte/resumekit/compare/react-v0.2.0...react-v0.3.0) (2026-12-05)
 
 
