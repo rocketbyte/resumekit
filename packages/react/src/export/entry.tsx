@@ -72,6 +72,11 @@ function layoutFingerprint(): string {
   /* Not settled while the sheet is still holding itself back: a raster taken
      then would be blank, whatever print would show. */
   if (!pages || pages.hasAttribute('data-pending')) return '';
+  /* Nor while a photo is still arriving: the sheet stops waiting for one at
+     its timeout, and a PDF printed then has an empty ring where the face goes.
+     A photo that failed is `complete` too, and prints as the slot without it. */
+  if (Array.from(pages.querySelectorAll('img')).some((img) => !img.complete))
+    return '';
   const blocks = Array.from(
     pages.querySelectorAll<HTMLElement>('.tpl-pages__flow *'),
   )

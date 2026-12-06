@@ -94,9 +94,22 @@ export {
 /** Presentation reaches nodes through context, never through frozen props. */
 export {
   DocumentPresentationProvider,
+  useDocumentPhoto,
   useDocumentStyle,
   useFieldFormat,
+  type DocumentPresentation,
 } from './presentation-context.js';
+
+/** The candidate's photo: the host stores it, the document draws it. */
+export {
+  DEFAULT_PHOTO_MAX_BYTES,
+  PhotoError,
+  PhotoUploadProvider,
+  usePhotoUpload,
+  type PhotoErrorCode,
+  type PhotoUploadOptions,
+} from './photo/PhotoUploadProvider.js';
+export { preparePhoto, type PreparePhotoOptions } from './photo/prepare.js';
 
 /**
  * Authoring: what a candidate may do to a repeatable part of the document.

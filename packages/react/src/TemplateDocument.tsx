@@ -73,6 +73,7 @@ export function TemplateDocument({
         style={presentation?.style}
         formats={presentation?.formats}
         language={presentation?.language}
+        photo={presentation?.photo}
       >
         {/*
          * The recorded space, with no way to change it.

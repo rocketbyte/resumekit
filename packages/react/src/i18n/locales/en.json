@@ -53,6 +53,20 @@
       "url": "Link",
       "ok": "Ok"
     },
+    "photo": {
+      "add": "Add a photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "pick": "Photo",
+      "uploading": "Uploading…",
+      "errors": {
+        "type": "Choose a JPEG, PNG or WebP image.",
+        "size": "Choose an image smaller than {size}.",
+        "decode": "This file could not be read as an image.",
+        "upload": "The photo could not be uploaded. Try again.",
+        "source": "The photo could not be saved. Try again."
+      }
+    },
     "library": {
       "action": "Add from your career profile",
       "actionLabel": "Add from your career profile to {this}",

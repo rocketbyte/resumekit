@@ -14,6 +14,7 @@ import {
   type ResumeObject,
 } from './resume.js';
 import { LocaleSchema } from './locale.js';
+import { PhotoSourceSchema } from './photo.js';
 
 /**
  * Resume templates — the renderers that turn a {@link ResumeObject} into a
@@ -1934,6 +1935,8 @@ export const ResumePresentationSchema = z.object({
   section_spacing: ResumeSectionSpacingSchema.optional(),
   /** The language the document prints in. Absent means English. */
   language: LocaleSchema.optional(),
+  /** The candidate's photo, by address (`photo.ts`). Absent draws the initials. */
+  photo: PhotoSourceSchema.optional(),
   updated_at: z.string(),
 });
 export type ResumePresentation = z.infer<typeof ResumePresentationSchema>;
@@ -1946,6 +1949,7 @@ export const PutPresentationRequestSchema = z.object({
   formats: ResumeFormatsSchema.optional(),
   section_spacing: ResumeSectionSpacingSchema.optional(),
   language: LocaleSchema.optional(),
+  photo: PhotoSourceSchema.optional(),
 });
 export type PutPresentationRequest = z.infer<
   typeof PutPresentationRequestSchema

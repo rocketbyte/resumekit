@@ -14,7 +14,7 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { TagSkillGroup } from '../../kit/TagSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { nameParts } from '../../kit/textShapes.js';
 import { useContactLines } from '../../kit/contact.js';
 import {
@@ -82,7 +82,7 @@ export function HipsterDocument({ resume }: HipsterDocumentProps) {
 
       <div className="tpl-hipster__body tpl-sheet-tall" data-layout="row">
         <aside className="tpl-hipster__aside" data-flow>
-          <InitialsAvatar name={resume.name} className="tpl-hipster__avatar" />
+          <Avatar name={resume.name} className="tpl-hipster__avatar" />
 
           {(resume.summary || authoring) && (
             <DocumentSection

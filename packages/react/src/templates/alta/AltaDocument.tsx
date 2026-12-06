@@ -14,7 +14,7 @@ import { DocumentSection } from '../../kit/DocumentSection.js';
 import { DescribedEntries } from '../../kit/DescribedEntries.js';
 import { LanguageList } from '../../kit/LanguageList.js';
 import { TagSkillGroup } from '../../kit/TagSkillGroup.js';
-import { InitialsAvatar } from '../../kit/InitialsAvatar.js';
+import { Avatar } from '../../kit/Avatar.js';
 import { useContactLines } from '../../kit/contact.js';
 import {
   documentStyle,
@@ -109,7 +109,7 @@ export function AltaDocument({ resume }: AltaDocumentProps) {
           )}
         </div>
 
-        <InitialsAvatar name={resume.name} className="tpl-alta__avatar" />
+        <Avatar name={resume.name} className="tpl-alta__avatar" />
       </header>
 
       <div className="tpl-alta__body" data-layout="row">
