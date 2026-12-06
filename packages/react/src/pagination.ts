@@ -173,8 +173,19 @@ export function planPagination<TFlow>(
      */
     const next = nextInFlow[index];
     const nextHeight = next === -1 ? 0 : blocks[next].height;
+    /*
+     * The gap to what follows counts too. Measured on the height alone, a
+     * heading whose first entry fitted only WITHOUT the margin between them
+     * stayed at the foot of the sheet while the entry moved on — the very
+     * orphan this rule exists to prevent. Both tops are unshifted positions in
+     * one flow, so their difference is the gap as laid out.
+     */
+    const gapToNext =
+      next === -1
+        ? 0
+        : Math.max(0, blocks[next].top - (block.top + block.height));
     const withNext =
-      block.keepWithNext && nextHeight <= usable ? nextHeight : 0;
+      block.keepWithNext && nextHeight <= usable ? gapToNext + nextHeight : 0;
 
     if (top + block.height + withNext > textBottom(sheet)) {
       sheet += 1;

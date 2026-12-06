@@ -161,6 +161,15 @@ describe('planPagination', () => {
     expect(plan.targets.get(1)).toBe(TEXT_TOP(1));
   });
 
+  it('keeps a heading with what follows it across the gap between them', () => {
+    // The entry fits after the heading only without the 12 between them.
+    const blocks = column('main', [USABLE - 60, 20, 30]);
+    blocks[1].keepWithNext = true;
+    blocks[2].top += 12;
+    const plan = planPagination(blocks);
+    expect(plan.targets.get(1)).toBe(TEXT_TOP(1));
+  });
+
   describe('a single flow — every template before Meridian', () => {
     it('paginates identically whether or not the flow is named', () => {
       const heights = [400, 400, 400, 400, 400, 400];

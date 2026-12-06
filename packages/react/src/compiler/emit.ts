@@ -49,10 +49,12 @@ interface EntryUses {
   separator: boolean;
   placeholder: boolean;
   chip: boolean;
+  authoring: boolean;
 }
 
 function walk(nodes: EntryNode[] | undefined, uses: EntryUses): void {
   for (const n of nodes ?? []) {
+    if (n.offer) uses.authoring = true;
     if ('tag' in n) walk(n.children, uses);
     else if ('fragment' in n) walk(n.fragment, uses);
     else if ('field' in n) {
@@ -70,6 +72,7 @@ function walk(nodes: EntryNode[] | undefined, uses: EntryUses): void {
 
 /** The node's own condition, as a JS expression over `item`; or none. */
 function condition(n: EntryNode): string | undefined {
+  if (n.offer) return `(item.${n.offer}.length > 0 || authoring)`;
   if (n.whenAny) return `(${n.whenAny.map((f) => `item.${f}`).join(' || ')})`;
   if (n.when === undefined) return undefined;
   const all = typeof n.when === 'string' ? [n.when] : n.when;
@@ -142,6 +145,7 @@ function emitEntry(d: TemplateDescription, entry: Entry): string {
     `  item,\n  path,\n  chrome,\n  itemProps,\n}: {\n` +
     `  item: ${entry.type};\n  path: string;\n  chrome: ReactNode;\n  itemProps: ItemRootProps;\n}) {\n` +
     (uses.placeholder ? `  const { placeholder } = useEditorText();\n` : '') +
+    (uses.authoring ? `  const authoring = useAuthoring() !== null;\n` : '') +
     `  return (\n<${r.tag}${attrs}>\n{chrome}\n${children}\n</${r.tag}>\n  );\n}\n`
   );
 }
@@ -154,6 +158,7 @@ function emptyUses(): EntryUses {
     separator: false,
     placeholder: false,
     chip: false,
+    authoring: false,
   };
 }
 
@@ -175,6 +180,8 @@ function emitEntries(d: TemplateDescription): string {
     uses.placeholder && `import { useEditorText } from '../../i18n/index.js';`,
     uses.separator && `import { Separator } from '../../kit/Separator.js';`,
     uses.chip && `import { InitialsChip } from '../../kit/InitialsChip.js';`,
+    uses.authoring &&
+      `import { useAuthoring } from '../../collections/authoring-context.js';`,
   ].filter(Boolean);
   return (
     generatedHeader(d.id) +

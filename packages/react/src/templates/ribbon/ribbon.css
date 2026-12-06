@@ -1,0 +1,267 @@
+/*
+ * Ribbon: a lively single column for events, hospitality, marketing and
+ * customer-facing roles.
+ *
+ * The headings carry it: each is a plum ribbon running in from the left edge
+ * of the paper, across the margin, to a swallowtail notch a little past the
+ * heading's words. The ribbon is the heading box's own background, widened
+ * into the margin and cut by a clip-path, so the words sit on it unmoved and
+ * extract as written. Bullets are tiny bookmarks cut the same way.
+ */
+
+.tpl-ribbon {
+  --tpl-heading-gap: calc(8pt * var(--rb-scale) * var(--rb-density));
+  --tpl-space-unit: calc(2pt * var(--rb-scale) * var(--rb-density));
+  --tpl-space-margin: var(--rb-margin);
+  --tpl-marker: calc(11pt * var(--rb-scale));
+
+  --rb-scale: 1;
+  --rb-ink: #24202a;
+  --rb-font: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --rb-slab: 'Bitter', 'Roboto Slab', 'Georgia', serif;
+  --rb-accent: #6d2e6a;
+  --rb-tint: #f3e9f2;
+  --rb-muted: #6c6470;
+  --rb-notch: calc(9pt * var(--rb-scale));
+  --rb-density: 1;
+  --rb-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--rb-scale)) var(--rb-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--rb-ink);
+  font-family: var(--rb-font);
+  font-size: calc(9.4pt * var(--rb-scale));
+  line-height: 1.48;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-ribbon__head {
+  display: flex;
+  align-items: center;
+  gap: calc(18pt * var(--rb-scale));
+}
+
+.tpl-ribbon__avatar {
+  --tpl-avatar-size: calc(80pt * var(--rb-scale));
+  --tpl-avatar-text: calc(26pt * var(--rb-scale));
+
+  flex: none;
+  border: calc(3pt * var(--rb-scale)) solid var(--rb-accent);
+  outline: calc(3pt * var(--rb-scale)) solid var(--rb-tint);
+  background: var(--rb-tint);
+  color: var(--rb-accent);
+  font-family: var(--rb-slab);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-ribbon__identity {
+  min-width: 0;
+}
+
+.tpl-ribbon__name {
+  margin: 0;
+  font-family: var(--rb-slab);
+  font-size: calc(28pt * var(--rb-scale));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tpl-ribbon__headline {
+  margin: calc(3pt * var(--rb-scale)) 0 0;
+  color: var(--rb-accent);
+  font-size: calc(11.4pt * var(--rb-scale));
+  font-weight: 700;
+}
+
+.tpl-ribbon__contact {
+  --tpl-contact-icon-ink: var(--rb-accent);
+  --tpl-contact-icon-size: calc(9pt * var(--rb-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--rb-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--rb-scale)) calc(16pt * var(--rb-scale));
+  margin: calc(8pt * var(--rb-scale)) 0 0;
+  font-size: calc(8.9pt * var(--rb-scale));
+}
+
+.tpl-ribbon__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-ribbon__section {
+  margin-top: calc(
+    16pt * var(--rb-scale) * var(--rb-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-ribbon__head + .tpl-ribbon__section {
+  margin-top: calc(
+    20pt * var(--rb-scale) * var(--rb-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-ribbon__section + .tpl-ribbon__section {
+  margin-top: calc(
+    16pt * var(--rb-scale) * var(--rb-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The ribbon: the heading's own box, widened back across the left margin to
+   the paper's edge and cut into a swallowtail past its words. */
+.tpl-ribbon__heading {
+  width: fit-content;
+  margin: 0 0 var(--tpl-heading-gap) calc(-1 * var(--rb-margin));
+  padding: calc(4pt * var(--rb-scale)) calc(var(--rb-notch) + 14pt)
+    calc(4pt * var(--rb-scale)) var(--rb-margin);
+  background: var(--rb-accent);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--rb-notch)) 50%,
+    100% 100%,
+    0 100%
+  );
+  color: #ffffff;
+  font-family: var(--rb-slab);
+  font-size: calc(11pt * var(--rb-scale));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-ribbon__prose {
+  margin: 0;
+  font-size: calc(9.9pt * var(--rb-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-ribbon__entry {
+  margin-top: calc(
+    11pt * var(--rb-scale) * var(--rb-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-ribbon__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-ribbon__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--rb-scale));
+}
+
+.tpl-ribbon__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--rb-slab);
+  font-size: calc(11.4pt * var(--rb-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-ribbon__dates {
+  flex: none;
+  margin: 0;
+  color: var(--rb-muted);
+  font-size: calc(8.8pt * var(--rb-scale));
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.tpl-ribbon__org {
+  margin: 0;
+  color: var(--rb-accent);
+  font-weight: 700;
+}
+
+.tpl-ribbon__where {
+  color: var(--rb-muted);
+  font-weight: 400;
+}
+
+.tpl-ribbon .tpl-bullets {
+  margin: calc(4pt * var(--rb-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-ribbon .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* Room between an entry's bullets only. */
+.tpl-ribbon__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--rb-scale));
+}
+
+/* A tiny bookmark, cut like the ribbons: drawn, so it extracts nothing. */
+.tpl-ribbon .tpl-bullet::before {
+  content: '';
+  width: calc(4.5pt * var(--rb-scale));
+  height: calc(6.5pt * var(--rb-scale));
+  margin-top: calc(3.6pt * var(--rb-scale));
+  background: var(--rb-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-ribbon__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--rb-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-ribbon {
+  --tpl-skill-grid-label: calc(120pt * var(--rb-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--rb-scale));
+  --tpl-skill-grid-column: calc(150pt * var(--rb-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--rb-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--rb-scale) * var(--rb-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--rb-accent);
+  --tpl-described-gap: calc(8pt * var(--rb-scale) * var(--rb-density));
+  --tpl-described-lead: calc(1pt * var(--rb-scale));
+  --tpl-language-name: calc(120pt * var(--rb-scale));
+  --tpl-language-gap: calc(12pt * var(--rb-scale));
+  --tpl-language-lead: calc(3pt * var(--rb-scale) * var(--rb-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--rb-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--rb-scale));
+  --tpl-language-meter-ink: var(--rb-accent);
+}
+
+.tpl-ribbon .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-ribbon .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-ribbon .tpl-described__title {
+  font-family: var(--rb-slab);
+  font-weight: 700;
+}

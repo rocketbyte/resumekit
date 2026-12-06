@@ -302,7 +302,8 @@
       "course_description": "Una o dos líneas: qué abarcó y quién lo impartió.",
       "passion_title": "Un interés",
       "passion_description": "Una o dos líneas sobre qué te atrae de él.",
-      "language": "p. ej. Inglés"
+      "language": "p. ej. Inglés",
+      "tech": "Herramientas y tecnologías, separadas por comas"
     },
     "dateIssues": {
       "ends-before-start": "Termina antes de empezar: revisa las fechas.",

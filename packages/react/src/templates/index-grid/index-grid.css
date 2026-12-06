@@ -1,0 +1,234 @@
+/*
+ * Index: a Swiss grid for architecture, design and engineering.
+ *
+ * Two columns, set once and kept: a narrow one at the left and a wide one
+ * beside it. The heading of every section hangs in the narrow column, level
+ * with the section's first line, and the content keeps to the wide one. A red
+ * square stands in the narrow column beside the name, a heavy black rule opens
+ * every section across both columns, and the type is one grotesque at a few
+ * weights and sizes — hierarchy by size and position, never by ornament.
+ *
+ * The heading is floated into the section's left padding rather than placed in
+ * a grid track: the section stays one block of flowing entries, so the
+ * paginator moves and splits it exactly as it does a stacked section.
+ */
+
+.tpl-index {
+  --tpl-heading-gap: 0pt;
+  --tpl-space-unit: calc(2pt * var(--ix-scale) * var(--ix-density));
+  --tpl-space-margin: var(--ix-margin);
+  --tpl-marker: calc(11pt * var(--ix-scale));
+
+  --ix-scale: 1;
+  --ix-ink: #111111;
+  --ix-font: 'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ix-accent: #e2231a;
+  --ix-muted: #666666;
+  --ix-hang: calc(118pt * var(--ix-scale));
+  --ix-density: 1;
+  --ix-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--ix-scale)) var(--ix-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--ix-ink);
+  font-family: var(--ix-font);
+  font-size: calc(9.4pt * var(--ix-scale));
+  line-height: 1.4;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+/* The red square, drawn in the narrow column; the name starts the wide one. */
+.tpl-index__head {
+  position: relative;
+  min-height: calc(62pt * var(--ix-scale));
+  padding-left: var(--ix-hang);
+}
+
+.tpl-index__head::before {
+  content: '';
+  position: absolute;
+  top: calc(4pt * var(--ix-scale));
+  left: 0;
+  width: calc(30pt * var(--ix-scale));
+  height: calc(30pt * var(--ix-scale));
+  background: var(--ix-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-index__name {
+  margin: 0;
+  font-size: calc(34pt * var(--ix-scale));
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.tpl-index__headline {
+  margin: calc(6pt * var(--ix-scale)) 0 0;
+  font-size: calc(12pt * var(--ix-scale));
+  line-height: 1.25;
+}
+
+.tpl-index__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(1pt * var(--ix-scale)) calc(18pt * var(--ix-scale));
+  margin: calc(10pt * var(--ix-scale)) 0 0;
+  color: var(--ix-muted);
+  font-size: calc(8.8pt * var(--ix-scale));
+}
+
+.tpl-index__contact-item {
+  margin: 0;
+}
+
+.tpl-index__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-index__section {
+  margin-top: calc(
+    18pt * var(--ix-scale) * var(--ix-density) + var(--tpl-space-height, 0px)
+  );
+  padding-top: calc(7pt * var(--ix-scale));
+  padding-left: var(--ix-hang);
+  border-top: calc(2.5pt * var(--ix-scale)) solid var(--ix-ink);
+}
+
+.tpl-index__section + .tpl-index__section {
+  margin-top: calc(
+    16pt * var(--ix-scale) * var(--ix-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Contains the floated heading, so a short section still clears it. */
+.tpl-index__section::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* The heading, hung in the narrow column, level with the first line. */
+.tpl-index__heading {
+  float: left;
+  width: calc(var(--ix-hang) - 14pt * var(--ix-scale));
+  margin: 0 0 0 calc(-1 * var(--ix-hang));
+  font-size: calc(9.4pt * var(--ix-scale));
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tpl-index__prose {
+  margin: 0;
+  font-size: calc(10.6pt * var(--ix-scale));
+  line-height: 1.45;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-index__entry {
+  margin-top: calc(
+    11pt * var(--ix-scale) * var(--ix-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading takes no space above the first entry: the section's own
+   padding does. */
+.tpl-index__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-index__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--ix-scale));
+}
+
+.tpl-index__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--ix-scale));
+  font-weight: 700;
+}
+
+.tpl-index__dates {
+  flex: none;
+  margin: 0;
+  font-size: calc(9pt * var(--ix-scale));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tpl-index__org {
+  margin: 0;
+  color: var(--ix-muted);
+}
+
+.tpl-index .tpl-bullets {
+  margin: calc(4pt * var(--ix-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-index .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* Breathing room between an entry's bullets only: in the two-column lists a
+   sibling margin would drop every second item below its neighbour. */
+.tpl-index__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(1.5pt * var(--ix-scale));
+}
+
+/* A short red rule: drawn, so it extracts nothing. */
+.tpl-index .tpl-bullet::before {
+  content: '';
+  width: calc(6pt * var(--ix-scale));
+  margin-top: 0.7em;
+  border-top: calc(1.2pt * var(--ix-scale)) solid var(--ix-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-index__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--ix-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-index {
+  --tpl-skill-grid-label: calc(110pt * var(--ix-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--ix-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--ix-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--ix-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--ix-scale) * var(--ix-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-described-gap: calc(8pt * var(--ix-scale) * var(--ix-density));
+  --tpl-described-lead: calc(1pt * var(--ix-scale));
+  --tpl-language-name: calc(110pt * var(--ix-scale));
+  --tpl-language-gap: calc(12pt * var(--ix-scale));
+  --tpl-language-lead: calc(3pt * var(--ix-scale) * var(--ix-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--ix-scale));
+  --tpl-language-step-gap: calc(2pt * var(--ix-scale));
+  --tpl-language-meter-ink: var(--ix-ink);
+}
+
+.tpl-index .tpl-described__title {
+  font-weight: 700;
+}

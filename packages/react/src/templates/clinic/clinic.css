@@ -1,0 +1,300 @@
+/*
+ * Clinic: a calm single column for healthcare, nursing, allied health and
+ * pharma.
+ *
+ * Quiet teal on white, generous leading, nothing that competes with the
+ * content. Two pieces carry the identity: the headings, each a tinted pill
+ * trailing a hairline to the margin, and the credentials, brought up under the
+ * summary as outlined badges with a check drawn in each — the first thing a
+ * clinical reader looks for, found at a glance.
+ */
+
+.tpl-clinic {
+  --tpl-heading-gap: calc(7pt * var(--ck-scale) * var(--ck-density));
+  --tpl-space-unit: calc(2pt * var(--ck-scale) * var(--ck-density));
+  --tpl-space-margin: var(--ck-margin);
+  --tpl-marker: calc(10pt * var(--ck-scale));
+
+  --ck-scale: 1;
+  --ck-ink: #17323a;
+  --ck-font: 'Source Sans 3', 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ck-accent: #0b7a84;
+  --ck-tint: #e4f3f4;
+  --ck-edge: #b9dfe2;
+  --ck-muted: #5d7177;
+  --ck-density: 1;
+  --ck-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--ck-scale)) var(--ck-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--ck-ink);
+  font-family: var(--ck-font);
+  font-size: calc(10pt * var(--ck-scale));
+  line-height: 1.45;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-clinic__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(20pt * var(--ck-scale));
+}
+
+.tpl-clinic__identity {
+  min-width: 0;
+}
+
+.tpl-clinic__name {
+  margin: 0;
+  font-size: calc(27pt * var(--ck-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tpl-clinic__headline {
+  margin: calc(3pt * var(--ck-scale)) 0 0;
+  color: var(--ck-accent);
+  font-size: calc(12pt * var(--ck-scale));
+  font-weight: 700;
+}
+
+/* The contact details on a rounded tinted card. */
+.tpl-clinic__card {
+  --tpl-contact-icon-ink: var(--ck-accent);
+  --tpl-contact-icon-size: calc(9.5pt * var(--ck-scale));
+  --tpl-contact-icon-gap: calc(6pt * var(--ck-scale));
+
+  flex: none;
+  max-width: 44%;
+  margin: 0;
+  padding: calc(8pt * var(--ck-scale)) calc(12pt * var(--ck-scale));
+  border-radius: calc(10pt * var(--ck-scale));
+  background: var(--ck-tint);
+  font-size: calc(9.4pt * var(--ck-scale));
+  line-height: 1.6;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-clinic__contact-item {
+  margin: 0;
+}
+
+.tpl-clinic__card .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-clinic__section {
+  margin-top: calc(
+    15pt * var(--ck-scale) * var(--ck-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-clinic__head + .tpl-clinic__section {
+  margin-top: calc(
+    18pt * var(--ck-scale) * var(--ck-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-clinic__section + .tpl-clinic__section {
+  margin-top: calc(
+    15pt * var(--ck-scale) * var(--ck-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* A tinted pill trailing a hairline to the margin. The pill is the heading's
+   own background; the hairline is a pseudo-element of the heading box. */
+.tpl-clinic__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(8pt * var(--ck-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--ck-accent);
+  font-size: calc(10pt * var(--ck-scale));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-clinic__heading > .tpl-text {
+  padding: calc(3pt * var(--ck-scale)) calc(11pt * var(--ck-scale));
+  border-radius: calc(20pt * var(--ck-scale));
+  background: var(--ck-tint);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-clinic__heading::after {
+  content: '';
+  flex: 1 1 auto;
+  border-top: 0.75pt solid var(--ck-edge);
+}
+
+.tpl-clinic__prose {
+  margin: 0;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-clinic__entry {
+  margin-top: calc(
+    10pt * var(--ck-scale) * var(--ck-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-clinic__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-clinic__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--ck-scale));
+}
+
+.tpl-clinic__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(11pt * var(--ck-scale));
+  font-weight: 700;
+}
+
+.tpl-clinic__dates {
+  flex: none;
+  margin: 0;
+  color: var(--ck-muted);
+  font-size: calc(9.2pt * var(--ck-scale));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tpl-clinic__org {
+  margin: 0;
+  color: var(--ck-accent);
+  font-weight: 700;
+}
+
+.tpl-clinic__where {
+  color: var(--ck-muted);
+  font-weight: 400;
+}
+
+.tpl-clinic .tpl-bullets {
+  margin: calc(3pt * var(--ck-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-clinic .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-clinic .tpl-bullet + .tpl-bullet {
+  margin-top: calc(1.5pt * var(--ck-scale));
+}
+
+/* A small teal dot: drawn, so it extracts nothing. */
+.tpl-clinic .tpl-bullet::before {
+  content: '';
+  width: calc(4pt * var(--ck-scale));
+  height: calc(4pt * var(--ck-scale));
+  margin-top: calc(5.2pt * var(--ck-scale));
+  border-radius: 50%;
+  background: var(--ck-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Credentials as badges ──────────────────────────────────────────────── */
+
+.tpl-clinic__badges .tpl-bullets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(5pt * var(--ck-scale));
+  margin: 0;
+}
+
+.tpl-clinic__badges .tpl-bullet,
+.tpl-clinic__badges .tpl-bullet + .tpl-bullet {
+  display: flex;
+  align-items: center;
+  gap: calc(6pt * var(--ck-scale));
+  margin: 0;
+  padding: calc(3pt * var(--ck-scale)) calc(10pt * var(--ck-scale))
+    calc(3pt * var(--ck-scale)) calc(8pt * var(--ck-scale));
+  border: 1pt solid var(--ck-accent);
+  border-radius: calc(6pt * var(--ck-scale));
+  font-weight: 700;
+}
+
+/* The check: two borders of a turned box, drawn — no tick character. */
+.tpl-clinic__badges .tpl-bullet::before {
+  flex: none;
+  width: calc(3.2pt * var(--ck-scale));
+  height: calc(6.4pt * var(--ck-scale));
+  margin: 0 0 calc(2pt * var(--ck-scale));
+  border-right: calc(1.6pt * var(--ck-scale)) solid var(--ck-accent);
+  border-bottom: calc(1.6pt * var(--ck-scale)) solid var(--ck-accent);
+  border-radius: 0;
+  background: none;
+  transform: rotate(45deg);
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-clinic {
+  --tpl-skill-tags-label-ink: var(--ck-ink);
+  --tpl-skill-tags-label-size: calc(9.4pt * var(--ck-scale));
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-gap: calc(4pt * var(--ck-scale));
+  --tpl-skill-tags-rhythm: calc(7pt * var(--ck-scale) * var(--ck-density));
+  --tpl-keyword-gap: calc(4pt * var(--ck-scale));
+  --tpl-keyword-span: calc(4pt * var(--ck-scale));
+  --tpl-described-gap: calc(7pt * var(--ck-scale) * var(--ck-density));
+  --tpl-described-lead: calc(1pt * var(--ck-scale));
+  --tpl-language-name: calc(110pt * var(--ck-scale));
+  --tpl-language-gap: calc(10pt * var(--ck-scale));
+  --tpl-language-lead: calc(3pt * var(--ck-scale) * var(--ck-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--ck-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--ck-scale));
+  --tpl-language-meter-ink: var(--ck-accent);
+}
+
+/* Skills as outlined teal tags. */
+.tpl-clinic .tpl-keywords--tags .tpl-bullets .tpl-bullet {
+  display: block;
+  padding: calc(1.5pt * var(--ck-scale)) calc(8pt * var(--ck-scale));
+  border: 0.75pt solid var(--ck-edge);
+  border-radius: calc(20pt * var(--ck-scale));
+  color: var(--ck-ink);
+  font-size: calc(9.2pt * var(--ck-scale));
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.tpl-clinic .tpl-keywords--tags .tpl-bullet + .tpl-bullet {
+  margin-top: 0;
+}
+
+.tpl-clinic .tpl-keywords--tags .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-clinic .tpl-described__title {
+  font-weight: 700;
+}

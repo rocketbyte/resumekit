@@ -251,6 +251,14 @@ describe('the emitter', () => {
     expect(entries).toContain(`{item.field && item.end && ", "}`);
   });
 
+  it('offers a list field while authoring, and draws it read only when filled', () => {
+    const entries = emit(
+      TemplateDescriptionSchema.parse(description('terminal')),
+    ).entries;
+    expect(entries).toContain('{(item.tech.length > 0 || authoring) && (');
+    expect(entries).toContain('const authoring = useAuthoring() !== null;');
+  });
+
   it('places a hand-written piece where the description names it', () => {
     const { document } = emit(
       TemplateDescriptionSchema.parse(description('cobalt')),

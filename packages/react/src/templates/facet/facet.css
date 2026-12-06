@@ -1,0 +1,352 @@
+/*
+ * Facet: a sharp single column for sales, business development and account
+ * management.
+ *
+ * Everything is cut on the same slant. Navy and gold facets fill the top
+ * corner of the first page; each heading is a slanted navy tab; each date sits
+ * in a slanted gold tag; each bullet is a small gold wedge. The slants are
+ * clip-paths on boxes, never skewed text, so every word stays upright and
+ * extracts as written. The key achievements come up under the summary as a
+ * two-up grid of wins.
+ */
+
+.tpl-facet {
+  --tpl-heading-gap: calc(8pt * var(--fc-scale) * var(--fc-density));
+  --tpl-space-unit: calc(2pt * var(--fc-scale) * var(--fc-density));
+  --tpl-space-margin: var(--fc-margin);
+  --tpl-marker: calc(11pt * var(--fc-scale));
+
+  --fc-scale: 1;
+  --fc-ink: #1c2230;
+  --fc-font: 'Roboto', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --fc-display: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --fc-accent: #13294b;
+  --fc-gold: #f2a900;
+  --fc-gold-tint: #fdf1d3;
+  --fc-muted: #5b6474;
+  --fc-slant: calc(5pt * var(--fc-scale));
+  --fc-density: 1;
+  --fc-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--fc-scale)) var(--fc-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--fc-ink);
+  font-family: var(--fc-font);
+  font-size: calc(9.6pt * var(--fc-scale));
+  line-height: 1.42;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-facet__head {
+  position: relative;
+  padding-right: calc(120pt * var(--fc-scale));
+}
+
+/* The facets: a navy triangle in the corner of the sheet, a gold blade along
+   its edge. Both reach the paper's edges past the margins. */
+.tpl-facet__head::before,
+.tpl-facet__head::after {
+  content: '';
+  position: absolute;
+  top: calc(-0.55in * var(--fc-scale));
+  right: calc(-1 * var(--fc-margin));
+  pointer-events: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet__head::before {
+  width: calc(150pt * var(--fc-scale));
+  height: calc(118pt * var(--fc-scale));
+  background: var(--fc-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.tpl-facet__head::after {
+  width: calc(186pt * var(--fc-scale));
+  height: calc(146pt * var(--fc-scale));
+  background: var(--fc-gold);
+  clip-path: polygon(0 0, 13% 0, 100% 87%, 100% 100%);
+}
+
+.tpl-facet__name {
+  margin: 0;
+  font-family: var(--fc-display);
+  font-size: calc(36pt * var(--fc-scale));
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tpl-facet__name-last {
+  color: var(--fc-accent);
+  font-weight: 700;
+}
+
+.tpl-facet__headline {
+  display: inline-block;
+  margin: calc(8pt * var(--fc-scale)) 0 0;
+  padding: calc(2pt * var(--fc-scale)) calc(12pt * var(--fc-scale));
+  background: var(--fc-gold);
+  clip-path: polygon(
+    var(--fc-slant) 0,
+    100% 0,
+    calc(100% - var(--fc-slant)) 100%,
+    0 100%
+  );
+  color: var(--fc-accent);
+  font-family: var(--fc-display);
+  font-size: calc(11pt * var(--fc-scale));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet__contact {
+  --tpl-contact-icon-ink: var(--fc-accent);
+  --tpl-contact-icon-size: calc(9pt * var(--fc-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--fc-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--fc-scale)) calc(16pt * var(--fc-scale));
+  margin: calc(10pt * var(--fc-scale)) 0 0;
+  font-size: calc(9pt * var(--fc-scale));
+}
+
+.tpl-facet__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-facet__section {
+  margin-top: calc(
+    16pt * var(--fc-scale) * var(--fc-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-facet__head + .tpl-facet__section {
+  margin-top: calc(
+    20pt * var(--fc-scale) * var(--fc-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-facet__section + .tpl-facet__section {
+  margin-top: calc(
+    16pt * var(--fc-scale) * var(--fc-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* A slanted navy tab trailing a gold rule. */
+.tpl-facet__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(8pt * var(--fc-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  font-family: var(--fc-display);
+  font-size: calc(11pt * var(--fc-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-facet__heading > .tpl-text {
+  padding: calc(3pt * var(--fc-scale)) calc(14pt * var(--fc-scale));
+  background: var(--fc-accent);
+  clip-path: polygon(
+    var(--fc-slant) 0,
+    100% 0,
+    calc(100% - var(--fc-slant)) 100%,
+    0 100%
+  );
+  color: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet__heading::after {
+  content: '';
+  flex: 1 1 auto;
+  border-top: calc(1.5pt * var(--fc-scale)) solid var(--fc-gold);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet__prose {
+  margin: 0;
+  font-size: calc(10.2pt * var(--fc-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-facet__entry {
+  margin-top: calc(
+    11pt * var(--fc-scale) * var(--fc-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-facet__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-facet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12pt * var(--fc-scale));
+}
+
+.tpl-facet__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--fc-display);
+  font-size: calc(12.4pt * var(--fc-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* The dates in a slanted gold tag. */
+.tpl-facet__dates {
+  flex: none;
+  margin: 0;
+  padding: calc(1pt * var(--fc-scale)) calc(10pt * var(--fc-scale));
+  background: var(--fc-gold-tint);
+  clip-path: polygon(
+    calc(var(--fc-slant) * 0.8) 0,
+    100% 0,
+    calc(100% - var(--fc-slant) * 0.8) 100%,
+    0 100%
+  );
+  color: var(--fc-accent);
+  font-size: calc(8.4pt * var(--fc-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet__dates:empty {
+  display: none;
+}
+
+.tpl-facet__org {
+  margin: calc(1pt * var(--fc-scale)) 0 0;
+  color: var(--fc-muted);
+}
+
+.tpl-facet__company {
+  color: var(--fc-accent);
+  font-weight: 700;
+}
+
+.tpl-facet .tpl-bullets {
+  margin: calc(4pt * var(--fc-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-facet .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* Room between an entry's bullets only: a sibling margin in a two-column
+   list would drop every second item below its neighbour. */
+.tpl-facet__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--fc-scale));
+}
+
+/* A small gold wedge: drawn, so it extracts nothing. */
+.tpl-facet .tpl-bullet::before {
+  content: '';
+  width: calc(4.5pt * var(--fc-scale));
+  height: calc(6pt * var(--fc-scale));
+  margin-top: calc(3.8pt * var(--fc-scale));
+  background: var(--fc-gold);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--fc-scale));
+  margin-top: 0;
+}
+
+/* ── Wins ───────────────────────────────────────────────────────────────── */
+
+/* Each achievement a cell with a gold edge, two to a row. */
+.tpl-facet .tpl-described--grid {
+  --tpl-described-columns: 2;
+}
+
+.tpl-facet .tpl-described--grid .tpl-described__entry {
+  padding: calc(6pt * var(--fc-scale)) calc(10pt * var(--fc-scale));
+  border-left: calc(3pt * var(--fc-scale)) solid var(--fc-gold);
+  background: #f5f7fa;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet .tpl-described--grid .tpl-described__title {
+  color: var(--fc-accent);
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-facet {
+  --tpl-skill-tags-label-ink: var(--fc-accent);
+  --tpl-skill-tags-label-size: calc(9.4pt * var(--fc-scale));
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-gap: calc(4pt * var(--fc-scale));
+  --tpl-skill-tags-rhythm: calc(7pt * var(--fc-scale) * var(--fc-density));
+  --tpl-keyword-gap: calc(4pt * var(--fc-scale));
+  --tpl-keyword-span: calc(4pt * var(--fc-scale));
+  --tpl-described-gap: calc(8pt * var(--fc-scale) * var(--fc-density));
+  --tpl-described-lead: calc(1pt * var(--fc-scale));
+  --tpl-language-name: calc(110pt * var(--fc-scale));
+  --tpl-language-gap: calc(10pt * var(--fc-scale));
+  --tpl-language-lead: calc(3pt * var(--fc-scale) * var(--fc-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--fc-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--fc-scale));
+  --tpl-language-meter-ink: var(--fc-accent);
+}
+
+/* Skills as solid navy tags. */
+.tpl-facet .tpl-keywords--tags .tpl-bullets .tpl-bullet {
+  display: block;
+  border-bottom: 0;
+  padding: calc(1.5pt * var(--fc-scale)) calc(8pt * var(--fc-scale));
+  background: var(--fc-accent);
+  color: #ffffff;
+  font-size: calc(8.8pt * var(--fc-scale));
+  line-height: 1.45;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-facet .tpl-keywords--tags .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-facet .tpl-described__title {
+  font-family: var(--fc-display);
+  font-size: calc(10.4pt * var(--fc-scale));
+  font-weight: 700;
+}

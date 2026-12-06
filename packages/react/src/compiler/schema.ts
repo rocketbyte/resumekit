@@ -64,10 +64,18 @@ const CssValue = z.union([
 interface Conditional {
   when?: string | string[];
   whenAny?: string[];
+  offer?: string;
 }
 const conditional = {
   when: z.union([Ident, z.array(Ident).min(1)]).optional(),
   whenAny: z.array(Ident).min(2).optional(),
+  /*
+   * A LIST field the node is drawn for: shown when the item has entries in it,
+   * and offered empty while authoring so a candidate can start one. `when`
+   * cannot say this — an empty array is truthy, and a field drawn only when
+   * filled could never be filled in.
+   */
+  offer: Ident.optional(),
 };
 
 export type EntryNode = Conditional &
