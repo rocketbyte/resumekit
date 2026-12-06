@@ -1,0 +1,112 @@
+# Sandstone: a warm page for HR, education, wellness and hospitality
+# management. A sand-coloured panel holds the photo in an arched frame beside
+# the name in a soft serif, a terracotta headline in spaced capitals and the
+# contact details; the summary runs full width beneath it, then a main column
+# beside a narrow one. Headings are italic serif over a short terracotta stroke.
+id: sandstone
+component: Sandstone
+prefix: tpl-sandstone
+styleKey: sd
+
+layout:
+  - row:
+      - avatar
+      - stack:
+          - name
+          - headline
+          - contact: [email, phone, location]
+            links: true
+            icons: true
+            tag: div
+            itemTag: p
+        class: identity
+    tag: header
+    class: head
+    block: true
+  - summary
+  - row:
+      - stack:
+          - experience
+          - education
+          - custom
+        class: main
+      - stack:
+          - { section: skills, groups: grid }
+          - languages
+          - { section: certifications, as: bullets, split: true }
+          - achievements
+          - courses
+          - { section: passions, title: interests }
+        class: side
+    class: body
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ', ', between: [company, location] }
+          - { field: location, optional: true }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ', ', between: [school, location] }
+          - { field: location, optional: true }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

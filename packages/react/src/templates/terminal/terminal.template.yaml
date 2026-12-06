@@ -1,0 +1,109 @@
+# Terminal: a one-column page for software engineers. The name in a monospace
+# face after a drawn prompt, the headline under it in the comment grey, and the
+# contact details in a tinted code block with a green gutter. Headings are
+# lowercase monospace after a chevron, closed by a dashed rule; dates sit in
+# small outlined tags; each role ends with its stack, and skills are code chips
+# grouped by category.
+id: terminal
+component: Terminal
+prefix: tpl-terminal
+styleKey: tm
+
+layout:
+  - stack:
+      - name
+      - headline
+      - contact: [email, phone, location]
+        links: true
+        tag: div
+    tag: header
+    class: head
+    block: true
+  - summary
+  - { section: skills, groups: tags }
+  - experience
+  - education
+  - { section: certifications, as: bullets, class: listed, split: true }
+  - achievements
+  - courses
+  - languages
+  - { section: passions, title: interests }
+  - custom
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: lead
+            children:
+              - { tag: strong, class: title, children: [{ field: title }] }
+              - { separator: ' · ', between: [title, company] }
+              - { tag: span, class: org, children: [{ field: company }] }
+          - tag: p
+            class: when
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: where
+        children: [{ field: location, optional: true }]
+      - { bullets: bullets }
+      - tag: p
+        class: stack
+        offer: tech
+        children: [{ inlineList: tech, placeholder: tech }]
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: lead
+            children:
+              - tag: strong
+                class: title
+                children:
+                  - { field: degree, optional: true }
+                  - { word: degreeField, between: [degree, field] }
+                  - { field: field, optional: true }
+              - { separator: ' · ', between: [degree, school] }
+              - { tag: span, class: org, children: [{ field: school }] }
+          - tag: p
+            class: when
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: where
+        children: [{ field: location, optional: true }]
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: lead
+            children:
+              - tag: strong
+                class: title
+                children: [{ field: title, placeholder: heading }]
+          - tag: p
+            class: when
+            children: [{ field: detail, optional: true }]
+      - { bullets: bullets }

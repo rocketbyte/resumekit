@@ -30,6 +30,20 @@ import { HipsterDocument } from './templates/hipster/HipsterDocument.js';
 import { ScholarDocument } from './templates/scholar/ScholarDocument.js';
 import { PortraitDocument } from './templates/portrait/PortraitDocument.js';
 import { CurveDocument } from './templates/curve/CurveDocument.js';
+import { LedgerDocument } from './templates/ledger/LedgerDocument.js';
+import { TerminalDocument } from './templates/terminal/TerminalDocument.js';
+import { PosterDocument } from './templates/poster/PosterDocument.js';
+import { TilesDocument } from './templates/tiles/TilesDocument.js';
+import { RegentDocument } from './templates/regent/RegentDocument.js';
+import { GazetteDocument } from './templates/gazette/GazetteDocument.js';
+import { SandstoneDocument } from './templates/sandstone/SandstoneDocument.js';
+import { ClinicDocument } from './templates/clinic/ClinicDocument.js';
+import { IndexGridDocument } from './templates/index-grid/IndexGridDocument.js';
+import { FacetDocument } from './templates/facet/FacetDocument.js';
+import { NordDocument } from './templates/nord/NordDocument.js';
+import { AtelierDocument } from './templates/atelier/AtelierDocument.js';
+import { BlueprintDocument } from './templates/blueprint/BlueprintDocument.js';
+import { RibbonDocument } from './templates/ribbon/RibbonDocument.js';
 import './nodes/template-node.css';
 
 /**
@@ -83,6 +97,20 @@ export const TEMPLATE_RENDERERS: Record<TemplateId, TemplateRenderer> = {
   scholar: { Document: ScholarDocument },
   portrait: { Document: PortraitDocument },
   curve: { Document: CurveDocument },
+  ledger: { Document: LedgerDocument },
+  terminal: { Document: TerminalDocument },
+  poster: { Document: PosterDocument },
+  tiles: { Document: TilesDocument },
+  regent: { Document: RegentDocument },
+  gazette: { Document: GazetteDocument },
+  sandstone: { Document: SandstoneDocument },
+  clinic: { Document: ClinicDocument },
+  'index-grid': { Document: IndexGridDocument },
+  facet: { Document: FacetDocument },
+  nord: { Document: NordDocument },
+  atelier: { Document: AtelierDocument },
+  blueprint: { Document: BlueprintDocument },
+  ribbon: { Document: RibbonDocument },
 };
 
 /**

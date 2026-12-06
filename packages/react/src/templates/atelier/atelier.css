@@ -1,0 +1,282 @@
+/*
+ * Atelier: an editorial page for fashion, interiors, beauty and creative
+ * direction.
+ *
+ * The name is set as a book's spine: widely spaced serif capitals running up
+ * a narrow column at the left, read bottom to top. It is still one line of
+ * text in the document — vertical writing and a half turn are style only, so
+ * it extracts and edits as written — and a long name wraps onto a second
+ * spine line rather than running off the sheet. Everything else keeps to the
+ * wide column: italic serif roles, tracked sans organisations, rose hairlines.
+ */
+
+.tpl-atelier {
+  --tpl-heading-gap: calc(8pt * var(--at-scale) * var(--at-density));
+  --tpl-space-unit: calc(2pt * var(--at-scale) * var(--at-density));
+  --tpl-space-margin: var(--at-margin);
+  --tpl-marker: calc(11pt * var(--at-scale));
+
+  --at-scale: 1;
+  --at-ink: #1a1718;
+  --at-font: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+  --at-serif: 'Playfair Display', 'Georgia', serif;
+  --at-accent: #b0707f;
+  --at-blush: #f4e6e8;
+  --at-muted: #6f6669;
+  --at-spine: calc(66pt * var(--at-scale));
+  --at-density: 1;
+  --at-margin: 0.55in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--at-scale)) var(--at-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--at-ink);
+  font-family: var(--at-font);
+  font-size: calc(9.3pt * var(--at-scale));
+  /* Raleway's default figures are old-style; dates and phone numbers want
+     them level. */
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
+}
+
+/* ── The spine and the wide column ──────────────────────────────────────── */
+
+/* The spine column widens when a long name wraps onto a second line. */
+
+.tpl-atelier__body {
+  display: grid;
+  grid-template-columns: minmax(var(--at-spine), auto) minmax(0, 1fr);
+  column-gap: calc(26pt * var(--at-scale));
+}
+
+/* A blush band behind the name. It keeps its own height: stretched to the
+   row it would be one block as tall as every page of the wide column. */
+.tpl-atelier__spine {
+  align-self: start;
+  display: flex;
+  justify-content: center;
+  padding: calc(14pt * var(--at-scale)) calc(8pt * var(--at-scale));
+  background: var(--at-blush);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-atelier__name {
+  max-height: calc(640pt * var(--at-scale));
+  margin: 0;
+  color: var(--at-ink);
+  font-family: var(--at-serif);
+  font-size: calc(34pt * var(--at-scale));
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+}
+
+.tpl-atelier__main {
+  min-width: 0;
+}
+
+/* ── Intro ──────────────────────────────────────────────────────────────── */
+
+.tpl-atelier__intro {
+  padding-bottom: calc(12pt * var(--at-scale));
+  border-bottom: 0.75pt solid var(--at-accent);
+}
+
+.tpl-atelier__headline {
+  margin: 0;
+  font-family: var(--at-serif);
+  font-size: calc(17pt * var(--at-scale));
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.tpl-atelier__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--at-scale)) calc(18pt * var(--at-scale));
+  margin: calc(9pt * var(--at-scale)) 0 0;
+  color: var(--at-muted);
+  font-size: calc(8.2pt * var(--at-scale));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tpl-atelier__contact-item {
+  margin: 0;
+}
+
+.tpl-atelier__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-atelier__section {
+  margin-top: calc(
+    18pt * var(--at-scale) * var(--at-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-atelier__section + .tpl-atelier__section {
+  margin-top: calc(
+    18pt * var(--at-scale) * var(--at-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Tracked sans capitals over a short rose hairline. */
+.tpl-atelier__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  padding-bottom: calc(4pt * var(--at-scale));
+  background: linear-gradient(var(--at-accent), var(--at-accent)) left bottom /
+    calc(30pt * var(--at-scale)) 0.75pt no-repeat;
+  color: var(--at-ink);
+  font-size: calc(8.4pt * var(--at-scale));
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-atelier__prose {
+  margin: 0;
+  font-size: calc(10pt * var(--at-scale));
+  line-height: 1.6;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-atelier__entry {
+  margin-top: calc(
+    12pt * var(--at-scale) * var(--at-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-atelier__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-atelier__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--at-scale));
+}
+
+.tpl-atelier__title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--at-serif);
+  font-size: calc(13pt * var(--at-scale));
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.tpl-atelier__dates {
+  flex: none;
+  margin: 0;
+  color: var(--at-muted);
+  font-size: calc(8pt * var(--at-scale));
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.tpl-atelier__org {
+  margin: calc(2pt * var(--at-scale)) 0 0;
+  color: var(--at-accent);
+  font-size: calc(8.2pt * var(--at-scale));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tpl-atelier .tpl-bullets {
+  margin: calc(5pt * var(--at-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-atelier .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+/* Room between an entry's bullets only. */
+.tpl-atelier__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--at-scale));
+}
+
+/* A short rose hairline: drawn, so it extracts nothing. */
+.tpl-atelier .tpl-bullet::before {
+  content: '';
+  width: calc(5pt * var(--at-scale));
+  margin-top: 0.75em;
+  border-top: 0.75pt solid var(--at-accent);
+}
+
+.tpl-atelier__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--at-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-atelier {
+  --tpl-skill-tags-label-ink: var(--at-ink);
+  --tpl-skill-tags-label-size: calc(8.4pt * var(--at-scale));
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-gap: calc(4pt * var(--at-scale));
+  --tpl-skill-tags-rhythm: calc(7pt * var(--at-scale) * var(--at-density));
+  --tpl-keyword-gap: calc(4pt * var(--at-scale));
+  --tpl-keyword-span: calc(4pt * var(--at-scale));
+  --tpl-described-gap: calc(9pt * var(--at-scale) * var(--at-density));
+  --tpl-described-lead: calc(1pt * var(--at-scale));
+  --tpl-language-name: calc(110pt * var(--at-scale));
+  --tpl-language-gap: calc(10pt * var(--at-scale));
+  --tpl-language-lead: calc(3pt * var(--at-scale) * var(--at-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--at-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--at-scale));
+  --tpl-language-meter-ink: var(--at-accent);
+}
+
+/* Skill group labels tracked like the headings. */
+.tpl-atelier .tpl-skill-tags__label {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Skills as blush tags. */
+.tpl-atelier .tpl-keywords--tags .tpl-bullets .tpl-bullet {
+  display: block;
+  border-bottom: 0;
+  padding: calc(1.5pt * var(--at-scale)) calc(9pt * var(--at-scale));
+  background: var(--at-blush);
+  font-size: calc(8.8pt * var(--at-scale));
+  line-height: 1.5;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-atelier .tpl-keywords--tags .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-atelier .tpl-described__title {
+  font-family: var(--at-serif);
+  font-size: calc(11pt * var(--at-scale));
+  font-style: italic;
+  font-weight: 400;
+}

@@ -532,6 +532,233 @@ export const TEMPLATES = {
       'Reverse-chronological sections with YYYY-MM dates',
     ],
   },
+  ledger: {
+    name: 'Ledger',
+    description:
+      'A dense single column for finance, banking and consulting: the name ' +
+      'over a heavy double rule, every heading reversed out of a solid navy ' +
+      'bar, and entries in two tight lines with the dates and places flush ' +
+      'right.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Headings are real text on a printed band, not images',
+      'Each entry extracts as the organisation, its place, the role and its dates',
+      'Bullets are drawn squares with no text of their own to extract',
+      'No tables, images, or icon fonts carrying meaning',
+    ],
+  },
+  terminal: {
+    name: 'Terminal',
+    description:
+      'One column for software engineers: the name in a monospace face after ' +
+      'a drawn prompt, the contact details in a tinted code block, lowercase ' +
+      'green headings closed by a dashed rule, each role ending with its stack, ' +
+      'and skills as code chips grouped by category.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The prompt, cursor, chevrons and bullets are drawn shapes with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Each role lists the technologies it used as plain keywords',
+      'No tables, images, or icon fonts carrying meaning',
+    ],
+  },
+  poster: {
+    name: 'Poster',
+    description:
+      'A bold page for marketing and creative roles: the name set huge in two ' +
+      'lines, the surname in orange, beside a round photo; a wide main column ' +
+      'and a narrow side column, with heavy lowercase headings closed by a ' +
+      'square of the accent and skills as solid pills.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'The name is one field, split into two lines by style alone, and extracts as typed',
+      'The heading squares, accent bar and bullet dashes are drawn shapes with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  tiles: {
+    name: 'Tiles',
+    description:
+      'A card-built page for product, UX and project roles: a rounded indigo ' +
+      'banner with the photo and the contact details as pills, then every ' +
+      'role, degree, skill group and achievement on a soft card of its own, ' +
+      'each role closing with the tools it used.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'Cards are backgrounds on whole entries, never boxes text is placed inside, and never split by a page break',
+      'Each role lists the tools it used as plain keywords',
+      'The banner and cards are forced to print, so white-on-indigo never vanishes',
+    ],
+  },
+  regent: {
+    name: 'Regent',
+    description:
+      'A centred, formal page for law, hospitality and executive support: a ' +
+      'monogram in a fine double ring over the name in spaced capitals, ' +
+      'headings centred between hairlines, a centred italic summary and ' +
+      'entries set as four corners in a classic serif.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The monogram is decoration with no text of its own to extract',
+      'Contact details in one centred line of plain text; the diamonds between them are drawn',
+      'Each entry extracts as the role, its dates, the organisation and its place',
+      'No tables, images, or icon fonts carrying meaning',
+    ],
+  },
+  gazette: {
+    name: 'Gazette',
+    description:
+      'A front page for journalism, writing and communications: the name as a ' +
+      'masthead between a thick and a thin rule, a dateline bar, a drop-capped ' +
+      'summary as the lede, and justified serif columns parted by a column ' +
+      'rule, each role set like a headline over an italic byline.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the wide column first, so extracted text gives the summary and work history before the rest',
+      'The drop cap is the summary’s own first letter, styled, so the summary extracts whole',
+      'Rules are borders and bullets are drawn squares, with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  sandstone: {
+    name: 'Sandstone',
+    description:
+      'A warm page for HR, education and wellness roles: a sand-coloured panel ' +
+      'with the photo in an arched frame beside the name in a soft serif and a ' +
+      'terracotta headline, the summary full width beneath it, and italic ' +
+      'serif headings over a short terracotta stroke.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the summary and the main column first, so extracted text gives the work history before the skills',
+      'The header panel is a background, not a box the text is placed inside',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'The initials are decoration with no text of their own to extract',
+    ],
+  },
+  clinic: {
+    name: 'Clinic',
+    description:
+      'A calm single column for healthcare, nursing and allied health: the ' +
+      'name beside a rounded tinted card of contact details, headings as teal ' +
+      'pills trailing a hairline, and licences and certifications brought up ' +
+      'under the summary as outlined badges with a drawn check.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Certifications are plain list items; the badge outline and the check are drawn',
+      'Contact details as plain text lines; the icons are decoration',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  'index-grid': {
+    name: 'Index',
+    description:
+      'A Swiss grid for architecture, design and engineering: one narrow ' +
+      'column and one wide, kept throughout — a red square beside the name, ' +
+      'every heading hung in the narrow column level with its section, and a ' +
+      'heavy black rule opening each section, in a single grotesque.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column of content, read top to bottom; each heading is written before its section and only drawn beside it',
+      'The red square and the rules are drawn, with no text of their own to extract',
+      'Each entry extracts as the role, its dates, then the organisation and its place',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  facet: {
+    name: 'Facet',
+    description:
+      'A sharp single column for sales and business development: navy and ' +
+      'gold facets in the top corner, the name in condensed capitals, slanted ' +
+      'tab headings and date tags, and key achievements brought up under the ' +
+      'summary as a two-up grid of wins.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom; the wins are written in order and only drawn two to a row',
+      'The facets, tabs and wedges are drawn shapes; every word stays upright and extracts as written',
+      'Each entry extracts as the role, its dates, then the organisation and its place',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  nord: {
+    name: 'Nord',
+    description:
+      'Scandinavian minimal for startups, product and tech: a large light ' +
+      'name, lowercase light headings closed by a small dot, no rules or ' +
+      'fills anywhere, and a main column beside a quieter narrow one — ordered ' +
+      'by whitespace alone.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'Headings are the section names in plain text, lowercased only by style; the dot after each is drawn',
+      'Each entry extracts as its dates, the role, then the organisation and its place',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  atelier: {
+    name: 'Atelier',
+    description:
+      'An editorial page for fashion, interiors and creative direction: the ' +
+      'name running up a blush spine at the left in spaced serif capitals, ' +
+      'an italic headline opening the wide column, italic serif roles over ' +
+      'tracked organisations, and rose hairlines.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'One column of content; the name is ordinary text, written first, and set vertically by style alone',
+      'Each entry extracts as the role, its dates, then the organisation and its place',
+      'The spine band, hairlines and bullets are drawn, with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  blueprint: {
+    name: 'Blueprint',
+    description:
+      'A technical page for engineering, construction and operations: the ' +
+      'header as a drawing’s title block — a blueprint-blue panel ruled with ' +
+      'a fine grid and divided into cells — headings carrying a ticked ' +
+      'dimension line, and each role’s tools as a spec line under it.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'The title block’s grid and cell rules are backgrounds and borders, not a table',
+      'A role’s tools are one plain line under its bullets',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  ribbon: {
+    name: 'Ribbon',
+    description:
+      'A lively single column for events, hospitality and marketing: the ' +
+      'photo in a plum ring beside the name in a slab serif, every heading a ' +
+      'plum ribbon running in from the edge of the paper to a swallowtail ' +
+      'notch, and bullets cut as tiny bookmarks.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The ribbons are the headings’ own backgrounds; their words sit on them as plain text',
+      'Bullets are drawn shapes with no text of their own to extract',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
 } as const;
 
 export type TemplateId = keyof typeof TEMPLATES;

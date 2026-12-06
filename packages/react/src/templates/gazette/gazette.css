@@ -1,0 +1,269 @@
+/*
+ * Gazette: a front page for journalism, writing, communications and PR.
+ *
+ * Built from a newspaper's furniture: the masthead between a thick and a thin
+ * rule, the dateline bar under it, two justified serif columns, a drop cap on the lede, kicker headings under a black rule, and each
+ * role set like a headline over its byline. Every rule is a border; the drop
+ * cap is the summary's own first letter, styled, so the text extracts whole.
+ */
+
+.tpl-gazette {
+  --tpl-heading-gap: calc(5pt * var(--gz-scale) * var(--gz-density));
+  --tpl-space-unit: calc(2pt * var(--gz-scale) * var(--gz-density));
+  --tpl-space-margin: var(--gz-margin);
+  --tpl-marker: calc(9pt * var(--gz-scale));
+
+  --gz-scale: 1;
+  --gz-ink: #141414;
+  --gz-font: 'PT Serif', 'Georgia', 'Times New Roman', serif;
+  --gz-display: 'Playfair Display', 'Georgia', serif;
+  --gz-sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --gz-accent: #9b1c1c;
+  --gz-muted: #555555;
+  --gz-rule: #141414;
+  --gz-hair: #9a9a9a;
+  --gz-density: 1;
+  --gz-margin: 0.55in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.45in * var(--gz-scale)) var(--gz-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--gz-ink);
+  font-family: var(--gz-font);
+  font-size: calc(9.6pt * var(--gz-scale));
+  line-height: 1.38;
+}
+
+/* ── Masthead ───────────────────────────────────────────────────────────── */
+
+.tpl-gazette__head {
+  padding-top: calc(5pt * var(--gz-scale));
+  border-top: calc(3.5pt * var(--gz-scale)) solid var(--gz-rule);
+  text-align: center;
+}
+
+.tpl-gazette__name {
+  margin: 0;
+  padding: calc(6pt * var(--gz-scale)) 0 calc(5pt * var(--gz-scale));
+  border-top: 0.75pt solid var(--gz-rule);
+  font-family: var(--gz-display);
+  font-size: calc(40pt * var(--gz-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* The headline as the masthead's tagline. */
+.tpl-gazette__headline {
+  margin: 0 0 calc(5pt * var(--gz-scale));
+  font-size: calc(11pt * var(--gz-scale));
+  font-style: italic;
+}
+
+/* The dateline: a bar between hairlines, each detail parted by a vertical
+   hairline drawn as a border. */
+.tpl-gazette__dateline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: calc(2pt * var(--gz-scale));
+  margin: 0;
+  padding: calc(3.5pt * var(--gz-scale)) 0;
+  border-top: 0.75pt solid var(--gz-rule);
+  border-bottom: 0.75pt solid var(--gz-rule);
+  font-family: var(--gz-sans);
+  font-size: calc(7.8pt * var(--gz-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tpl-gazette__contact-item {
+  padding: 0 calc(8pt * var(--gz-scale));
+}
+
+.tpl-gazette__contact-item + .tpl-gazette__contact-item {
+  border-left: 0.75pt solid var(--gz-hair);
+}
+
+.tpl-gazette__dateline .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Columns ────────────────────────────────────────────────────────────── */
+
+.tpl-gazette__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(172pt * var(--gz-scale));
+  column-gap: calc(22pt * var(--gz-scale));
+}
+
+/* Parted by space, not a column rule: a rule on a column that runs across
+   sheets would cross every page's bottom margin to the edge of the paper. */
+.tpl-gazette__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--tpl-space-margin) + 12px);
+}
+
+.tpl-gazette__section {
+  margin-top: calc(
+    13pt * var(--gz-scale) * var(--gz-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-gazette__section + .tpl-gazette__section {
+  margin-top: calc(
+    13pt * var(--gz-scale) * var(--gz-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The kicker: small sans capitals under a black rule. */
+.tpl-gazette__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  padding-top: calc(3pt * var(--gz-scale));
+  border-top: calc(2pt * var(--gz-scale)) solid var(--gz-rule);
+  font-family: var(--gz-sans);
+  font-size: calc(8pt * var(--gz-scale));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* The lede: larger, with a drop cap three lines deep. */
+.tpl-gazette__lede {
+  margin: 0;
+  font-size: calc(10.8pt * var(--gz-scale));
+  line-height: 1.42;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.tpl-gazette__lede::first-letter {
+  float: left;
+  margin: calc(3pt * var(--gz-scale)) calc(4pt * var(--gz-scale)) 0 0;
+  color: var(--gz-accent);
+  font-family: var(--gz-display);
+  font-size: 3.6em;
+  font-weight: 700;
+  line-height: 0.78;
+}
+
+/* ── Stories and briefs ─────────────────────────────────────────────────── */
+
+.tpl-gazette__story,
+.tpl-gazette__brief {
+  margin-top: calc(
+    10pt * var(--gz-scale) * var(--gz-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-gazette__story:first-of-type,
+.tpl-gazette__brief:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+/* Stories after the first are parted by a hairline, as columns of news are. */
+.tpl-gazette__story + .tpl-gazette__story {
+  padding-top: calc(9pt * var(--gz-scale));
+  border-top: 0.6pt solid var(--gz-hair);
+}
+
+.tpl-gazette__dates {
+  margin: 0;
+  color: var(--gz-accent);
+  font-family: var(--gz-sans);
+  font-size: calc(7.6pt * var(--gz-scale));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tpl-gazette__title {
+  margin: calc(1pt * var(--gz-scale)) 0 0;
+  font-family: var(--gz-display);
+  font-size: calc(14pt * var(--gz-scale));
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tpl-gazette__brief-title {
+  margin: 0;
+  font-family: var(--gz-display);
+  font-size: calc(10.8pt * var(--gz-scale));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tpl-gazette__byline {
+  margin: calc(1pt * var(--gz-scale)) 0 0;
+  color: var(--gz-muted);
+  font-style: italic;
+}
+
+.tpl-gazette__brief .tpl-gazette__dates {
+  margin-top: calc(1pt * var(--gz-scale));
+}
+
+.tpl-gazette .tpl-bullets {
+  margin: calc(4pt * var(--gz-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-gazette .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* A small square, drawn: it extracts nothing. */
+.tpl-gazette .tpl-bullet::before {
+  content: '';
+  width: calc(3pt * var(--gz-scale));
+  height: calc(3pt * var(--gz-scale));
+  margin-top: 0.52em;
+  background: var(--gz-ink);
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-gazette {
+  --tpl-skill-grid-label: calc(150pt * var(--gz-scale));
+  --tpl-skill-grid-gutter: calc(8pt * var(--gz-scale));
+  --tpl-skill-grid-column: calc(150pt * var(--gz-scale));
+  --tpl-skill-grid-gap: calc(8pt * var(--gz-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(5pt * var(--gz-scale) * var(--gz-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-size: calc(7.6pt * var(--gz-scale));
+  --tpl-described-gap: calc(7pt * var(--gz-scale) * var(--gz-density));
+  --tpl-described-lead: calc(1pt * var(--gz-scale));
+  --tpl-language-name: calc(56pt * var(--gz-scale));
+  --tpl-language-gap: calc(6pt * var(--gz-scale));
+  --tpl-language-lead: calc(3pt * var(--gz-scale) * var(--gz-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.92em;
+  --tpl-language-step: calc(5.5pt * var(--gz-scale));
+  --tpl-language-step-gap: calc(2pt * var(--gz-scale));
+  --tpl-language-meter-ink: var(--gz-ink);
+}
+
+.tpl-gazette .tpl-skill-grid__label {
+  font-family: var(--gz-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tpl-gazette .tpl-described__title {
+  font-family: var(--gz-display);
+  font-weight: 700;
+}
+
+.tpl-gazette__side .tpl-bullets {
+  margin-top: 0;
+}

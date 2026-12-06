@@ -1,0 +1,322 @@
+/*
+ * Terminal: a one-column page for software engineers.
+ *
+ * The monospace face does the talking — the name, the headings, the dates and
+ * the skills are set in it — over a plain sans body, so the bullets stay easy
+ * to read at length. Every terminal motif is DRAWN rather than typed: the
+ * prompt before the name, the cursor after it, the chevron before a heading and
+ * the one before a bullet are shapes with no text of their own, so a parser
+ * reads "Experience", not "> experience_".
+ */
+
+.tpl-terminal {
+  --tpl-heading-gap: calc(6pt * var(--tm-scale) * var(--tm-density));
+  --tpl-space-unit: calc(2pt * var(--tm-scale) * var(--tm-density));
+  --tpl-space-margin: var(--tm-margin);
+  --tpl-marker: calc(11pt * var(--tm-scale));
+
+  --tm-scale: 1;
+  --tm-ink: #1f2328;
+  --tm-font: 'IBM Plex Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --tm-mono: 'Inconsolata', 'Latin Modern Mono', 'Courier New', monospace;
+  --tm-accent: #0a7d4f;
+  --tm-muted: #656d76;
+  --tm-code: #f3f5f7;
+  --tm-line: #d0d7de;
+  --tm-density: 1;
+  --tm-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--tm-scale)) var(--tm-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--tm-ink);
+  font-family: var(--tm-font);
+  font-size: calc(9.6pt * var(--tm-scale));
+  line-height: 1.42;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+/* The prompt: a chevron drawn with two borders, never a typed ">". */
+.tpl-terminal__name {
+  position: relative;
+  margin: 0;
+  padding-left: calc(24pt * var(--tm-scale));
+  font-family: var(--tm-mono);
+  font-size: calc(27pt * var(--tm-scale));
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tpl-terminal__name::before {
+  content: '';
+  position: absolute;
+  top: 0.32em;
+  left: calc(2pt * var(--tm-scale));
+  width: 0.3em;
+  height: 0.3em;
+  border-top: calc(2.6pt * var(--tm-scale)) solid var(--tm-accent);
+  border-right: calc(2.6pt * var(--tm-scale)) solid var(--tm-accent);
+  transform: rotate(45deg);
+}
+
+/* The cursor: a solid block after the name, as a shell leaves it waiting. */
+.tpl-terminal__name::after {
+  content: '';
+  display: inline-block;
+  width: 0.48em;
+  height: 0.86em;
+  margin-left: 0.18em;
+  vertical-align: -0.1em;
+  background: var(--tm-accent);
+  opacity: 0.85;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-terminal__headline {
+  margin: calc(3pt * var(--tm-scale)) 0 0;
+  padding-left: calc(24pt * var(--tm-scale));
+  color: var(--tm-muted);
+  font-family: var(--tm-mono);
+  font-size: calc(11.5pt * var(--tm-scale));
+}
+
+/* The contact details as a code block: tinted, with a green gutter. */
+.tpl-terminal__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--tm-scale)) calc(16pt * var(--tm-scale));
+  margin: calc(10pt * var(--tm-scale)) 0 0;
+  padding: calc(5pt * var(--tm-scale)) calc(10pt * var(--tm-scale));
+  border-left: calc(3pt * var(--tm-scale)) solid var(--tm-accent);
+  border-radius: 0 calc(3pt * var(--tm-scale)) calc(3pt * var(--tm-scale)) 0;
+  background: var(--tm-code);
+  font-family: var(--tm-mono);
+  font-size: calc(9.6pt * var(--tm-scale));
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-terminal__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-terminal__section {
+  margin-top: calc(
+    13pt * var(--tm-scale) * var(--tm-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-terminal__head + .tpl-terminal__section {
+  margin-top: calc(
+    15pt * var(--tm-scale) * var(--tm-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-terminal__section + .tpl-terminal__section {
+  margin-top: calc(
+    13pt * var(--tm-scale) * var(--tm-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Lowercase monospace after a drawn chevron, closed by a dashed rule. */
+.tpl-terminal__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(7pt * var(--tm-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--tm-accent);
+  font-family: var(--tm-mono);
+  font-size: calc(13pt * var(--tm-scale));
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+.tpl-terminal__heading::before {
+  content: '';
+  flex: none;
+  width: 0.32em;
+  height: 0.32em;
+  margin-left: calc(1pt * var(--tm-scale));
+  border-top: calc(1.8pt * var(--tm-scale)) solid currentcolor;
+  border-right: calc(1.8pt * var(--tm-scale)) solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.tpl-terminal__heading::after {
+  content: '';
+  flex: 1 1 auto;
+  min-width: calc(20pt * var(--tm-scale));
+  border-top: 1px dashed var(--tm-line);
+}
+
+.tpl-terminal__prose {
+  margin: 0;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-terminal__entry {
+  margin-top: calc(
+    9pt * var(--tm-scale) * var(--tm-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-terminal__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-terminal__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--tm-scale));
+}
+
+.tpl-terminal__lead {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--tm-scale));
+}
+
+.tpl-terminal__title {
+  font-weight: 700;
+}
+
+.tpl-terminal__org {
+  color: var(--tm-accent);
+  font-weight: 400;
+}
+
+/* The dates in a small outlined tag, as a version number is shown. */
+.tpl-terminal__when {
+  flex: none;
+  margin: 0;
+  padding: 0 calc(5pt * var(--tm-scale));
+  border: 0.75pt solid var(--tm-line);
+  border-radius: calc(3pt * var(--tm-scale));
+  color: var(--tm-muted);
+  font-family: var(--tm-mono);
+  font-size: calc(9pt * var(--tm-scale));
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.tpl-terminal__when:empty {
+  display: none;
+}
+
+.tpl-terminal__where {
+  margin: calc(1pt * var(--tm-scale)) 0 0;
+  color: var(--tm-muted);
+  font-family: var(--tm-mono);
+  font-size: calc(9pt * var(--tm-scale));
+}
+
+.tpl-terminal .tpl-bullets {
+  margin: calc(3pt * var(--tm-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-terminal .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-terminal .tpl-bullet + .tpl-bullet {
+  margin-top: calc(1.5pt * var(--tm-scale));
+}
+
+/* A small chevron, drawn: it extracts nothing. */
+.tpl-terminal .tpl-bullet::before {
+  content: '';
+  width: calc(3.4pt * var(--tm-scale));
+  height: calc(3.4pt * var(--tm-scale));
+  margin-top: calc(4.6pt * var(--tm-scale));
+  border-top: calc(1.2pt * var(--tm-scale)) solid var(--tm-accent);
+  border-right: calc(1.2pt * var(--tm-scale)) solid var(--tm-accent);
+  transform: rotate(45deg);
+}
+
+/* The role's stack: monospace, after a drawn pair of brackets' worth of
+   gutter — the line reads as a list of tools, not as a sentence. */
+.tpl-terminal__stack {
+  margin: calc(4pt * var(--tm-scale)) 0 0 var(--tpl-marker);
+  color: var(--tm-muted);
+  font-family: var(--tm-mono);
+  font-size: calc(9pt * var(--tm-scale));
+}
+
+/* Certifications: one to a line, behind the same chevron. */
+.tpl-terminal__listed .tpl-bullets {
+  margin: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+/* Skills: each category in monospace, its skills as code chips. */
+.tpl-terminal {
+  --tpl-skill-tags-label-ink: var(--tm-muted);
+  --tpl-skill-tags-label-size: calc(9pt * var(--tm-scale));
+  --tpl-skill-tags-label-weight: 400;
+  --tpl-skill-tags-label-gap: calc(3.5pt * var(--tm-scale));
+  --tpl-skill-tags-rhythm: calc(7pt * var(--tm-scale) * var(--tm-density));
+  --tpl-keyword-gap: calc(4pt * var(--tm-scale));
+  --tpl-keyword-span: calc(4pt * var(--tm-scale));
+  --tpl-described-gap: calc(6pt * var(--tm-scale) * var(--tm-density));
+  --tpl-described-lead: calc(1pt * var(--tm-scale));
+  --tpl-language-name: calc(110pt * var(--tm-scale));
+  --tpl-language-gap: calc(10pt * var(--tm-scale));
+  --tpl-language-lead: calc(2.5pt * var(--tm-scale) * var(--tm-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--tm-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--tm-scale));
+  --tpl-language-meter-ink: var(--tm-accent);
+}
+
+.tpl-terminal .tpl-skill-tags__label {
+  font-family: var(--tm-mono);
+  text-transform: lowercase;
+}
+
+.tpl-terminal .tpl-keywords--tags .tpl-bullets .tpl-bullet {
+  display: block;
+  padding: calc(1pt * var(--tm-scale)) calc(6pt * var(--tm-scale));
+  border: 0.75pt solid var(--tm-line);
+  border-radius: calc(3pt * var(--tm-scale));
+  background: var(--tm-code);
+  font-family: var(--tm-mono);
+  font-size: calc(9.2pt * var(--tm-scale));
+  font-weight: 400;
+  line-height: 1.4;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-terminal .tpl-keywords--tags .tpl-bullet + .tpl-bullet {
+  margin-top: 0;
+}
+
+.tpl-terminal .tpl-keywords--tags .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-terminal .tpl-described__title {
+  font-weight: 700;
+}
+
+.tpl-terminal .tpl-language__name {
+  font-family: var(--tm-mono);
+  font-weight: 400;
+}

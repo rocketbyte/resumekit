@@ -39,7 +39,7 @@ export const RESUME: ResumeObject = {
         'Developed and executed a comprehensive SEO strategy that improved organic search ranking to top 5 for over 50 targeted keywords.',
         'Overhauled PPC campaign structures, enhancing CTR to 7% from a previous average of 3% and reducing CPA by 20%.',
       ],
-      tech: [],
+      tech: ['Google Ads', 'Google Analytics 4', 'SEMrush', 'HubSpot'],
     },
     {
       company: 'Online Innovations Inc.',
@@ -52,7 +52,7 @@ export const RESUME: ResumeObject = {
         'Implemented A/B testing strategies that improved ad copy performance, leading to a 30% uplift in click-through rates.',
         'Managed a diverse portfolio of accounts, resulting in a growth of managed spend to over £200,000 yearly.',
       ],
-      tech: [],
+      tech: ['Google Ads', 'Microsoft Advertising', 'Excel'],
     },
   ],
   education: [

@@ -1,0 +1,109 @@
+# Atelier: an editorial page for fashion, interiors, beauty and creative
+# direction. The name runs up a narrow spine at the left of the page in
+# widely spaced serif capitals, read bottom to top as on a book's spine; the
+# headline and contact open the wide column beside it, and the sections follow
+# with italic serif roles, tracked sans organisations and rose hairlines.
+id: atelier
+component: Atelier
+prefix: tpl-atelier
+styleKey: at
+
+layout:
+  - row:
+      - stack:
+          - name
+        tag: header
+        class: spine
+        block: true
+      - stack:
+          - stack:
+              - headline
+              - contact: [email, phone, location]
+                links: true
+                tag: div
+                itemTag: p
+            class: intro
+            block: true
+          - summary
+          - experience
+          - education
+          - { section: skills, groups: tags }
+          - achievements
+          - { section: certifications, as: bullets, class: listed, split: true }
+          - languages
+          - courses
+          - { section: passions, title: interests }
+          - custom
+        class: main
+    class: body
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ' / ', between: [company, location] }
+          - { field: location, optional: true }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ' / ', between: [school, location] }
+          - { field: location, optional: true }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }
