@@ -65,7 +65,13 @@ export { LetterDocument } from './letter/LetterDocument.js';
 export { presentedResume } from './presented.js';
 
 /** The sheet: real page geometry, and the measurement that fills it. */
-export { PagedSheet, useRepaginate, useSheetZoom } from './PagedSheet.js';
+export {
+  PagedSheet,
+  READY_TIMEOUT_MS,
+  useRepaginate,
+  useSheetZoom,
+  type PagedSheetProps,
+} from './PagedSheet.js';
 
 /** Where a page ends. The same decision on screen and on paper. */
 export * from './pagination.js';
@@ -108,7 +114,9 @@ export {
   useFieldRegistry,
   type Field,
   type FieldRegistry,
+  type FieldRegistryProviderProps,
 } from './fields/field-registry.js';
+export type { CaretAt, CaretRequest, FieldStop } from './fields/caret.js';
 
 // Dates that disagree with the résumé's chronological order, marked where they
 // are. Editor-only: the preview and the export renderer mount no provider.

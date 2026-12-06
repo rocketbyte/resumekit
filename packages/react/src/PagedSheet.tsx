@@ -24,6 +24,8 @@ import {
   type MeasuredBlock,
 } from './pagination.js';
 import { useEditorText } from './i18n/index.js';
+import { useAuthoring } from './collections/authoring-context.js';
+import { preloadEditingLayer } from './collections/preload.js';
 import './paged.css';
 
 /** How many times a single pagination will re-measure before giving up. */
@@ -63,6 +65,20 @@ export function useSheetZoom(): number {
   return useContext(ZoomContext);
 }
 
+/**
+ * The longest the page is held back waiting to be ready. A typeface that never
+ * arrives must not leave a candidate looking at nothing: past this the page is
+ * shown as it is, which is what it did before there was a wait at all.
+ */
+export const READY_TIMEOUT_MS = 2500;
+
+const nextFrame = () =>
+  new Promise<void>((resolve) => {
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => resolve());
+    } else setTimeout(resolve, 16);
+  });
+
 export interface PagedSheetProps {
   /** Re-measure whenever this changes — a style change resizes everything. */
   measureKey: string;
@@ -99,6 +115,14 @@ export interface PagedSheetProps {
    * sheets' positions, so the two cannot disagree.
    */
   sheetGap?: number;
+  /**
+   * The page is ready: its typefaces have loaded, the editing layer has
+   * arrived (when editing), and pagination has settled — what is on screen
+   * now is what stays. Fires once per mount. Until then the page is laid out
+   * but not painted (`data-pending`, `aria-busy`), so nothing is seen to
+   * restyle or jump; at most {@link READY_TIMEOUT_MS}.
+   */
+  onReady?: () => void;
 }
 
 /**
@@ -127,6 +151,7 @@ export function PagedSheet({
   minZoom = 1,
   fitDelayMs = 0,
   sheetGap = SHEET_GAP,
+  onReady,
 }: PagedSheetProps) {
   const flow = useRef<HTMLDivElement>(null);
   const pagesRef = useRef<HTMLDivElement>(null);
@@ -637,6 +662,61 @@ export function PagedSheet({
       window.removeEventListener('resize', paginate);
     };
   }, [paginate]);
+
+  /*
+   * Readiness: hold the page back until what is drawn is what stays.
+   *
+   * Pending is set by a LAYOUT effect, straight on the element: it runs before
+   * the first paint, so the unready page is never seen, and it never runs for
+   * markup rendered on a server or by `/static`, so a page nobody hydrates is
+   * never hidden. Written to the DOM rather than through state, so being held
+   * back costs no render.
+   */
+  const authoring = useAuthoring() !== null;
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
+  useLayoutEffect(() => {
+    const el = pagesRef.current;
+    if (!el) return;
+    el.setAttribute('data-pending', '');
+    el.setAttribute('aria-busy', 'true');
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      el.removeAttribute('data-pending');
+      el.removeAttribute('aria-busy');
+      el.setAttribute('data-ready', '');
+      onReadyRef.current?.();
+    };
+    const timer = setTimeout(reveal, READY_TIMEOUT_MS);
+    /* Reading layout makes the browser resolve styles and START loading every
+       face the page uses; `fonts.ready` only waits for loads already begun. */
+    void el.offsetHeight;
+    const fonts = globalThis.document?.fonts?.ready ?? Promise.resolve();
+    /* The editing chunk replaces the read-only rows with authored ones —
+       controls in the margins, an empty bullet drawn — so it is part of what
+       the page looks like while editing. */
+    const layer = authoring ? preloadEditingLayer() : Promise.resolve();
+    void Promise.all([fonts, layer])
+      .catch(() => undefined)
+      .then(async () => {
+        if (done) return;
+        /* A frame for React to commit what arrived, then a pass to settle it,
+           then a frame for that pass to be applied. */
+        await nextFrame();
+        paginate();
+        await nextFrame();
+        await nextFrame();
+        reveal();
+      });
+    return () => {
+      done = true;
+      clearTimeout(timer);
+    };
+    // Once per mount: readiness is the first paint, not every later change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <RepaginateContext.Provider value={paginate}>

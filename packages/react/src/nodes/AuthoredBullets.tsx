@@ -1,8 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type KeyboardEvent,
+} from 'react';
 import { GripIcon, PlusIcon, TrashIcon } from '../collections/icons.js';
 import type { CollectionHandle } from '../collections/useCollection.js';
 import { SortableItems, useDragHandle } from '../collections/SortableItems.js';
 import { useEditorText } from '../i18n/index.js';
+import { useFieldRegistry } from '../fields/field-registry.js';
+import { resolveCaret, type CaretAt } from '../fields/caret.js';
+import { useFieldPress } from '../fields/useFieldPress.js';
 
 /**
  * A bullet list the candidate can act on.
@@ -21,8 +30,62 @@ export interface AuthoredBulletsProps {
   /** Whether the list is the field being typed into. */
   editing: boolean;
   onEdit: (index: number, next: string) => void;
+  /**
+   * Replace `remove` bullets from `start` with `insert`, under the collection's
+   * rules; `false` when refused. See `EditableBulletList`.
+   */
+  onSplice: (start: number, remove: number, insert: string[]) => boolean;
   /** What an empty row says it wants — see `EditableBulletList`. */
   placeholder: string;
+}
+
+/**
+ * Where the caret is wanted: a bullet, and — when the move CHOSE a place, as
+ * Enter, Backspace and Tab do — a character in it. A pointer press names only
+ * the bullet: the browser has already put the caret under the pointer.
+ */
+interface Caret {
+  index: number;
+  at?: CaretAt;
+}
+
+/** A pasted bullet's own marker, which the template draws already. */
+const MARKER = /^\s*(?:[•●▪◦‣∙·*\-–—]|\d+[.)])\s+/;
+
+/**
+ * A paste of several lines, spliced into the bullet at the caret: the first
+ * line joins the text before the caret and the last the text after it, as in
+ * every editor; markers are dropped and blank lines between are skipped. A
+ * paste that starts or ends with a line break therefore starts or ends a
+ * bullet. Returns the bullets and where the caret goes — after the pasted
+ * text, before what followed it.
+ */
+function pastedBullets(
+  text: string,
+  before: string,
+  after: string,
+): { bullets: string[]; caret: { index: number; at: number } } {
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.replace(MARKER, '').trim());
+  const first = before + (lines[0] ?? '');
+  const lastLine = lines.length > 1 ? (lines[lines.length - 1] ?? '') : '';
+  const middle = lines.slice(1, -1).filter((line) => line.length > 0);
+  const bullets = [first, ...middle, lastLine + after];
+  let index = bullets.length - 1;
+  let at = lastLine.length;
+  /* An empty bullet at either end is the line break that was pasted, not a
+     bullet anybody wrote. */
+  if (bullets.length > 1 && bullets[bullets.length - 1] === '') {
+    bullets.pop();
+    index = bullets.length - 1;
+    at = (bullets[index] as string).length;
+  }
+  if (bullets.length > 1 && bullets[0] === '') {
+    bullets.shift();
+    index -= 1;
+  }
+  return { bullets, caret: { index, at } };
 }
 
 /**
@@ -51,6 +114,8 @@ function Bullet({
   bullets,
   editing,
   onEdit,
+  onKeyDown,
+  onPaste,
   sortable,
   placeholder,
   onActivate,
@@ -62,6 +127,8 @@ function Bullet({
   bullets: CollectionHandle<string>;
   editing: boolean;
   onEdit: (index: number, next: string) => void;
+  onKeyDown: (index: number, event: KeyboardEvent<HTMLTextAreaElement>) => void;
+  onPaste: (index: number, event: ClipboardEvent<HTMLTextAreaElement>) => void;
   sortable: boolean;
   placeholder: string;
   onActivate: (index: number) => void;
@@ -74,6 +141,9 @@ function Bullet({
   const refusal = bullets.removeReason(index);
   const { t, format } = useEditorText();
   const position = { position: index + 1 };
+  /* At rest, a press opens the list at the character pressed — one press,
+     as on every other field. */
+  const press = useFieldPress(path, !editing, { index });
 
   return (
     <li
@@ -129,6 +199,8 @@ function Bullet({
              */
             placeholder={placeholder}
             onChange={(e) => onEdit(index, e.target.value)}
+            onKeyDown={(e) => onKeyDown(index, e)}
+            onPaste={(e) => onPaste(index, e)}
           />
         </span>
       ) : (
@@ -138,6 +210,7 @@ function Bullet({
            row a candidate cannot see. */
         <span
           className="tpl-text"
+          onMouseDown={press}
           data-empty={item.length === 0 || undefined}
           data-placeholder={placeholder}
         >
@@ -182,13 +255,15 @@ export default function AuthoredBullets({
   bullets,
   editing,
   onEdit,
+  onSplice,
   placeholder,
 }: AuthoredBulletsProps) {
   const sortable = bullets.canMove;
   const ids = items.map((_, index) => `${path}:${index}`);
+  const registry = useFieldRegistry();
 
-  /* The bullet the candidate pointed at, and the fields to put the caret in. */
-  const [caret, setCaret] = useState<number | null>(null);
+  /* The bullet the caret belongs in, and the fields to put it in. */
+  const [caret, setCaret] = useState<Caret | null>(null);
   const fields = useRef<Record<number, HTMLTextAreaElement | null>>({});
   /* Read by the ref callback below, which runs during a commit and would
      otherwise close over the caret this render happened to start with. */
@@ -201,14 +276,126 @@ export default function AuthoredBullets({
    * page. Inside the sheet's `zoom` the browser's own idea of where it is
    * scrolling to is wrong by a factor of it, so "reveal the focused element"
    * threw the line the candidate had just clicked out of view.
+   *
+   * The caret is MOVED only when the request chose a place; a pointer press
+   * already put it under the pointer, and a re-render must never move it.
    */
-  const putCaretIn = (field: HTMLTextAreaElement | null | undefined) =>
-    field?.focus({ preventScroll: true });
+  const putCaretIn = (
+    field: HTMLTextAreaElement | null | undefined,
+    at: CaretAt | undefined,
+  ) => {
+    if (!field) return;
+    field.focus({ preventScroll: true });
+    if (at === undefined) return;
+    const offset = resolveCaret(at, field.value.length);
+    field.setSelectionRange(offset, offset);
+  };
+
+  /* A request made before the list opened — the bullet pressed at rest, or
+     where Tab landed — is read as it opens; one made while it is open (Tab
+     from one bullet to the next) arrives through the listener. */
+  useEffect(() => {
+    if (!editing || !registry) return;
+    const request = registry.takeCaret(path);
+    if (request) setCaret({ index: request.index ?? 0, at: request.at });
+    return registry.onCaret(path, (next) =>
+      setCaret({ index: next.index ?? 0, at: next.at }),
+    );
+  }, [editing, registry, path]);
 
   useEffect(() => {
     if (!editing || caret === null) return;
-    putCaretIn(fields.current[caret]);
+    putCaretIn(fields.current[caret.index], caret.at);
   }, [editing, caret]);
+
+  /*
+   * The keyboard of a list, as every editor has it.
+   *
+   * Enter splits the bullet at the caret and carries the rest onto a new one
+   * below; Backspace at the start of a bullet joins it to the one above, and
+   * Delete at its end pulls the one below up. Arrow keys leave a bullet at its
+   * first or last character; Tab and Shift+Tab walk every field in the
+   * document. Each refused by the collection's rules leaves the caret alone.
+   */
+  const onKeyDown = (
+    index: number,
+    event: KeyboardEvent<HTMLTextAreaElement>,
+  ) => {
+    if (event.nativeEvent.isComposing) return;
+    const field = event.currentTarget;
+    const { selectionStart: from, selectionEnd: to, value } = field;
+    const collapsed = from === to;
+    const last = items.length - 1;
+    const plain = !event.altKey && !event.ctrlKey && !event.metaKey;
+
+    if (event.key === 'Enter' && plain) {
+      /* A bullet is one line on paper, so Shift+Enter is refused too. */
+      event.preventDefault();
+      if (event.shiftKey) return;
+      if (onSplice(index, 1, [value.slice(0, from), value.slice(to)])) {
+        setCaret({ index: index + 1, at: 'start' });
+      }
+    } else if (event.key === 'Backspace' && collapsed && from === 0) {
+      if (index === 0) return;
+      event.preventDefault();
+      const above = items[index - 1] ?? '';
+      if (onSplice(index - 1, 2, [above + value])) {
+        setCaret({ index: index - 1, at: above.length });
+      }
+    } else if (event.key === 'Delete' && collapsed && from === value.length) {
+      if (index === last) return;
+      event.preventDefault();
+      if (onSplice(index, 2, [value + (items[index + 1] ?? '')])) {
+        setCaret({ index, at: value.length });
+      }
+    } else if (event.key === 'ArrowUp' && plain && collapsed && from === 0) {
+      if (index === 0) return;
+      event.preventDefault();
+      setCaret({ index: index - 1, at: 'end' });
+    } else if (
+      event.key === 'ArrowDown' &&
+      plain &&
+      collapsed &&
+      from === value.length
+    ) {
+      if (index === last) return;
+      event.preventDefault();
+      setCaret({ index: index + 1, at: 'start' });
+    } else if (event.key === 'Tab' && plain && registry) {
+      if (registry.move({ path, index }, event.shiftKey ? -1 : 1, field)) {
+        event.preventDefault();
+      }
+    } else if (event.key === 'Escape') {
+      registry?.selection.set(null);
+    }
+  };
+
+  /*
+   * A paste of several lines is several bullets — a list copied from another
+   * resume, a document or an email arrives as the list it was, its own
+   * markers dropped because the template draws them. One line pastes as text.
+   */
+  const onPaste = (
+    index: number,
+    event: ClipboardEvent<HTMLTextAreaElement>,
+  ) => {
+    const text = event.clipboardData.getData('text/plain');
+    if (!/\r?\n/.test(text)) return;
+    event.preventDefault();
+    const {
+      selectionStart: from,
+      selectionEnd: to,
+      value,
+    } = event.currentTarget;
+    const { bullets: added, caret } = pastedBullets(
+      text,
+      value.slice(0, from),
+      value.slice(to),
+    );
+    if (onSplice(index, 1, added)) {
+      setCaret({ index: index + caret.index, at: caret.at });
+    }
+  };
 
   const rows = items.map((item, index) => (
     <Bullet
@@ -221,9 +408,11 @@ export default function AuthoredBullets({
       bullets={bullets}
       editing={editing}
       onEdit={onEdit}
+      onKeyDown={onKeyDown}
+      onPaste={onPaste}
       placeholder={placeholder}
       sortable={sortable}
-      onActivate={setCaret}
+      onActivate={(at) => setCaret({ index: at })}
       fieldRef={(i, el) => {
         fields.current[i] = el;
         /*
@@ -233,12 +422,20 @@ export default function AuthoredBullets({
          * mounted by the same commit that sets the caret — but the row can be
          * mounted again straight after, when the click that revealed it also
          * selects the entry around it. The effect above does not run a second
-         * time (neither `editing` nor `caret` has changed), so the focus it
-         * placed went out with the old element and the candidate typed into
-         * nothing. Re-placing it here costs a call on a field that already has
-         * it and closes the gap the timing opened.
+         * time (the caret has not changed), so the focus it placed went out
+         * with the old element and the candidate typed into nothing. Only a
+         * field that does not already hold the focus is touched, so a
+         * re-render never moves a caret the candidate is typing at.
          */
-        if (el && i === wanted.current) putCaretIn(el);
+        const want = wanted.current;
+        if (
+          el &&
+          want &&
+          i === want.index &&
+          el !== el.ownerDocument.activeElement
+        ) {
+          putCaretIn(el, want.at);
+        }
       }}
     />
   ));

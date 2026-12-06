@@ -427,6 +427,46 @@ span.tpl-input[data-empty]::before {
 }
 
 /*
+ * A CHIP's controls float above it, never over it.
+ *
+ * Inside a full-width bullet the pill covers the end of a long line. A
+ * keyword chip is shorter than the pill, so there it covered the word
+ * itself: pressing the text of a hovered tag pressed "add" or "remove"
+ * instead, and the word could not be clicked at all. Above the chip,
+ * touching its top edge so the pointer can travel onto the pill without
+ * leaving the row's hover.
+ */
+.tpl-keywords--tags .tpl-bullet__tools,
+.tpl-keywords--boxed .tpl-bullet__tools,
+.tpl-keywords--inline .tpl-bullet__tools,
+.tpl-skill-tags .tpl-bullet__tools {
+  top: auto;
+  bottom: 100%;
+  right: 0;
+  transform: translate(0, 4px);
+  z-index: 1;
+}
+
+.tpl-keywords--tags
+  .tpl-bullet:hover:not(:has(.tpl-input:focus))
+  > .tpl-bullet__tools,
+.tpl-keywords--boxed
+  .tpl-bullet:hover:not(:has(.tpl-input:focus))
+  > .tpl-bullet__tools,
+.tpl-keywords--inline
+  .tpl-bullet:hover:not(:has(.tpl-input:focus))
+  > .tpl-bullet__tools,
+.tpl-skill-tags
+  .tpl-bullet:hover:not(:has(.tpl-input:focus))
+  > .tpl-bullet__tools,
+.tpl-keywords--tags .tpl-bullet__tools:focus-within,
+.tpl-keywords--boxed .tpl-bullet__tools:focus-within,
+.tpl-keywords--inline .tpl-bullet__tools:focus-within,
+.tpl-skill-tags .tpl-bullet__tools:focus-within {
+  transform: translate(0, 0);
+}
+
+/*
  * Quiet at rest, and coloured only by what they do.
  *
  * They sit on a résumé somebody is about to send an employer, so nothing here

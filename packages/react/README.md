@@ -33,6 +33,48 @@ export function Preview({ resume }) {
 `resume` is a `ResumeObject` from `@resumekit/schema`. `presentation` chooses the template and
 carries the person's edits, typography and spacing; omit it for the default template.
 
+## Editing a resume
+
+Mount the providers an editor needs around the template's `Document`. The gallery's edit mode
+(`packages/react/gallery/main.tsx`, `pnpm gallery`) is a complete, working integration:
+structural edits, spacing, autosave, date checks and the events below.
+
+```tsx
+<DocumentAuthoringProvider value={{ base, edits, onEditsChange }}>
+  <DocumentPresentationProvider style={style}>
+    <PagedSheet
+      measureKey={templateId}
+      maxZoom={1.15}
+      onReady={() => track('ready')}
+    >
+      <FieldRegistryProvider
+        enabled
+        onSelectionChange={(path) => showFormattingFor(path)}
+        onFieldChange={(path, value) => scheduleSave(path, value)}
+      >
+        <Document resume={presented} />
+      </FieldRegistryProvider>
+    </PagedSheet>
+  </DocumentPresentationProvider>
+</DocumentAuthoringProvider>
+```
+
+| Event                                          | When                                                                                                 |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `onSelectionChange(path, previous)`            | The field being edited changed; `null` when none is.                                                 |
+| `onFieldChange(path, value)`                   | The person changed a field (typing, a bullet split or joined, a paste). Not for values set upstream. |
+| `onReady()` (`PagedSheet`, `TemplateDocument`) | Typefaces loaded, editing layer arrived, pagination settled. Once per mount.                         |
+
+Until it is ready the sheet is laid out but not painted (`data-pending`, `aria-busy`), for at
+most `READY_TIMEOUT_MS`, so nobody sees the page restyle or jump. Markup rendered on a server
+or by `/static` is never held back, and print always shows the page.
+
+**Keyboard.** One press opens any field with the caret where it landed. Tab and Shift+Tab move
+through the fields in reading order, and leave the document past either end. In a bullet list,
+Enter splits a bullet at the caret, Backspace at its start joins it to the one above, Delete at
+its end pulls up the one below, the arrow keys cross bullets at their edges, and a pasted list
+becomes one bullet per line. Escape closes the field.
+
 ## Entry points
 
 | Import                               | What                                                                              |
