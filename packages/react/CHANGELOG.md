@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/rocketbyte/resumekit/compare/react-v0.8.1...react-v0.8.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **react:** Bold and alignment take effect on every template ([#36](https://github.com/rocketbyte/resumekit/issues/36)) ([623a38b](https://github.com/rocketbyte/resumekit/commit/623a38b5d36ddcf54ba7930c795b6e19cbae6d82))
+
 ## [0.8.1](https://github.com/rocketbyte/resumekit/compare/react-v0.8.0...react-v0.8.1) (2026-12-10)
 
 
