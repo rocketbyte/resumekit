@@ -1,0 +1,256 @@
+/*
+ * Marker: a friendly single column for teaching, education, nonprofits and
+ * social work.
+ *
+ * Every heading is swiped with a highlighter: a band of tint painted behind
+ * the lower half of its words, drawn as the heading's own background so the
+ * words extract as written. The name carries the same swipe. The tint is
+ * mixed from the accent, so a candidate who changes the accent changes the
+ * highlighter with it.
+ */
+
+.tpl-marker {
+  --tpl-heading-gap: calc(8pt * var(--mk-scale) * var(--mk-density));
+  --tpl-space-unit: calc(2pt * var(--mk-scale) * var(--mk-density));
+  --tpl-space-margin: var(--mk-margin);
+  --tpl-marker: calc(11pt * var(--mk-scale));
+
+  --mk-scale: 1;
+  --mk-ink: #23263a;
+  --mk-font: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mk-accent: #d97706;
+  --mk-muted: #626679;
+  --mk-density: 1;
+  --mk-margin: 0.65in;
+  --mk-swipe: color-mix(in srgb, var(--mk-accent) 30%, #ffffff);
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.6in * var(--mk-scale)) var(--mk-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--mk-ink);
+  font-family: var(--mk-font);
+  font-size: calc(9.6pt * var(--mk-scale));
+  line-height: 1.5;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-marker__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(24pt * var(--mk-scale));
+}
+
+.tpl-marker__identity {
+  min-width: 0;
+}
+
+.tpl-marker__name {
+  width: fit-content;
+  margin: 0;
+  padding: 0 calc(4pt * var(--mk-scale));
+  margin-left: calc(-4pt * var(--mk-scale));
+  background: linear-gradient(
+    transparent 50%,
+    var(--mk-swipe) 50%,
+    var(--mk-swipe) 86%,
+    transparent 86%
+  );
+  font-size: calc(29pt * var(--mk-scale));
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-marker__headline {
+  margin: calc(5pt * var(--mk-scale)) 0 0;
+  color: var(--mk-muted);
+  font-size: calc(11.5pt * var(--mk-scale));
+}
+
+.tpl-marker__contact {
+  --tpl-contact-icon-ink: var(--mk-accent);
+  --tpl-contact-icon-size: calc(8.5pt * var(--mk-scale));
+  --tpl-contact-icon-gap: calc(6pt * var(--mk-scale));
+
+  flex: none;
+  max-width: 45%;
+  font-size: calc(9pt * var(--mk-scale));
+  line-height: 1.6;
+  text-align: right;
+}
+
+.tpl-marker__contact > * {
+  margin: 0;
+}
+
+.tpl-marker__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-marker__section {
+  margin-top: calc(
+    17pt * var(--mk-scale) * var(--mk-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-marker__head + .tpl-marker__section {
+  margin-top: calc(
+    22pt * var(--mk-scale) * var(--mk-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-marker__section + .tpl-marker__section {
+  margin-top: calc(
+    17pt * var(--mk-scale) * var(--mk-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The highlighter: the heading's own background, painted under the lower
+   half of its words and a little past either end. */
+.tpl-marker__heading {
+  width: fit-content;
+  margin: 0 0 var(--tpl-heading-gap) calc(-3pt * var(--mk-scale));
+  padding: 0 calc(5pt * var(--mk-scale)) 0 calc(3pt * var(--mk-scale));
+  background: linear-gradient(
+    transparent 46%,
+    var(--mk-swipe) 46%,
+    var(--mk-swipe) 88%,
+    transparent 88%
+  );
+  font-size: calc(13pt * var(--mk-scale));
+  font-weight: 700;
+  line-height: 1.25;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-marker__prose {
+  margin: 0;
+  font-size: calc(9.9pt * var(--mk-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-marker__entry {
+  margin-top: calc(
+    11pt * var(--mk-scale) * var(--mk-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-marker__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-marker__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--mk-scale));
+}
+
+.tpl-marker__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.8pt * var(--mk-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-marker__dates {
+  flex: none;
+  margin: 0;
+  color: var(--mk-muted);
+  font-size: calc(8.9pt * var(--mk-scale));
+  white-space: nowrap;
+}
+
+.tpl-marker__org {
+  margin: calc(1pt * var(--mk-scale)) 0 0;
+  color: var(--mk-accent);
+  font-weight: 700;
+}
+
+.tpl-marker__where {
+  color: var(--mk-muted);
+  font-weight: 400;
+}
+
+.tpl-marker .tpl-bullets {
+  margin: calc(4pt * var(--mk-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-marker .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-marker__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--mk-scale));
+}
+
+/* A round dot in the highlighter's colour, ringed in the accent. */
+.tpl-marker .tpl-bullet::before {
+  content: '';
+  box-sizing: border-box;
+  width: calc(5.5pt * var(--mk-scale));
+  height: calc(5.5pt * var(--mk-scale));
+  margin-top: calc(4.6pt * var(--mk-scale));
+  border: calc(1.2pt * var(--mk-scale)) solid var(--mk-accent);
+  border-radius: 50%;
+  background: var(--mk-swipe);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-marker__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--mk-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-marker {
+  --tpl-keyword-size: 1em;
+  --tpl-keyword-line: var(--mk-swipe);
+  --tpl-keyword-rule: calc(2.5pt * var(--mk-scale));
+  --tpl-keyword-span: calc(10pt * var(--mk-scale));
+  --tpl-keyword-gap: calc(5pt * var(--mk-scale));
+  --tpl-skill-tags-label-ink: var(--mk-ink);
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-gap: calc(2pt * var(--mk-scale));
+  --tpl-skill-tags-rhythm: calc(8pt * var(--mk-scale) * var(--mk-density));
+  --tpl-described-gap: calc(8pt * var(--mk-scale) * var(--mk-density));
+  --tpl-described-lead: calc(1pt * var(--mk-scale));
+  --tpl-language-name: calc(120pt * var(--mk-scale));
+  --tpl-language-gap: calc(12pt * var(--mk-scale));
+  --tpl-language-lead: calc(3pt * var(--mk-scale) * var(--mk-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--mk-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--mk-scale));
+  --tpl-language-meter-ink: var(--mk-accent);
+}
+
+.tpl-marker .tpl-skill-tags .tpl-bullet,
+.tpl-marker .tpl-keywords .tpl-bullet {
+  display: inline-block;
+}
+
+.tpl-marker .tpl-skill-tags .tpl-bullet::before,
+.tpl-marker .tpl-keywords .tpl-bullet::before {
+  content: none;
+}

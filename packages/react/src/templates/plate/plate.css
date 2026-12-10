@@ -1,0 +1,274 @@
+/*
+ * Plate: a poised two-column page for real estate, sales, administration and
+ * business generalists.
+ *
+ * The name is set in spaced capitals inside a ruled plate, centred over the
+ * headline and a single contact line. Every section heading is a small plate
+ * of its own — the same rule, smaller — so the page reads as one system. The
+ * work history runs in the wide column; the supporting sections sit in a
+ * narrow one beyond a hairline. All the rules are borders: nothing extracts.
+ */
+
+.tpl-plate {
+  --tpl-heading-gap: calc(9pt * var(--pl-scale) * var(--pl-density));
+  --tpl-space-unit: calc(2pt * var(--pl-scale) * var(--pl-density));
+  --tpl-space-margin: var(--pl-margin);
+  --tpl-marker: calc(10pt * var(--pl-scale));
+
+  --pl-scale: 1;
+  --pl-ink: #222222;
+  --pl-font: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --pl-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --pl-accent: #222222;
+  --pl-muted: #6b6b6b;
+  --pl-line: #cfcfcf;
+  --pl-density: 1;
+  --pl-margin: 0.6in;
+  --pl-side: 2.2in;
+  --pl-gutter: calc(20pt * var(--pl-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.6in * var(--pl-scale)) var(--pl-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--pl-ink);
+  font-family: var(--pl-font);
+  font-size: calc(9.4pt * var(--pl-scale));
+  line-height: 1.5;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-plate__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: calc(16pt * var(--pl-scale));
+  border-bottom: 0.75pt solid var(--pl-line);
+  text-align: center;
+}
+
+/* The plate: a heavy rule all round the name, spaced capitals inside. */
+.tpl-plate__name {
+  max-width: 100%;
+  margin: 0;
+  padding: calc(9pt * var(--pl-scale)) calc(26pt * var(--pl-scale));
+  border: calc(2.2pt * var(--pl-scale)) solid var(--pl-accent);
+  color: var(--pl-accent);
+  font-family: var(--pl-display);
+  font-size: calc(23pt * var(--pl-scale));
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.tpl-plate__headline {
+  margin: calc(11pt * var(--pl-scale)) 0 0;
+  color: var(--pl-muted);
+  font-family: var(--pl-display);
+  font-size: calc(9.6pt * var(--pl-scale));
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.tpl-plate__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(2pt * var(--pl-scale)) calc(22pt * var(--pl-scale));
+  margin: calc(9pt * var(--pl-scale)) 0 0;
+  font-size: calc(8.9pt * var(--pl-scale));
+}
+
+.tpl-plate__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Body: a wide column and a narrow one beyond a hairline ────────────── */
+
+.tpl-plate__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pl-side);
+  align-items: stretch;
+}
+
+.tpl-plate__main {
+  min-width: 0;
+  padding-right: var(--pl-gutter);
+}
+
+.tpl-plate__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--pl-margin) + 12px);
+
+  min-width: 0;
+  padding-left: var(--pl-gutter);
+  border-left: 0.75pt solid var(--pl-line);
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-plate__section {
+  margin-top: calc(
+    18pt * var(--pl-scale) * var(--pl-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-plate__section + .tpl-plate__section {
+  margin-top: calc(
+    18pt * var(--pl-scale) * var(--pl-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* A small plate: the name's rule, lighter, around each heading. */
+.tpl-plate__heading {
+  width: fit-content;
+  margin: 0 0 var(--tpl-heading-gap);
+  padding: calc(3pt * var(--pl-scale)) calc(9pt * var(--pl-scale));
+  border: calc(1.1pt * var(--pl-scale)) solid var(--pl-accent);
+  color: var(--pl-accent);
+  font-family: var(--pl-display);
+  font-size: calc(8.6pt * var(--pl-scale));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.tpl-plate__prose {
+  margin: 0;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-plate__entry {
+  margin-top: calc(
+    12pt * var(--pl-scale) * var(--pl-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-plate__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-plate__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(10pt * var(--pl-scale));
+}
+
+.tpl-plate__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--pl-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-plate__dates {
+  flex: none;
+  margin: 0;
+  color: var(--pl-muted);
+  font-size: calc(8.6pt * var(--pl-scale));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tpl-plate__org {
+  margin: calc(1pt * var(--pl-scale)) 0 0;
+  font-style: italic;
+}
+
+.tpl-plate__where {
+  color: var(--pl-muted);
+}
+
+/* The side column's entries stack: degree, school, then dates and place. */
+.tpl-plate__side .tpl-plate__title {
+  font-size: calc(9.6pt * var(--pl-scale));
+}
+
+.tpl-plate__side .tpl-plate__dates {
+  margin-top: calc(1pt * var(--pl-scale));
+  white-space: normal;
+}
+
+.tpl-plate .tpl-bullets {
+  margin: calc(4pt * var(--pl-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-plate .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-plate__entry .tpl-bullet + .tpl-bullet,
+.tpl-plate__side .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--pl-scale));
+}
+
+/* A small open square: the plate again, in miniature. */
+.tpl-plate .tpl-bullet::before {
+  content: '';
+  box-sizing: border-box;
+  width: calc(4.5pt * var(--pl-scale));
+  height: calc(4.5pt * var(--pl-scale));
+  margin-top: calc(4.6pt * var(--pl-scale));
+  border: calc(1pt * var(--pl-scale)) solid var(--pl-accent);
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-plate {
+  --tpl-skill-grid-label: calc(100pt * var(--pl-scale));
+  --tpl-skill-grid-gutter: calc(10pt * var(--pl-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--pl-scale));
+  --tpl-skill-grid-gap: calc(8pt * var(--pl-scale));
+  --tpl-skill-grid-lead: calc(1pt * var(--pl-scale));
+  --tpl-skill-grid-rhythm: calc(8pt * var(--pl-scale) * var(--pl-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--pl-ink);
+  --tpl-described-gap: calc(8pt * var(--pl-scale) * var(--pl-density));
+  --tpl-described-lead: calc(1pt * var(--pl-scale));
+  --tpl-language-name: calc(62pt * var(--pl-scale));
+  --tpl-language-gap: calc(8pt * var(--pl-scale));
+  --tpl-language-lead: calc(3pt * var(--pl-scale) * var(--pl-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.92em;
+  --tpl-language-step: calc(5.5pt * var(--pl-scale));
+  --tpl-language-step-gap: calc(2pt * var(--pl-scale));
+  --tpl-language-meter-ink: var(--pl-accent);
+}
+
+.tpl-plate .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-plate .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+/* The narrow column has no room for name, word and meter abreast: the name
+   and its meter share a line, the level's word sits beneath the name. */
+.tpl-plate__side .tpl-language {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0;
+}
+
+.tpl-plate__side .tpl-language__meter {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.tpl-plate__side .tpl-language__level {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--pl-muted);
+}

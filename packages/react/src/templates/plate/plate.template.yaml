@@ -1,0 +1,105 @@
+# Plate: a poised two-column page for real estate, sales, administration and
+# business generalists. The name is set in spaced capitals inside a ruled
+# plate, centred over the headline and contact line; every heading is a small
+# plate of its own. The work history runs in the wide column, the supporting
+# sections in a narrow one beyond a hairline.
+id: plate
+component: Plate
+prefix: tpl-plate
+styleKey: pl
+
+layout:
+  - stack:
+      - name
+      - headline
+      - contact: [phone, email, location]
+        links: true
+        class: contact
+    tag: header
+    class: head
+    block: true
+  - row:
+      - stack:
+          - summary
+          - experience
+          - achievements
+          - custom
+        class: main
+      - stack:
+          - education
+          - { section: skills, groups: grid }
+          - { section: certifications, as: bullets, split: true }
+          - languages
+          - courses
+          - { section: passions, title: interests }
+        class: side
+    class: body
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ' · ', between: [company, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: p
+        class: title
+        children:
+          - { field: degree, optional: true }
+          - { word: degreeField, between: [degree, field] }
+          - { field: field, optional: true }
+      - { tag: p, class: org, children: [{ field: school }] }
+      - tag: p
+        class: dates
+        children:
+          - { field: start, optional: true }
+          - { separator: ' – ', between: [start, end] }
+          - { field: end, optional: true }
+          - { separator: ' · ', between: [end, location] }
+          - { field: location, optional: true }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

@@ -1,0 +1,288 @@
+/*
+ * Aurora: a bright two-column page for startups, digital marketing and
+ * product teams.
+ *
+ * A gradient band runs edge to edge across the top of the paper, carrying the
+ * name, the headline and the contact details reversed out in white. Headings
+ * open with a small pill of the same gradient, and dates sit in soft tinted
+ * pills. The gradient starts from the accent, so a chosen accent recolours
+ * the band. Every mark is a background: nothing decorative extracts.
+ */
+
+.tpl-aurora {
+  --tpl-heading-gap: calc(8pt * var(--au-scale) * var(--au-density));
+  --tpl-space-unit: calc(2pt * var(--au-scale) * var(--au-density));
+  --tpl-space-margin: var(--au-margin);
+  --tpl-marker: calc(10pt * var(--au-scale));
+
+  --au-scale: 1;
+  --au-ink: #1e1b2e;
+  --au-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --au-accent: #4f46e5;
+  --au-glow: #c026d3;
+  --au-muted: #646179;
+  --au-density: 1;
+  --au-margin: 0.6in;
+  --au-side: 2.25in;
+  --au-gutter: calc(22pt * var(--au-scale));
+  --au-gradient: linear-gradient(
+    115deg,
+    var(--au-accent) 0%,
+    color-mix(in srgb, var(--au-accent) 50%, var(--au-glow)) 55%,
+    var(--au-glow) 100%
+  );
+  --au-tint: color-mix(in srgb, var(--au-accent) 10%, #ffffff);
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0 var(--au-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--au-ink);
+  font-family: var(--au-font);
+  font-size: calc(9.2pt * var(--au-scale));
+  line-height: 1.5;
+}
+
+/* ── Header: the band, edge to edge ─────────────────────────────────────── */
+
+.tpl-aurora__head {
+  margin: 0 calc(-1 * var(--au-margin));
+  padding: calc(0.5in * var(--au-scale)) var(--au-margin)
+    calc(0.42in * var(--au-scale));
+  background: var(--au-gradient);
+  color: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-aurora__name {
+  margin: 0;
+  font-size: calc(30pt * var(--au-scale));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.tpl-aurora__headline {
+  margin: calc(5pt * var(--au-scale)) 0 0;
+  font-size: calc(12pt * var(--au-scale));
+  opacity: 0.88;
+}
+
+.tpl-aurora__contact {
+  --tpl-contact-icon-ink: #ffffff;
+  --tpl-contact-icon-size: calc(8.5pt * var(--au-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--au-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(3pt * var(--au-scale)) calc(18pt * var(--au-scale));
+  margin: calc(13pt * var(--au-scale)) 0 0;
+  font-size: calc(8.8pt * var(--au-scale));
+}
+
+.tpl-aurora__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+
+.tpl-aurora__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--au-side);
+  column-gap: var(--au-gutter);
+}
+
+.tpl-aurora__main,
+.tpl-aurora__side {
+  min-width: 0;
+}
+
+.tpl-aurora__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--au-margin) + 12px);
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-aurora__section {
+  margin-top: calc(
+    18pt * var(--au-scale) * var(--au-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-aurora__section + .tpl-aurora__section {
+  margin-top: calc(
+    17pt * var(--au-scale) * var(--au-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-aurora__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(7pt * var(--au-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  font-size: calc(11.5pt * var(--au-scale));
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+/* The pill: the band's gradient in small. */
+.tpl-aurora__heading::before {
+  content: '';
+  flex: none;
+  width: calc(14pt * var(--au-scale));
+  height: calc(5pt * var(--au-scale));
+  border-radius: 999px;
+  background: var(--au-gradient);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-aurora__prose {
+  margin: 0;
+  font-size: calc(9.6pt * var(--au-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-aurora__entry {
+  margin-top: calc(
+    12pt * var(--au-scale) * var(--au-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-aurora__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-aurora__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(10pt * var(--au-scale));
+}
+
+.tpl-aurora__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--au-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Dates in a soft pill of the accent's tint. */
+.tpl-aurora__dates {
+  flex: none;
+  margin: 0;
+  padding: calc(1pt * var(--au-scale)) calc(7pt * var(--au-scale));
+  border-radius: 999px;
+  background: var(--au-tint);
+  color: var(--au-accent);
+  font-size: calc(8pt * var(--au-scale));
+  font-weight: 700;
+  white-space: nowrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* An entry with no dates draws no empty pill: every field in it is empty. */
+.tpl-aurora__dates:not(:has(.tpl-text:not([data-empty]))) {
+  padding: 0;
+  background: none;
+}
+
+.tpl-aurora__org {
+  margin: calc(2pt * var(--au-scale)) 0 0;
+  color: var(--au-accent);
+  font-weight: 700;
+}
+
+.tpl-aurora__where {
+  color: var(--au-muted);
+  font-weight: 400;
+}
+
+.tpl-aurora .tpl-bullets {
+  margin: calc(4pt * var(--au-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-aurora .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-aurora__entry .tpl-bullet + .tpl-bullet,
+.tpl-aurora__side .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--au-scale));
+}
+
+.tpl-aurora .tpl-bullet::before {
+  content: '';
+  width: calc(4.5pt * var(--au-scale));
+  height: calc(4.5pt * var(--au-scale));
+  margin-top: calc(4.8pt * var(--au-scale));
+  border-radius: 50%;
+  background: var(--au-gradient);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-aurora {
+  --tpl-keyword-size: 0.96em;
+  --tpl-keyword-line: color-mix(in srgb, var(--au-accent) 35%, #ffffff);
+  --tpl-keyword-rule: calc(1.5pt * var(--au-scale));
+  --tpl-keyword-span: calc(9pt * var(--au-scale));
+  --tpl-keyword-gap: calc(5pt * var(--au-scale));
+  --tpl-skill-tags-label-ink: var(--au-accent);
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-label-size: 0.9em;
+  --tpl-skill-tags-label-gap: calc(2pt * var(--au-scale));
+  --tpl-skill-tags-rhythm: calc(8pt * var(--au-scale) * var(--au-density));
+  --tpl-described-gap: calc(8pt * var(--au-scale) * var(--au-density));
+  --tpl-described-lead: calc(1pt * var(--au-scale));
+  --tpl-language-name: calc(62pt * var(--au-scale));
+  --tpl-language-gap: calc(8pt * var(--au-scale));
+  --tpl-language-lead: calc(3pt * var(--au-scale) * var(--au-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 0.92em;
+  --tpl-language-step: calc(5.5pt * var(--au-scale));
+  --tpl-language-step-gap: calc(2pt * var(--au-scale));
+  --tpl-language-meter-ink: var(--au-accent);
+}
+
+.tpl-aurora .tpl-skill-tags .tpl-bullet,
+.tpl-aurora .tpl-keywords .tpl-bullet {
+  display: inline-block;
+}
+
+.tpl-aurora .tpl-skill-tags .tpl-bullet::before,
+.tpl-aurora .tpl-keywords .tpl-bullet::before {
+  content: none;
+}
+
+/* The narrow column has no room for name, word and meter abreast: the name
+   and its meter share a line, the level's word sits beneath the name. */
+.tpl-aurora__side .tpl-language {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0;
+}
+
+.tpl-aurora__side .tpl-language__meter {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.tpl-aurora__side .tpl-language__level {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--au-muted);
+}

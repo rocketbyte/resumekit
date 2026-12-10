@@ -1,0 +1,114 @@
+# Forge: a sturdy single column for the skilled trades, logistics and
+# manufacturing. A hazard stripe runs across the top of the paper over a
+# condensed capital name; licences and certifications come straight after the
+# summary; headings are charcoal tags with a safety-orange edge.
+id: forge
+component: Forge
+prefix: tpl-forge
+styleKey: fg
+
+layout:
+  - stack:
+      - name
+      - headline
+      - contact: [phone, email, location]
+        links: true
+        icons: true
+    tag: header
+    class: head
+    block: true
+  - summary
+  - {
+      section: certifications,
+      title: licensesCertifications,
+      as: bullets,
+      class: listed,
+      split: true,
+    }
+  - { section: skills, groups: grid }
+  - experience
+  - education
+  - achievements
+  - languages
+  - courses
+  - { section: passions, title: interests }
+  - custom
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ' — ', between: [company, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ' — ', between: [school, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

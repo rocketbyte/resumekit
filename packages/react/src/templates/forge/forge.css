@@ -1,0 +1,301 @@
+/*
+ * Forge: a sturdy single column for the skilled trades, logistics and
+ * manufacturing.
+ *
+ * A hazard stripe runs across the top edge of the paper above a condensed
+ * capital name. Licences and certifications come straight after the summary,
+ * because on a site they are read first. Headings are charcoal tags with a
+ * safety-orange edge, closed by a rule that runs to the margin; bullets are
+ * small orange squares. The stripe, tags and squares are backgrounds and
+ * borders, so nothing decorative extracts.
+ */
+
+.tpl-forge {
+  --tpl-heading-gap: calc(9pt * var(--fg-scale) * var(--fg-density));
+  --tpl-space-unit: calc(2pt * var(--fg-scale) * var(--fg-density));
+  --tpl-space-margin: var(--fg-margin);
+  --tpl-marker: calc(11pt * var(--fg-scale));
+
+  --fg-scale: 1;
+  --fg-ink: #1f2328;
+  --fg-font: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --fg-condensed: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+  --fg-accent: #f08a00;
+  --fg-steel: #262b33;
+  --fg-muted: #5d636b;
+  --fg-line: #c9ccd1;
+  --fg-density: 1;
+  --fg-margin: 0.6in;
+  --fg-stripe: calc(8pt * var(--fg-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0 var(--fg-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--fg-ink);
+  font-family: var(--fg-font);
+  font-size: calc(9.3pt * var(--fg-scale));
+  line-height: 1.48;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-forge__head {
+  padding-top: calc(0.48in * var(--fg-scale));
+}
+
+/* The hazard stripe: the header's own generated box, empty, laid across the
+   paper's top edge. */
+.tpl-forge__head::before {
+  content: '';
+  display: block;
+  height: var(--fg-stripe);
+  margin: calc(-0.48in * var(--fg-scale)) calc(-1 * var(--fg-margin))
+    calc(0.42in * var(--fg-scale));
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--fg-accent) 0,
+    var(--fg-accent) calc(7pt * var(--fg-scale)),
+    var(--fg-steel) calc(7pt * var(--fg-scale)),
+    var(--fg-steel) calc(14pt * var(--fg-scale))
+  );
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-forge__name {
+  margin: 0;
+  color: var(--fg-steel);
+  font-family: var(--fg-condensed);
+  font-size: calc(32pt * var(--fg-scale));
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.tpl-forge__headline {
+  margin: calc(4pt * var(--fg-scale)) 0 0;
+  color: var(--fg-accent);
+  font-family: var(--fg-condensed);
+  font-size: calc(12.5pt * var(--fg-scale));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tpl-forge__contact {
+  --tpl-contact-icon-ink: var(--fg-steel);
+  --tpl-contact-icon-size: calc(8.5pt * var(--fg-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--fg-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(3pt * var(--fg-scale)) calc(18pt * var(--fg-scale));
+  margin: calc(10pt * var(--fg-scale)) 0 0;
+  padding: calc(6pt * var(--fg-scale)) 0;
+  border-top: calc(2pt * var(--fg-scale)) solid var(--fg-steel);
+  border-bottom: 0.75pt solid var(--fg-line);
+  font-size: calc(8.9pt * var(--fg-scale));
+}
+
+.tpl-forge__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-forge__section {
+  margin-top: calc(
+    17pt * var(--fg-scale) * var(--fg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-forge__section + .tpl-forge__section {
+  margin-top: calc(
+    17pt * var(--fg-scale) * var(--fg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* A charcoal tag with an orange edge, then a rule to the margin. The tag is
+   the heading's own background; the rule its generated box. */
+.tpl-forge__heading {
+  display: flex;
+  align-items: center;
+  margin: 0 0 var(--tpl-heading-gap);
+  font-family: var(--fg-condensed);
+  font-size: calc(11pt * var(--fg-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-forge__heading > * {
+  flex: none;
+  max-width: 80%;
+  padding: calc(3.5pt * var(--fg-scale)) calc(10pt * var(--fg-scale))
+    calc(3pt * var(--fg-scale));
+  border-left: calc(5pt * var(--fg-scale)) solid var(--fg-accent);
+  background: var(--fg-steel);
+  color: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-forge__heading::after {
+  content: '';
+  flex: 1;
+  height: calc(2pt * var(--fg-scale));
+  background: var(--fg-steel);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-forge__prose {
+  margin: 0;
+  font-size: calc(9.7pt * var(--fg-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-forge__entry {
+  margin-top: calc(
+    11pt * var(--fg-scale) * var(--fg-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-forge__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-forge__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--fg-scale));
+}
+
+.tpl-forge__title {
+  margin: 0;
+  min-width: 0;
+  color: var(--fg-steel);
+  font-family: var(--fg-condensed);
+  font-size: calc(12pt * var(--fg-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-forge__dates {
+  flex: none;
+  margin: 0;
+  color: var(--fg-accent);
+  font-family: var(--fg-condensed);
+  font-size: calc(9.6pt * var(--fg-scale));
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tpl-forge__org {
+  margin: calc(1pt * var(--fg-scale)) 0 0;
+  font-weight: 700;
+}
+
+.tpl-forge__where {
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+
+.tpl-forge .tpl-bullets {
+  margin: calc(4pt * var(--fg-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-forge .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-forge__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--fg-scale));
+}
+
+.tpl-forge .tpl-bullet::before {
+  content: '';
+  width: calc(4.5pt * var(--fg-scale));
+  height: calc(4.5pt * var(--fg-scale));
+  margin-top: calc(4.7pt * var(--fg-scale));
+  background: var(--fg-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* Licences in two columns, each on a pale plate with a steel edge. */
+.tpl-forge__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(4pt * var(--fg-scale)) calc(12pt * var(--fg-scale));
+  margin-top: 0;
+}
+
+.tpl-forge__listed .tpl-bullet {
+  align-items: center;
+  padding: calc(3pt * var(--fg-scale)) calc(6pt * var(--fg-scale));
+  border-left: calc(2pt * var(--fg-scale)) solid var(--fg-steel);
+  background: #f2f3f5;
+  font-weight: 700;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-forge__listed .tpl-bullet::before {
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-forge {
+  --tpl-skill-grid-label: calc(118pt * var(--fg-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--fg-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--fg-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--fg-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(5pt * var(--fg-scale) * var(--fg-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--fg-steel);
+  --tpl-described-gap: calc(8pt * var(--fg-scale) * var(--fg-density));
+  --tpl-described-lead: calc(1pt * var(--fg-scale));
+  --tpl-language-name: calc(118pt * var(--fg-scale));
+  --tpl-language-gap: calc(12pt * var(--fg-scale));
+  --tpl-language-lead: calc(3pt * var(--fg-scale) * var(--fg-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--fg-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--fg-scale));
+  --tpl-language-meter-ink: var(--fg-accent);
+}
+
+.tpl-forge .tpl-skill-grid__label {
+  font-family: var(--fg-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tpl-forge .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-forge .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-forge .tpl-described__title {
+  color: var(--fg-steel);
+  font-family: var(--fg-condensed);
+  font-size: 1.08em;
+}
