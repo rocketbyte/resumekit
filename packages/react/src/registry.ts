@@ -1,4 +1,4 @@
-import { createElement, use, type ComponentType } from 'react';
+import { createElement, type ComponentType } from 'react';
 import type { ResumeObject, TemplateId } from '@resumekit/schema';
 import { EditableText } from './nodes/EditableText.js';
 import { EditableBulletList } from './nodes/EditableBulletList.js';
@@ -268,7 +268,15 @@ export function registerTemplates(
 
 function deferred(id: TemplateId): DocumentComponent {
   function DeferredTemplate(props: TemplateDocumentProps) {
-    const Document = loaded.get(id) ?? use(preloadTemplate(id));
+    const Document = loaded.get(id);
+    /* Not `loaded.get(id) ?? use(…)`: React requires a component that suspended
+       on `use()` to call it again when it is retried, and by then the template
+       has loaded and the `??` skips it — "called use() to suspend in a previous
+       render but did not call use() when it finished". Throwing the promise is
+       Suspense's other contract, which a retry need not repeat; a template
+       already loaded renders without suspending at all. */
+    // eslint-disable-next-line @typescript-eslint/only-throw-error
+    if (!Document) throw preloadTemplate(id);
     return createElement(Document, props);
   }
   DeferredTemplate.displayName = `Template(${id})`;
