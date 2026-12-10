@@ -17,9 +17,11 @@ import { createRoot } from 'react-dom/client';
 import {
   TEMPLATES,
   documentShapeKey,
+  formatIsEmpty,
   presentationEdits,
   type EditValue,
   type ResumeEdits,
+  type ResumeFormats,
   type ResumeSectionSpacing,
   type TemplateId,
 } from '@resumekit/schema';
@@ -124,6 +126,8 @@ function Authored({ id }: { id: TemplateId }) {
   const { Document } = TEMPLATE_RENDERERS[id];
   const [structural, setStructural] = useState<ResumeEdits>([]);
   const [spacing, setSpacing] = useState<ResumeSectionSpacing>([]);
+  /* An entry's space rides on its path's format, as a host stores it. */
+  const [formats, setFormats] = useState<ResumeFormats>([]);
   const [photo, setPhoto] = useState<string | undefined>();
   const typed = useRef<Record<string, EditValue>>({});
   const shape = documentShapeKey(structural);
@@ -160,7 +164,7 @@ function Authored({ id }: { id: TemplateId }) {
       }}
     >
       <DocumentAutosaveProvider value={autosave}>
-        <DocumentPresentationProvider photo={photo}>
+        <DocumentPresentationProvider photo={photo} formats={formats}>
           <PhotoUploadProvider
             upload={(file, context) => {
               events.push(
@@ -186,13 +190,22 @@ function Authored({ id }: { id: TemplateId }) {
                         ? []
                         : [{ section: target.section, space }]),
                     ]);
+                  } else {
+                    setFormats((all) => {
+                      const own = all.find((f) => f.path === target.path);
+                      const next = { ...own, path: target.path, space };
+                      return [
+                        ...all.filter((f) => f.path !== target.path),
+                        ...(formatIsEmpty(next) ? [] : [next]),
+                      ];
+                    });
                   }
                 },
               }}
             >
               <div className="tpl-editor">
                 <PagedSheet
-                  measureKey={`${id}:${JSON.stringify(spacing)}`}
+                  measureKey={`${id}:${JSON.stringify(spacing)}:${JSON.stringify(formats)}`}
                   maxZoom={1.15}
                   minZoom={ZOOM_MIN}
                   onReady={() => events.push(`ready (${id})`)}
