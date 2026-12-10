@@ -1,0 +1,258 @@
+/*
+ * Keystone: the combination resume for retail, customer service, operations
+ * and career changers.
+ *
+ * It leads with strengths: a professional summary, then the core
+ * competencies as a checked list in three even columns, and only then the
+ * work history. Headings are bold capitals over a short teal bar; the checks
+ * and the bar are drawn, so nothing decorative extracts as text.
+ */
+
+.tpl-keystone {
+  --tpl-heading-gap: calc(9pt * var(--ks-scale) * var(--ks-density));
+  --tpl-space-unit: calc(2pt * var(--ks-scale) * var(--ks-density));
+  --tpl-space-margin: var(--ks-margin);
+  --tpl-marker: calc(11pt * var(--ks-scale));
+
+  --ks-scale: 1;
+  --ks-ink: #1f2933;
+  --ks-font: 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ks-accent: #0f766e;
+  --ks-muted: #5f6b76;
+  --ks-line: #d5dedd;
+  --ks-density: 1;
+  --ks-margin: 0.65in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.6in * var(--ks-scale)) var(--ks-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--ks-ink);
+  font-family: var(--ks-font);
+  font-size: calc(9.6pt * var(--ks-scale));
+  line-height: 1.45;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-keystone__head {
+  padding-bottom: calc(12pt * var(--ks-scale));
+  border-bottom: 1pt solid var(--ks-line);
+}
+
+.tpl-keystone__name {
+  margin: 0;
+  color: var(--ks-ink);
+  font-size: calc(27pt * var(--ks-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tpl-keystone__headline {
+  margin: calc(4pt * var(--ks-scale)) 0 0;
+  color: var(--ks-accent);
+  font-size: calc(10.5pt * var(--ks-scale));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tpl-keystone__contact {
+  --tpl-contact-icon-ink: var(--ks-accent);
+  --tpl-contact-icon-size: calc(8.5pt * var(--ks-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--ks-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--ks-scale)) calc(18pt * var(--ks-scale));
+  margin: calc(9pt * var(--ks-scale)) 0 0;
+  font-size: calc(9pt * var(--ks-scale));
+}
+
+.tpl-keystone__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-keystone__section {
+  margin-top: calc(
+    17pt * var(--ks-scale) * var(--ks-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-keystone__section + .tpl-keystone__section {
+  margin-top: calc(
+    17pt * var(--ks-scale) * var(--ks-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Bold capitals over a short teal bar: the bar is the heading's own
+   generated box, empty, so it extracts nothing. */
+.tpl-keystone__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--ks-ink);
+  font-size: calc(10.5pt * var(--ks-scale));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-keystone__heading::after {
+  content: '';
+  display: block;
+  width: calc(30pt * var(--ks-scale));
+  height: calc(3pt * var(--ks-scale));
+  margin-top: calc(5pt * var(--ks-scale));
+  border-radius: 2pt;
+  background: var(--ks-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-keystone__prose {
+  margin: 0;
+  font-size: calc(9.9pt * var(--ks-scale));
+}
+
+/* ── Core competencies: a checked list in three even columns ────────────── */
+
+/* Every group's skills run on as one list: the groups print no category
+   here, so a row that broke at each group would only leave holes. */
+.tpl-keystone__competencies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(4pt * var(--ks-scale)) calc(14pt * var(--ks-scale));
+}
+
+.tpl-keystone .tpl-keystone__competencies .tpl-bullets {
+  display: contents;
+}
+
+.tpl-keystone .tpl-keystone__competencies .tpl-bullet {
+  display: grid;
+  grid-template-columns: calc(13pt * var(--ks-scale)) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* A check mark drawn from two borders of a turned box. */
+.tpl-keystone .tpl-keystone__competencies .tpl-bullet::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: calc(4.2pt * var(--ks-scale));
+  height: calc(8pt * var(--ks-scale));
+  margin: calc(2.2pt * var(--ks-scale)) 0 0 calc(2.5pt * var(--ks-scale));
+  border-right: calc(1.7pt * var(--ks-scale)) solid var(--ks-accent);
+  border-bottom: calc(1.7pt * var(--ks-scale)) solid var(--ks-accent);
+  border-radius: 0 0 1pt 0;
+  background: none;
+  transform: rotate(45deg);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-keystone__entry {
+  margin-top: calc(
+    11pt * var(--ks-scale) * var(--ks-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-keystone__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-keystone__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--ks-scale));
+}
+
+.tpl-keystone__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.8pt * var(--ks-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-keystone__dates {
+  flex: none;
+  margin: 0;
+  color: var(--ks-accent);
+  font-size: calc(9pt * var(--ks-scale));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tpl-keystone__org {
+  margin: calc(1pt * var(--ks-scale)) 0 0;
+  color: var(--ks-ink);
+  font-weight: 700;
+}
+
+.tpl-keystone__where {
+  color: var(--ks-muted);
+  font-weight: 400;
+}
+
+.tpl-keystone .tpl-bullets {
+  margin: calc(4pt * var(--ks-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-keystone .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-keystone__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--ks-scale));
+}
+
+/* A short teal dash, drawn. */
+.tpl-keystone .tpl-bullet::before {
+  content: '';
+  width: calc(5pt * var(--ks-scale));
+  height: calc(1.6pt * var(--ks-scale));
+  margin-top: calc(6.4pt * var(--ks-scale));
+  border-radius: 1pt;
+  background: var(--ks-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-keystone__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--ks-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-keystone {
+  --tpl-described-gap: calc(8pt * var(--ks-scale) * var(--ks-density));
+  --tpl-described-lead: calc(1pt * var(--ks-scale));
+  --tpl-language-name: calc(120pt * var(--ks-scale));
+  --tpl-language-gap: calc(12pt * var(--ks-scale));
+  --tpl-language-lead: calc(3pt * var(--ks-scale) * var(--ks-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--ks-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--ks-scale));
+  --tpl-language-meter-ink: var(--ks-accent);
+}
+
+.tpl-keystone .tpl-described__title {
+  font-weight: 700;
+}

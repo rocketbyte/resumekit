@@ -1,0 +1,262 @@
+/*
+ * Matrix: a precise single column for data, analytics, IT and finance.
+ *
+ * The name and headline at the left, the contact details stacked flush
+ * right, and a heavy accent rule beneath. Technical skills come early, as a
+ * striped matrix: one category to a row, the rows banded alternately so the
+ * eye can run along them. Headings are small spaced capitals after an accent
+ * square, closed by a hairline. Each role reads "Title, Company" over its
+ * place, with its dates in tabular figures at the right.
+ */
+
+.tpl-matrix {
+  --tpl-heading-gap: calc(8pt * var(--mx-scale) * var(--mx-density));
+  --tpl-space-unit: calc(2pt * var(--mx-scale) * var(--mx-density));
+  --tpl-space-margin: var(--mx-margin);
+  --tpl-marker: calc(10pt * var(--mx-scale));
+
+  --mx-scale: 1;
+  --mx-ink: #17202c;
+  --mx-font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mx-accent: #1d5fd1;
+  --mx-muted: #5b6573;
+  --mx-line: #d4dae2;
+  --mx-band: #f1f4f8;
+  --mx-density: 1;
+  --mx-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--mx-scale)) var(--mx-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--mx-ink);
+  font-family: var(--mx-font);
+  font-size: calc(9.2pt * var(--mx-scale));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.46;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-matrix__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(24pt * var(--mx-scale));
+  padding-bottom: calc(10pt * var(--mx-scale));
+  border-bottom: calc(4pt * var(--mx-scale)) solid var(--mx-accent);
+}
+
+.tpl-matrix__identity {
+  min-width: 0;
+}
+
+.tpl-matrix__name {
+  margin: 0;
+  font-size: calc(25pt * var(--mx-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tpl-matrix__headline {
+  margin: calc(4pt * var(--mx-scale)) 0 0;
+  color: var(--mx-accent);
+  font-size: calc(11pt * var(--mx-scale));
+  font-weight: 700;
+}
+
+.tpl-matrix__contact {
+  flex: none;
+  max-width: 45%;
+  font-size: calc(8.8pt * var(--mx-scale));
+  line-height: 1.55;
+  text-align: right;
+}
+
+.tpl-matrix__contact > * {
+  margin: 0;
+}
+
+.tpl-matrix__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-matrix__section {
+  margin-top: calc(
+    16pt * var(--mx-scale) * var(--mx-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-matrix__section + .tpl-matrix__section {
+  margin-top: calc(
+    16pt * var(--mx-scale) * var(--mx-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* An accent square, the words, then a hairline to the margin: the square
+   and the hairline are generated boxes, empty. */
+.tpl-matrix__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(7pt * var(--mx-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--mx-ink);
+  font-size: calc(9.6pt * var(--mx-scale));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-matrix__heading::before {
+  content: '';
+  flex: none;
+  width: calc(6pt * var(--mx-scale));
+  height: calc(6pt * var(--mx-scale));
+  background: var(--mx-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-matrix__heading::after {
+  content: '';
+  flex: 1;
+  min-width: calc(12pt * var(--mx-scale));
+  border-top: 0.75pt solid var(--mx-line);
+}
+
+.tpl-matrix__prose {
+  margin: 0;
+  font-size: calc(9.5pt * var(--mx-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-matrix__entry {
+  margin-top: calc(
+    11pt * var(--mx-scale) * var(--mx-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-matrix__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-matrix__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--mx-scale));
+}
+
+.tpl-matrix__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--mx-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-matrix__company {
+  color: var(--mx-accent);
+}
+
+.tpl-matrix__dates {
+  flex: none;
+  margin: 0;
+  color: var(--mx-muted);
+  font-size: calc(8.8pt * var(--mx-scale));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tpl-matrix__org,
+.tpl-matrix__where {
+  margin: calc(1pt * var(--mx-scale)) 0 0;
+  color: var(--mx-muted);
+  font-size: calc(8.9pt * var(--mx-scale));
+}
+
+.tpl-matrix .tpl-bullets {
+  margin: calc(4pt * var(--mx-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-matrix .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-matrix__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--mx-scale));
+}
+
+.tpl-matrix .tpl-bullet::before {
+  content: '';
+  width: calc(3.5pt * var(--mx-scale));
+  height: calc(3.5pt * var(--mx-scale));
+  margin-top: calc(5pt * var(--mx-scale));
+  background: var(--mx-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-matrix__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--mx-scale));
+  margin-top: 0;
+}
+
+/* ── The skills matrix: banded rows, category in a label column ─────────── */
+
+.tpl-matrix {
+  --tpl-skill-grid-label: calc(122pt * var(--mx-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--mx-scale));
+  --tpl-skill-grid-column: calc(112pt * var(--mx-scale));
+  --tpl-skill-grid-gap: calc(10pt * var(--mx-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: 0pt;
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--mx-ink);
+  --tpl-described-gap: calc(8pt * var(--mx-scale) * var(--mx-density));
+  --tpl-described-lead: calc(1pt * var(--mx-scale));
+  --tpl-language-name: calc(122pt * var(--mx-scale));
+  --tpl-language-gap: calc(12pt * var(--mx-scale));
+  --tpl-language-lead: calc(3pt * var(--mx-scale) * var(--mx-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--mx-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--mx-scale));
+  --tpl-language-meter-ink: var(--mx-accent);
+}
+
+.tpl-matrix .tpl-skill-grid {
+  border-top: 0.75pt solid var(--mx-line);
+  border-bottom: 0.75pt solid var(--mx-line);
+}
+
+.tpl-matrix .tpl-skill-grid__group {
+  padding: calc(4pt * var(--mx-scale)) calc(8pt * var(--mx-scale));
+}
+
+.tpl-matrix .tpl-skill-grid__group:nth-child(odd of .tpl-skill-grid__group) {
+  background: var(--mx-band);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-matrix .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-matrix .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}

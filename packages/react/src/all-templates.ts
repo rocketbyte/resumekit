@@ -47,6 +47,16 @@ import { NordDocument } from './templates/nord/NordDocument.js';
 import { AtelierDocument } from './templates/atelier/AtelierDocument.js';
 import { BlueprintDocument } from './templates/blueprint/BlueprintDocument.js';
 import { RibbonDocument } from './templates/ribbon/RibbonDocument.js';
+import { KeystoneDocument } from './templates/keystone/KeystoneDocument.js';
+import { MarkerDocument } from './templates/marker/MarkerDocument.js';
+import { PlateDocument } from './templates/plate/PlateDocument.js';
+import { AuroraDocument } from './templates/aurora/AuroraDocument.js';
+import { ForgeDocument } from './templates/forge/ForgeDocument.js';
+import { BistroDocument } from './templates/bistro/BistroDocument.js';
+import { MatrixDocument } from './templates/matrix/MatrixDocument.js';
+import { CampusDocument } from './templates/campus/CampusDocument.js';
+import { CivicDocument } from './templates/civic/CivicDocument.js';
+import { DuoDocument } from './templates/duo/DuoDocument.js';
 
 registerTemplates({
   harvard: HarvardDocument,
@@ -90,4 +100,14 @@ registerTemplates({
   atelier: AtelierDocument,
   blueprint: BlueprintDocument,
   ribbon: RibbonDocument,
+  keystone: KeystoneDocument,
+  marker: MarkerDocument,
+  plate: PlateDocument,
+  aurora: AuroraDocument,
+  forge: ForgeDocument,
+  bistro: BistroDocument,
+  matrix: MatrixDocument,
+  campus: CampusDocument,
+  civic: CivicDocument,
+  duo: DuoDocument,
 });

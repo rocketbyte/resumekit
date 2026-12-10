@@ -187,6 +187,38 @@ const LOADERS: Record<TemplateId, () => Promise<DocumentComponent>> = {
     import('./templates/ribbon/RibbonDocument.js').then(
       (m) => m.RibbonDocument,
     ),
+  keystone: () =>
+    import('./templates/keystone/KeystoneDocument.js').then(
+      (m) => m.KeystoneDocument,
+    ),
+  marker: () =>
+    import('./templates/marker/MarkerDocument.js').then(
+      (m) => m.MarkerDocument,
+    ),
+  plate: () =>
+    import('./templates/plate/PlateDocument.js').then((m) => m.PlateDocument),
+  aurora: () =>
+    import('./templates/aurora/AuroraDocument.js').then(
+      (m) => m.AuroraDocument,
+    ),
+  forge: () =>
+    import('./templates/forge/ForgeDocument.js').then((m) => m.ForgeDocument),
+  bistro: () =>
+    import('./templates/bistro/BistroDocument.js').then(
+      (m) => m.BistroDocument,
+    ),
+  matrix: () =>
+    import('./templates/matrix/MatrixDocument.js').then(
+      (m) => m.MatrixDocument,
+    ),
+  campus: () =>
+    import('./templates/campus/CampusDocument.js').then(
+      (m) => m.CampusDocument,
+    ),
+  civic: () =>
+    import('./templates/civic/CivicDocument.js').then((m) => m.CivicDocument),
+  duo: () =>
+    import('./templates/duo/DuoDocument.js').then((m) => m.DuoDocument),
 };
 
 const loaded = new Map<TemplateId, DocumentComponent>();

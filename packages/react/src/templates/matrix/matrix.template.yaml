@@ -1,0 +1,112 @@
+# Matrix: a precise single column for data, analytics, IT and finance. The
+# name and headline at the left, the contact details stacked flush right, a
+# heavy accent rule beneath; technical skills come early as a striped matrix,
+# one category to a row; each role reads "Title, Company" over its place.
+id: matrix
+component: Matrix
+prefix: tpl-matrix
+styleKey: mx
+
+layout:
+  - row:
+      - stack:
+          - name
+          - headline
+        class: identity
+      - contact: [phone, email, location]
+        links: true
+        tag: div
+        itemTag: p
+        class: contact
+    tag: header
+    class: head
+    block: true
+  - summary
+  - { section: skills, title: technicalSkills, groups: grid }
+  - experience
+  - education
+  - { section: certifications, as: bullets, class: listed, split: true }
+  - achievements
+  - languages
+  - courses
+  - { section: passions, title: interests }
+  - custom
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: title }
+              - { separator: ', ', between: [title, company] }
+              - { tag: span, class: company, children: [{ field: company }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - {
+          tag: p,
+          class: where,
+          children: [{ field: location, optional: true }],
+        }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ', ', between: [school, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

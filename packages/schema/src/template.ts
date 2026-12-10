@@ -759,6 +759,173 @@ export const TEMPLATES = {
       'Skills under their categories, one keyword per extracted unit — never a comma run',
     ],
   },
+  keystone: {
+    name: 'Keystone',
+    description:
+      'The combination resume for retail, customer service and career ' +
+      'changers: the name over a teal headline and a ruled contact line, ' +
+      'a summary, then the core competencies as a checked list in three ' +
+      'columns ahead of the work history, under bold capital headings set ' +
+      'over a short teal bar.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Competencies are a list, one keyword per item; the checks are drawn and extract nothing',
+      'Headings are plain text; the bar beneath each is a drawn shape',
+      'Reverse-chronological work history with YYYY-MM dates',
+    ],
+  },
+  marker: {
+    name: 'Marker',
+    description:
+      'A friendly single column for teaching, education and nonprofits: ' +
+      'the name and every heading swiped with a highlighter drawn behind ' +
+      'the words, the contact details stacked flush right, and skills as ' +
+      'labelled underlined tags.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The highlighter swipes are the headings’ own backgrounds; their words are plain text',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  plate: {
+    name: 'Plate',
+    description:
+      'A poised page for real estate, sales and administration: the name ' +
+      'in spaced capitals inside a ruled plate, centred over the headline ' +
+      'and one contact line, every heading a small plate of its own, and ' +
+      'the work history in a wide column beside a narrow one beyond a ' +
+      'hairline.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'The plates and the hairline are borders, not tables or text boxes',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Real selectable text in standard typefaces',
+    ],
+  },
+  aurora: {
+    name: 'Aurora',
+    description:
+      'A bright page for startups, digital marketing and product teams: a ' +
+      'gradient band across the top carrying the name, headline and ' +
+      'contact details in white, headings opened by a small gradient ' +
+      'pill, dates in soft tinted pills, and the work history in the wide ' +
+      'column.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns, written in the order they are read — the main column first, so extracted text gives the summary and work history before the skills',
+      'The band, pills and dots are backgrounds; the words on them are plain text',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  forge: {
+    name: 'Forge',
+    description:
+      'A sturdy single column for the skilled trades, logistics and ' +
+      'manufacturing: a hazard stripe across the top of the paper over a ' +
+      'condensed capital name, licences and certifications straight after ' +
+      'the summary, and headings as charcoal tags with a safety-orange ' +
+      'edge.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Licences and certifications are a list, one per item, near the top',
+      'The stripe, tags and square bullets are backgrounds and borders with no text of their own',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  bistro: {
+    name: 'Bistro',
+    description:
+      'A menu-card page for chefs, restaurants and hospitality: a centred ' +
+      'italic name over spaced capitals and a fine rule with a small ' +
+      'diamond, italic serif headings, and every role joined to its dates ' +
+      'by a dotted leader, as a dish is to its price.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The dotted leaders and diamonds are drawn shapes; a role and its dates extract with nothing between them',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  matrix: {
+    name: 'Matrix',
+    description:
+      'A precise single column for data, analytics, IT and finance: the ' +
+      'name at the left, contact details stacked flush right over a heavy ' +
+      'accent rule, technical skills early as a striped matrix of one ' +
+      'category to a row, and every role read as title and company over ' +
+      'its place.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The skills matrix is banded rows, not a table: one category, then its keywords one per unit',
+      'Headings are plain text between drawn marks',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  campus: {
+    name: 'Campus',
+    description:
+      'A tidy single column for students, graduates and internships: ' +
+      'education first, then relevant coursework and skills ahead of any ' +
+      'work history, headings as soft tinted bands with a blue edge, and ' +
+      'the contact details flush right beside the name.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Education and coursework lead, as a first job is screened',
+      'The heading bands are backgrounds; their words are plain text',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+    ],
+  },
+  civic: {
+    name: 'Civic',
+    description:
+      'A plain, thorough single column for government, the public sector ' +
+      'and a move out of the military: a serif page where a double rule ' +
+      'opens every section, headings are bold capitals after a navy ' +
+      'square, and each role puts its organisation, place and dates on ' +
+      'one quiet line.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Headings in plain text; the rules and squares are borders and backgrounds',
+      'No tables, images, or icon fonts carrying meaning',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  duo: {
+    name: 'Duo',
+    description:
+      'A two-tone header for consulting, management and operations ' +
+      'leaders: the name and headline reversed out of a deep navy block ' +
+      'beside the contact details on a pale one, headings underlined in ' +
+      'two weights, and key achievements in two columns after the work ' +
+      'history.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column below the header, read top to bottom',
+      'The header blocks are backgrounds; the name and contact details on them are plain text',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
 } as const;
 
 export type TemplateId = keyof typeof TEMPLATES;

@@ -1,0 +1,268 @@
+/*
+ * Duo: a two-tone header for consulting, management and operations leaders.
+ *
+ * Across the top of the paper, edge to edge, two blocks: the name and the
+ * headline reversed out of deep navy, and the contact details on a pale
+ * block beside it. Below, a single column whose headings are underlined in
+ * two weights — a short heavy stroke running into a hairline — echoing the
+ * two blocks. Key achievements come straight after the work history, in two
+ * columns. The blocks and strokes are backgrounds: nothing extracts.
+ */
+
+.tpl-duo {
+  --tpl-heading-gap: calc(8pt * var(--du-scale) * var(--du-density));
+  --tpl-space-unit: calc(2pt * var(--du-scale) * var(--du-density));
+  --tpl-space-margin: var(--du-margin);
+  --tpl-marker: calc(10pt * var(--du-scale));
+
+  --du-scale: 1;
+  --du-ink: #1a2233;
+  --du-font: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+  --du-accent: #14284b;
+  --du-gold: #b8893a;
+  --du-pale: #eef1f6;
+  --du-muted: #5c6678;
+  --du-line: #cfd5df;
+  --du-density: 1;
+  --du-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0 var(--du-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--du-ink);
+  font-family: var(--du-font);
+  font-size: calc(9.2pt * var(--du-scale));
+  line-height: 1.48;
+}
+
+/* ── Header: two blocks, edge to edge ───────────────────────────────────── */
+
+.tpl-duo__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(2.55in * var(--du-scale));
+  margin: 0 calc(-1 * var(--du-margin));
+}
+
+.tpl-duo__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: calc(0.46in * var(--du-scale)) calc(20pt * var(--du-scale))
+    calc(0.42in * var(--du-scale)) var(--du-margin);
+  background: var(--du-accent);
+  color: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-duo__name {
+  margin: 0;
+  font-size: calc(27pt * var(--du-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.tpl-duo__headline {
+  margin: calc(6pt * var(--du-scale)) 0 0;
+  color: color-mix(in srgb, var(--du-gold) 70%, #ffffff);
+  font-size: calc(9.4pt * var(--du-scale));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tpl-duo__contact {
+  --tpl-contact-icon-ink: var(--du-accent);
+  --tpl-contact-icon-size: calc(8.5pt * var(--du-scale));
+  --tpl-contact-icon-gap: calc(6pt * var(--du-scale));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(3pt * var(--du-scale));
+  min-width: 0;
+  padding: calc(18pt * var(--du-scale)) var(--du-margin)
+    calc(18pt * var(--du-scale)) calc(18pt * var(--du-scale));
+  background: var(--du-pale);
+  font-size: calc(8.8pt * var(--du-scale));
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-duo__contact > * {
+  margin: 0;
+}
+
+.tpl-duo__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-duo__section {
+  margin-top: calc(
+    18pt * var(--du-scale) * var(--du-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-duo__head + .tpl-duo__section {
+  margin-top: calc(
+    22pt * var(--du-scale) * var(--du-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-duo__section + .tpl-duo__section {
+  margin-top: calc(
+    17pt * var(--du-scale) * var(--du-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* Underlined in two weights: a heavy stroke in the accent, painted over the
+   start of a hairline that runs the width of the column. */
+.tpl-duo__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  padding-bottom: calc(5pt * var(--du-scale));
+  background: linear-gradient(var(--du-accent), var(--du-accent)) left bottom /
+    calc(42pt * var(--du-scale)) calc(3pt * var(--du-scale)) no-repeat;
+  box-shadow: inset 0 calc(-0.75pt * var(--du-scale)) 0 var(--du-line);
+  color: var(--du-accent);
+  font-size: calc(10.5pt * var(--du-scale));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-duo__prose {
+  margin: 0;
+  font-size: calc(9.6pt * var(--du-scale));
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-duo__entry {
+  margin-top: calc(
+    11pt * var(--du-scale) * var(--du-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-duo__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-duo__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--du-scale));
+}
+
+.tpl-duo__title {
+  margin: 0;
+  min-width: 0;
+  color: var(--du-accent);
+  font-size: calc(10.6pt * var(--du-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-duo__dates {
+  flex: none;
+  margin: 0;
+  color: var(--du-muted);
+  font-size: calc(8.8pt * var(--du-scale));
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tpl-duo__org {
+  margin: calc(1pt * var(--du-scale)) 0 0;
+  color: var(--du-gold);
+  font-weight: 700;
+}
+
+.tpl-duo__where {
+  color: var(--du-muted);
+  font-weight: 400;
+}
+
+.tpl-duo .tpl-bullets {
+  margin: calc(4pt * var(--du-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-duo .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-duo__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--du-scale));
+}
+
+.tpl-duo .tpl-bullet::before {
+  content: '';
+  width: calc(5pt * var(--du-scale));
+  height: calc(1.8pt * var(--du-scale));
+  margin-top: calc(6.2pt * var(--du-scale));
+  background: var(--du-gold);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-duo__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--du-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-duo {
+  --tpl-skill-grid-label: calc(120pt * var(--du-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--du-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--du-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--du-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--du-scale) * var(--du-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--du-accent);
+  --tpl-described-gap: calc(9pt * var(--du-scale) * var(--du-density));
+  --tpl-described-span: calc(18pt * var(--du-scale));
+  --tpl-described-lead: calc(1pt * var(--du-scale));
+  --tpl-described-title-ink: var(--du-accent);
+  --tpl-language-name: calc(120pt * var(--du-scale));
+  --tpl-language-gap: calc(12pt * var(--du-scale));
+  --tpl-language-lead: calc(3pt * var(--du-scale) * var(--du-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--du-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--du-scale));
+  --tpl-language-meter-ink: var(--du-accent);
+}
+
+/* In the achievements grid each one stands on a hairline of its own. */
+.tpl-duo .tpl-described--grid .tpl-described__entry {
+  padding-left: calc(9pt * var(--du-scale));
+  border-left: calc(2pt * var(--du-scale)) solid var(--du-gold);
+}
+
+.tpl-duo .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-duo .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}

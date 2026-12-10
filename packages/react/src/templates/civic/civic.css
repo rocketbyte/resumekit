@@ -1,0 +1,243 @@
+/*
+ * Civic: a plain, thorough single column for government, the public sector
+ * and a move out of the military.
+ *
+ * Built to be read by a person working through a stack and by a screening
+ * system alike: a serif text face, a double rule that closes the header and
+ * opens every section, headings in bold capitals after a navy square, and
+ * each role's organisation, place and dates on one quiet line beneath its
+ * title. The dates are set off by a hairline of their own, not by a
+ * character, so the line extracts as its words.
+ */
+
+.tpl-civic {
+  --tpl-heading-gap: calc(7pt * var(--cv-scale) * var(--cv-density));
+  --tpl-space-unit: calc(2pt * var(--cv-scale) * var(--cv-density));
+  --tpl-space-margin: var(--cv-margin);
+  --tpl-marker: calc(11pt * var(--cv-scale));
+
+  --cv-scale: 1;
+  --cv-ink: #1c2230;
+  --cv-font: 'Source Serif 4', 'Georgia', serif;
+  --cv-label: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --cv-accent: #1f3a68;
+  --cv-muted: #596273;
+  --cv-line: #9aa3b2;
+  --cv-density: 1;
+  --cv-margin: 0.7in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.6in * var(--cv-scale)) var(--cv-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--cv-ink);
+  font-family: var(--cv-font);
+  font-size: calc(9.8pt * var(--cv-scale));
+  line-height: 1.45;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-civic__name {
+  margin: 0;
+  color: var(--cv-accent);
+  font-size: calc(24pt * var(--cv-scale));
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.tpl-civic__headline {
+  margin: calc(3pt * var(--cv-scale)) 0 0;
+  font-family: var(--cv-label);
+  font-size: calc(11pt * var(--cv-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tpl-civic__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--cv-scale)) calc(18pt * var(--cv-scale));
+  margin: calc(6pt * var(--cv-scale)) 0 0;
+  font-family: var(--cv-label);
+  font-size: calc(9.2pt * var(--cv-scale));
+}
+
+.tpl-civic__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-civic__section {
+  margin-top: calc(
+    14pt * var(--cv-scale) * var(--cv-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-civic__section + .tpl-civic__section {
+  margin-top: calc(
+    15pt * var(--cv-scale) * var(--cv-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The double rule opens every section, the first closing the header. It is
+   drawn on the heading, not the section: the heading moves to the next page
+   with the section's first entry, and its rule must go with it. */
+.tpl-civic__heading {
+  padding-top: calc(7pt * var(--cv-scale));
+  border-top: calc(3pt * var(--cv-scale)) double var(--cv-accent);
+  display: flex;
+  align-items: center;
+  gap: calc(7pt * var(--cv-scale));
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--cv-accent);
+  font-family: var(--cv-label);
+  font-size: calc(10.5pt * var(--cv-scale));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tpl-civic__heading::before {
+  content: '';
+  flex: none;
+  width: calc(6.5pt * var(--cv-scale));
+  height: calc(6.5pt * var(--cv-scale));
+  background: var(--cv-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-civic__prose {
+  margin: 0;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-civic__entry {
+  margin-top: calc(
+    11pt * var(--cv-scale) * var(--cv-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-civic__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-civic__title {
+  margin: 0;
+  font-size: calc(10.8pt * var(--cv-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-civic__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--cv-scale));
+}
+
+/* Organisation, place and dates on one quiet line. */
+.tpl-civic__meta {
+  margin: calc(1pt * var(--cv-scale)) 0 0;
+  color: var(--cv-muted);
+  font-family: var(--cv-label);
+  font-size: calc(9.2pt * var(--cv-scale));
+}
+
+.tpl-civic__meta .tpl-civic__dates {
+  margin-left: calc(7pt * var(--cv-scale));
+  padding-left: calc(7pt * var(--cv-scale));
+  border-left: 0.75pt solid var(--cv-line);
+  color: var(--cv-ink);
+  font-weight: 700;
+}
+
+/* No dates, no hairline: every field in the run is empty. */
+.tpl-civic__meta .tpl-civic__dates:not(:has(.tpl-text:not([data-empty]))) {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.tpl-civic__top .tpl-civic__dates {
+  flex: none;
+  margin: 0;
+  color: var(--cv-muted);
+  font-family: var(--cv-label);
+  font-size: calc(9.2pt * var(--cv-scale));
+  white-space: nowrap;
+}
+
+.tpl-civic .tpl-bullets {
+  margin: calc(4pt * var(--cv-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-civic .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-civic__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--cv-scale));
+}
+
+.tpl-civic .tpl-bullet::before {
+  content: '';
+  width: calc(4pt * var(--cv-scale));
+  height: calc(4pt * var(--cv-scale));
+  margin-top: calc(5.2pt * var(--cv-scale));
+  background: var(--cv-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-civic__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--cv-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-civic {
+  --tpl-skill-grid-label: calc(124pt * var(--cv-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--cv-scale));
+  --tpl-skill-grid-column: calc(130pt * var(--cv-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--cv-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--cv-scale) * var(--cv-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--cv-accent);
+  --tpl-described-gap: calc(8pt * var(--cv-scale) * var(--cv-density));
+  --tpl-described-lead: calc(1pt * var(--cv-scale));
+  --tpl-language-name: calc(124pt * var(--cv-scale));
+  --tpl-language-gap: calc(12pt * var(--cv-scale));
+  --tpl-language-lead: calc(3pt * var(--cv-scale) * var(--cv-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--cv-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--cv-scale));
+  --tpl-language-meter-ink: var(--cv-accent);
+}
+
+.tpl-civic .tpl-skill-grid__label {
+  font-family: var(--cv-label);
+}
+
+.tpl-civic .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-civic .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}

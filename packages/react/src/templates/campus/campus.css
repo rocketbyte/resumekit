@@ -1,0 +1,229 @@
+/*
+ * Campus: a tidy single column for students, graduates and internships.
+ *
+ * Education leads, then relevant coursework and skills, and only then any
+ * work history: the order a first job is read in. Headings are soft tinted
+ * bands with a blue edge — the band is the heading's own background, so its
+ * words extract as written — and the contact details stand flush right
+ * beside the name. Compact, so a first resume stays on one page.
+ */
+
+.tpl-campus {
+  --tpl-heading-gap: calc(7pt * var(--cp-scale) * var(--cp-density));
+  --tpl-space-unit: calc(2pt * var(--cp-scale) * var(--cp-density));
+  --tpl-space-margin: var(--cp-margin);
+  --tpl-marker: calc(10pt * var(--cp-scale));
+
+  --cp-scale: 1;
+  --cp-ink: #1b2333;
+  --cp-font: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --cp-accent: #1f4fd1;
+  --cp-muted: #5c6577;
+  --cp-density: 1;
+  --cp-margin: 0.6in;
+  --cp-band: color-mix(in srgb, var(--cp-accent) 9%, #ffffff);
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: calc(0.55in * var(--cp-scale)) var(--cp-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--cp-ink);
+  font-family: var(--cp-font);
+  font-size: calc(9.8pt * var(--cp-scale));
+  line-height: 1.42;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-campus__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(24pt * var(--cp-scale));
+}
+
+.tpl-campus__identity {
+  min-width: 0;
+}
+
+.tpl-campus__name {
+  margin: 0;
+  color: var(--cp-accent);
+  font-size: calc(26pt * var(--cp-scale));
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.tpl-campus__headline {
+  margin: calc(3pt * var(--cp-scale)) 0 0;
+  font-size: calc(11.5pt * var(--cp-scale));
+}
+
+.tpl-campus__contact {
+  flex: none;
+  max-width: 45%;
+  font-size: calc(9.2pt * var(--cp-scale));
+  line-height: 1.5;
+  text-align: right;
+}
+
+.tpl-campus__contact > * {
+  margin: 0;
+}
+
+.tpl-campus__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-campus__section {
+  margin-top: calc(
+    13pt * var(--cp-scale) * var(--cp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-campus__head + .tpl-campus__section {
+  margin-top: calc(
+    16pt * var(--cp-scale) * var(--cp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-campus__section + .tpl-campus__section {
+  margin-top: calc(
+    13pt * var(--cp-scale) * var(--cp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The band: a pale tint of the accent across the column, a blue edge at
+   its left, the words in the accent. */
+.tpl-campus__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  padding: calc(3pt * var(--cp-scale)) calc(8pt * var(--cp-scale));
+  border-left: calc(3.5pt * var(--cp-scale)) solid var(--cp-accent);
+  border-radius: 0 calc(3pt * var(--cp-scale)) calc(3pt * var(--cp-scale)) 0;
+  background: var(--cp-band);
+  color: var(--cp-accent);
+  font-size: calc(10.2pt * var(--cp-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-campus__prose {
+  margin: 0;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-campus__entry {
+  margin-top: calc(
+    8pt * var(--cp-scale) * var(--cp-density) + var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-campus__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-campus__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--cp-scale));
+}
+
+.tpl-campus__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.6pt * var(--cp-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-campus__dates {
+  flex: none;
+  margin: 0;
+  color: var(--cp-muted);
+  font-size: calc(9.2pt * var(--cp-scale));
+  white-space: nowrap;
+}
+
+.tpl-campus__org {
+  margin: 0;
+  font-style: italic;
+}
+
+.tpl-campus__where {
+  color: var(--cp-muted);
+}
+
+.tpl-campus .tpl-bullets {
+  margin: calc(3pt * var(--cp-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-campus .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-campus__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(1.5pt * var(--cp-scale));
+}
+
+.tpl-campus .tpl-bullet::before {
+  content: '';
+  width: calc(4pt * var(--cp-scale));
+  height: calc(4pt * var(--cp-scale));
+  margin-top: calc(5pt * var(--cp-scale));
+  border-radius: 50%;
+  background: var(--cp-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-campus__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--cp-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-campus {
+  --tpl-skill-grid-label: calc(112pt * var(--cp-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--cp-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--cp-scale));
+  --tpl-skill-grid-gap: calc(10pt * var(--cp-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(3pt * var(--cp-scale) * var(--cp-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--cp-ink);
+  --tpl-described-gap: calc(6pt * var(--cp-scale) * var(--cp-density));
+  --tpl-described-lead: calc(0.5pt * var(--cp-scale));
+  --tpl-language-name: calc(112pt * var(--cp-scale));
+  --tpl-language-gap: calc(12pt * var(--cp-scale));
+  --tpl-language-lead: calc(2pt * var(--cp-scale) * var(--cp-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--cp-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--cp-scale));
+  --tpl-language-meter-ink: var(--cp-accent);
+}
+
+.tpl-campus .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-campus .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
