@@ -15,6 +15,7 @@ import {
 } from './resume.js';
 import { LocaleSchema } from './locale.js';
 import { PhotoSourceSchema } from './photo.js';
+import { WatermarkSchema } from './watermark.js';
 
 /**
  * Resume templates — the renderers that turn a {@link ResumeObject} into a
@@ -2331,6 +2332,11 @@ export const ResumePresentationSchema = z.object({
   language: LocaleSchema.optional(),
   /** The candidate's photo, by address (`photo.ts`). Absent draws the initials. */
   photo: PhotoSourceSchema.optional(),
+  /**
+   * The candidate's own watermark ("Draft", "Confidential"). Absent draws none.
+   * A host's mark is not this field — see `ResumeExportPayload.watermarks`.
+   */
+  watermark: WatermarkSchema.optional(),
   updated_at: z.string(),
 });
 export type ResumePresentation = z.infer<typeof ResumePresentationSchema>;
@@ -2344,6 +2350,7 @@ export const PutPresentationRequestSchema = z.object({
   section_spacing: ResumeSectionSpacingSchema.optional(),
   language: LocaleSchema.optional(),
   photo: PhotoSourceSchema.optional(),
+  watermark: WatermarkSchema.optional(),
 });
 export type PutPresentationRequest = z.infer<
   typeof PutPresentationRequestSchema

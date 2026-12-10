@@ -1,3 +1,4 @@
+import type { Watermark } from '@resumekit/schema';
 import {
   createContext,
   useCallback,
@@ -26,6 +27,7 @@ import {
 import { useEditorText } from './i18n/index.js';
 import { useAuthoring } from './collections/authoring-context.js';
 import { preloadEditingLayer } from './collections/preload.js';
+import { WatermarkLayer } from './watermark/WatermarkLayer.js';
 import './paged.css';
 
 /** How many times a single pagination will re-measure before giving up. */
@@ -123,6 +125,11 @@ export interface PagedSheetProps {
    * restyle or jump; at most {@link READY_TIMEOUT_MS}.
    */
   onReady?: () => void;
+  /**
+   * Marks laid over every page — the candidate's own and any the host adds.
+   * Drawn as pictures, never as text (`watermark/paint.ts`).
+   */
+  watermarks?: readonly Watermark[];
 }
 
 /**
@@ -152,6 +159,7 @@ export function PagedSheet({
   fitDelayMs = 0,
   sheetGap = SHEET_GAP,
   onReady,
+  watermarks,
 }: PagedSheetProps) {
   const flow = useRef<HTMLDivElement>(null);
   const pagesRef = useRef<HTMLDivElement>(null);
@@ -826,6 +834,8 @@ export function PagedSheet({
           <div className="tpl-pages__flow" ref={flow}>
             {children}
           </div>
+
+          <WatermarkLayer marks={watermarks} pages={pages} gap={sheetGap} />
         </div>
       </ZoomProvider>
     </RepaginateContext.Provider>

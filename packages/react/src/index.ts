@@ -59,6 +59,16 @@ export {
 /** A résumé drawn read-only, with a presentation applied. */
 export { TemplateDocument } from './TemplateDocument.js';
 export { LetterDocument } from './letter/LetterDocument.js';
+export {
+  WatermarkLayer,
+  markLayers,
+  type WatermarkLayerProps,
+} from './watermark/WatermarkLayer.js';
+export {
+  paintWatermark,
+  clearPaintedMarks,
+  type PaintedMark,
+} from './watermark/paint.js';
 
 /**
  * The résumé as it should be drawn — the writer's output plus the candidate's

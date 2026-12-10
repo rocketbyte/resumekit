@@ -16,6 +16,10 @@ import {
 import { createRoot } from 'react-dom/client';
 import {
   TEMPLATES,
+  WATERMARK_OPACITY_MAX,
+  WATERMARK_OPACITY_MIN,
+  WATERMARK_POSITIONS,
+  WatermarkSchema,
   documentShapeKey,
   formatIsEmpty,
   presentationEdits,
@@ -24,6 +28,7 @@ import {
   type ResumeFormats,
   type ResumeSectionSpacing,
   type TemplateId,
+  type Watermark,
 } from '@resumekit/schema';
 import { TemplateDocument } from '../src/TemplateDocument.js';
 import { TEMPLATE_RENDERERS } from '../src/registry.js';
@@ -122,7 +127,7 @@ function RepaginateOnChange() {
  * fields under new paths) keeps what was typed. Check the editing kit here,
  * in a browser, before it reaches an application.
  */
-function Authored({ id }: { id: TemplateId }) {
+function Authored({ id, mark }: { id: TemplateId; mark?: Watermark }) {
   const { Document } = TEMPLATE_RENDERERS[id];
   const [structural, setStructural] = useState<ResumeEdits>([]);
   const [spacing, setSpacing] = useState<ResumeSectionSpacing>([]);
@@ -207,6 +212,7 @@ function Authored({ id }: { id: TemplateId }) {
                 <PagedSheet
                   measureKey={`${id}:${JSON.stringify(spacing)}:${JSON.stringify(formats)}`}
                   maxZoom={1.15}
+                  watermarks={mark ? [mark] : undefined}
                   minZoom={ZOOM_MIN}
                   onReady={() => events.push(`ready (${id})`)}
                 >
@@ -238,9 +244,77 @@ function Authored({ id }: { id: TemplateId }) {
 
 const IDS = Object.keys(TEMPLATES) as TemplateId[];
 
+/** A watermark to try on every template, as a host's settings panel offers it. */
+function WatermarkControls({
+  mark,
+  onChange,
+}: {
+  mark: Watermark | undefined;
+  onChange: (next: Watermark | undefined) => void;
+}) {
+  const [draft, setDraft] = useState<Watermark>(() =>
+    WatermarkSchema.parse({ text: 'Draft' }),
+  );
+  const update = (patch: Partial<Watermark>) => {
+    const next = { ...draft, ...patch };
+    setDraft(next);
+    // Only a mark the schema accepts is drawn, as a host would store it.
+    const parsed = WatermarkSchema.safeParse(next);
+    if (mark && parsed.success) onChange(parsed.data);
+  };
+  return (
+    <fieldset className="g__mark">
+      <label className="g__toggle">
+        <input
+          type="checkbox"
+          checked={mark !== undefined}
+          onChange={(e) => onChange(e.target.checked ? draft : undefined)}
+        />{' '}
+        Watermark
+      </label>
+      {mark && (
+        <>
+          <input
+            aria-label="Watermark text"
+            value={draft.text}
+            onChange={(e) => update({ text: e.target.value })}
+          />
+          <select
+            aria-label="Watermark position"
+            value={draft.position}
+            onChange={(e) =>
+              update({ position: e.target.value as Watermark['position'] })
+            }
+          >
+            {WATERMARK_POSITIONS.map((p) => (
+              <option key={p}>{p}</option>
+            ))}
+          </select>
+          <input
+            type="color"
+            aria-label="Watermark colour"
+            value={draft.color}
+            onChange={(e) => update({ color: e.target.value })}
+          />
+          <input
+            type="range"
+            aria-label="Watermark opacity"
+            min={WATERMARK_OPACITY_MIN}
+            max={WATERMARK_OPACITY_MAX}
+            step={0.01}
+            value={draft.opacity}
+            onChange={(e) => update({ opacity: Number(e.target.value) })}
+          />
+        </>
+      )}
+    </fieldset>
+  );
+}
+
 function Gallery() {
   const [id, setId] = useState<TemplateId>('modern');
   const [editing, setEditing] = useState(false);
+  const [mark, setMark] = useState<Watermark | undefined>();
   return (
     <div className="g">
       <nav className="g__nav">
@@ -262,6 +336,7 @@ function Gallery() {
           />{' '}
           Editing — the full builder: click, type, Enter, Tab
         </label>
+        <WatermarkControls mark={mark} onChange={setMark} />
         {editing && <EventLog />}
         <p className="g__note">
           Reference:{' '}
@@ -272,12 +347,17 @@ function Gallery() {
       </nav>
       <main className="g__stage">
         {editing ? (
-          <Authored key={id} id={id} />
+          <Authored key={id} id={id} mark={mark} />
         ) : (
           <TemplateDocument
             key={id}
             resume={RESUME}
-            presentation={{ template_id: id, edits: [], updated_at: '' }}
+            presentation={{
+              template_id: id,
+              edits: [],
+              watermark: mark,
+              updated_at: '',
+            }}
             onReady={() => events.push(`ready (${id}, read)`)}
           />
         )}

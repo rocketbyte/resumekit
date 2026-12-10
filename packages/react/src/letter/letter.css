@@ -23,6 +23,20 @@
   font-family: 'Gelasio', Georgia, 'Times New Roman', serif;
   font-size: 11pt;
   line-height: 1.45;
+  /* The page a watermark is laid over (`tpl-letter__mark`). */
+  position: relative;
+}
+
+/* On screen, over the page from its top edge; on paper the print layer. */
+.tpl-letter__mark {
+  top: 0;
+  z-index: 2;
+}
+
+@media print {
+  .tpl-letter__mark {
+    display: none;
+  }
 }
 
 .tpl-letter p {

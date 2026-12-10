@@ -1,11 +1,14 @@
-import type { Letter } from '@resumekit/schema';
+import type { Letter, Watermark } from '@resumekit/schema';
 import { useDocumentText } from '../i18n/index.js';
+import { markLayers } from '../watermark/WatermarkLayer.js';
 import './letter.css';
 
 export interface LetterDocumentProps {
   letter: Letter;
   /** The date line, already written — see `letterDate`. */
   date: string;
+  /** Marks laid over the page, drawn as pictures (`watermark/paint.ts`). */
+  watermarks?: readonly Watermark[];
 }
 
 /**
@@ -13,10 +16,29 @@ export interface LetterDocumentProps {
  * business block format. The one definition the letter view on screen and the
  * exported file both draw.
  */
-export function LetterDocument({ letter, date }: LetterDocumentProps) {
+export function LetterDocument({
+  letter,
+  date,
+  watermarks,
+}: LetterDocumentProps) {
   const doc = useDocumentText();
+  const layers = markLayers(watermarks);
   return (
     <article className="tpl-letter" aria-label={doc.t.letter} lang={doc.locale}>
+      {layers && (
+        <>
+          <div
+            className="tpl-watermark tpl-letter__mark"
+            aria-hidden="true"
+            style={layers}
+          />
+          <div
+            className="tpl-watermark tpl-watermark--print"
+            aria-hidden="true"
+            style={layers}
+          />
+        </>
+      )}
       <p className="tpl-letter__sender">{letter.signature}</p>
       <p className="tpl-letter__date">{date}</p>
       {letter.recipient && (

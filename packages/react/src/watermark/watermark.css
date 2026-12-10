@@ -1,0 +1,41 @@
+/*
+ * Watermarks (`WatermarkLayer`). Decoration over the document, never content:
+ * aria-hidden, untouchable, and a picture rather than text so nothing of it
+ * reaches a PDF's text layer.
+ */
+.tpl-pages__marks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tpl-watermark {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--page-h, 11in);
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.tpl-watermark--print {
+  display: none;
+}
+
+@media print {
+  .tpl-pages__marks {
+    display: none !important;
+  }
+
+  /* Fixed: the browser prints it on every page, wherever it breaks them. */
+  .tpl-watermark--print {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    z-index: 2;
+  }
+}
