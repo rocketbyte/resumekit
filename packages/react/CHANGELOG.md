@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/rocketbyte/resumekit/compare/react-v0.8.0...react-v0.8.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **react:** a template switched to before it loads no longer crashes the editor ([#34](https://github.com/rocketbyte/resumekit/issues/34)) ([5a2b4a4](https://github.com/rocketbyte/resumekit/commit/5a2b4a476d40be6c6a327cf629ba62d327ce6906))
+
 ## [0.8.0](https://github.com/rocketbyte/resumekit/compare/react-v0.7.1...react-v0.8.0) (2026-12-10)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@resumekit/static",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Resumekit's templates rendered to static HTML at build time: a self-contained Node module and the pruned stylesheets the pages need.",
   "keywords": [
     "resume",
