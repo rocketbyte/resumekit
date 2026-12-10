@@ -66,11 +66,14 @@
 /* ── One line: emphasis and a size step ─────────────────────────────────────── */
 
 /*
- * Bold at zero specificity: most templates draw `.is-bold` themselves, and
- * theirs wins. This is the floor for the ones that never did, where pressing
- * Bold used to do nothing.
+ * Every rule here carries two classes, so it outranks the field's own
+ * `.tpl-text { font: inherit }` (template-node.css, loaded after this file).
+ * Bold used to sit at zero specificity under `:where()`, and that reset won:
+ * on every template that does not draw `.is-bold` itself, pressing Bold did
+ * nothing. A template that does draw it (`.tpl-x .is-bold`, its own weight)
+ * still wins, because its stylesheet loads after the kit's.
  */
-:where(.tpl-text.is-bold) {
+.tpl-text.is-bold {
   font-weight: bold;
 }
 .tpl-text.is-italic {
@@ -91,6 +94,28 @@
 .tpl-text.is-step-larger {
   --rk-step: 1.12;
   font-size: 1.12em;
+}
+
+/*
+ * Alignment, for every template. `text-align` has no effect on an inline box,
+ * so an aligned field becomes a block (its growing variant stays a grid, which
+ * is what sizes it). Without this, only the handful of templates that wrote
+ * these rules themselves moved a line when Left, Center or Right was pressed.
+ */
+.tpl-text:is(.is-left, .is-center, .is-right) {
+  display: block;
+}
+.tpl-text.tpl-grow:is(.is-left, .is-center, .is-right) {
+  display: grid;
+}
+.tpl-text.is-left {
+  text-align: left;
+}
+.tpl-text.is-center {
+  text-align: center;
+}
+.tpl-text.is-right {
+  text-align: right;
 }
 
 /* ── Sizes by role: the name, the section headings, the body ──────────────────
