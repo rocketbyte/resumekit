@@ -127,6 +127,53 @@ import {
 - A photo is personal data. Store it where you store the rest of the resume, and delete it with
   the account.
 
+## A watermark
+
+A line of text laid faintly over every page: on screen, when printed, and in the PDF export.
+Two kinds share one shape (`Watermark`: `text`, `position`, `color`, `opacity`):
+
+- **The candidate's own** ("Draft", "Confidential") is `presentation.watermark`. Their client
+  writes it, like the template and the style.
+- **A host's** (for instance, on a file rendered for an account that has not paid for a clean
+  one) is the `watermarks` prop on `TemplateDocument`, `PagedSheet` and `LetterDocument`, and
+  `watermarks` on the export payload. It never lives on the presentation, because the
+  candidate's own client writes that.
+
+```tsx
+<TemplateDocument
+  resume={resume}
+  presentation={presentation} // may carry the candidate's own watermark
+  watermarks={[
+    {
+      text: 'Made with Acme',
+      position: 'bottom',
+      color: '#475569',
+      opacity: 0.5,
+    },
+  ]}
+/>
+```
+
+- **Positions:** `diagonal` (default, corner to corner), `center`, `tiled`, `top` and `bottom` (one
+  small line in the page margin). `color` is `#rrggbb`. `opacity` runs from 0.04 to 0.5: fainter
+  is invisible on paper, stronger competes with the text. `text` is one line, at most 60
+  characters. At most two marks on a page.
+- **It is a picture, not text.** Each mark is painted on a canvas and laid over the page as a
+  background. A PDF's text layer stays exactly what it was without the mark, so an applicant
+  tracking system never reads it in the middle of the candidate's experience, and it cannot be
+  selected or copied. Where there is no canvas (a server render), no mark is drawn.
+- **It sits over the page**, so a template's header band or side column cannot hide it, and it
+  takes no pointer events, so editing works under it. On paper it is a fixed layer, which the
+  browser prints on every page.
+- **Decide entitlement on your server.** A watermark is a deterrent, not a lock: anyone with a
+  PDF editor can cover a picture. What you control is which file your server renders, for whom.
+  Build the export's `watermarks` there from what you know about the account, never from the
+  request, and fix the mark's text, colour and opacity there too, so a client cannot fade it out.
+  Include the marks in any cache key for rendered files, so an account that upgrades never
+  receives a marked file from cache, and one that downgrades never receives a clean one.
+- A preview in your editor can show the same marks, so nobody is surprised by the file. It is a
+  hint, not the enforcement.
+
 ## Templates load on demand
 
 Each template, with its stylesheet, is a separate chunk that loads the first time it is drawn,

@@ -2,8 +2,9 @@ import {
   DEFAULT_TEMPLATE_ID,
   type ResumePresentation,
   type ResumeObject,
+  type Watermark,
 } from '@resumekit/schema';
-import { Suspense } from 'react';
+import { Suspense, useMemo } from 'react';
 import { TEMPLATE_RENDERERS } from './registry.js';
 import { presentedResume } from './presented.js';
 import { PagedSheet } from './PagedSheet.js';
@@ -34,6 +35,11 @@ export interface TemplateDocumentProps {
   shrinkToFit?: boolean;
   /** The page is ready to be seen — see `PagedSheetProps.onReady`. */
   onReady?: () => void;
+  /**
+   * Marks the host lays over every page, after the candidate's own
+   * `presentation.watermark` — see `ResumeExportPayload.watermarks`.
+   */
+  watermarks?: readonly Watermark[];
 }
 
 /**
@@ -58,10 +64,16 @@ export function TemplateDocument({
   sheetGap,
   shrinkToFit = false,
   onReady,
+  watermarks,
 }: TemplateDocumentProps) {
   const templateId = presentation?.template_id ?? DEFAULT_TEMPLATE_ID;
   const { Document } = TEMPLATE_RENDERERS[templateId];
   const presented = presentedResume(resume, presentation?.edits ?? []);
+  const own = presentation?.watermark;
+  const marks = useMemo(
+    () => [...(own ? [own] : []), ...(watermarks ?? [])],
+    [own, watermarks],
+  );
 
   return (
     <div className="tpl-editor tpl-editor--static">
@@ -104,6 +116,7 @@ export function TemplateDocument({
               <PagedSheet
                 onReady={onReady}
                 sheetGap={sheetGap}
+                watermarks={marks}
                 minZoom={shrinkToFit ? SHRINK_MIN : 1}
                 measureKey={JSON.stringify([
                   presentation?.style,

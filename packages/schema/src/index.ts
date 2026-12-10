@@ -1,6 +1,7 @@
 export * from './locale.js';
 export * from './resume.js';
 export * from './photo.js';
+export * from './watermark.js';
 export * from './resume-dates.js';
 export * from './collections.js';
 export * from './template.js';

@@ -135,7 +135,11 @@ async function main(): Promise<void> {
    */
   if (isLetterPayload(payload)) {
     createRoot(host).render(
-      <LetterDocument letter={payload.letter} date={payload.date} />,
+      <LetterDocument
+        letter={payload.letter}
+        date={payload.date}
+        watermarks={payload.watermarks}
+      />,
     );
     await document.fonts.ready;
     await frame();
@@ -148,6 +152,7 @@ async function main(): Promise<void> {
     <TemplateDocument
       resume={payload.resume}
       presentation={payload.presentation}
+      watermarks={payload.watermarks}
       sheetGap={PRINT_SHEET_GAP}
     />,
   );

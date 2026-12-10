@@ -11,6 +11,7 @@
 import type { Letter } from './letter.js';
 import type { ResumeObject } from './resume.js';
 import type { ResumePresentation } from './template.js';
+import type { Watermark } from './watermark.js';
 
 /** The global the shell writes and the bundle reads. */
 export const EXPORT_PAYLOAD_GLOBAL = '__CVGS_EXPORT__';
@@ -34,6 +35,17 @@ export type ExportState = 'pending' | 'ready' | 'failed';
 export interface ResumeExportPayload {
   resume: ResumeObject;
   presentation?: ResumePresentation;
+  /**
+   * Marks the HOST lays over every page, on top of the candidate's own
+   * `presentation.watermark` — for instance, on a file rendered for an account
+   * that has not paid for a clean one.
+   *
+   * Separate from the presentation on purpose: the presentation is what the
+   * candidate's own client writes, so a mark the candidate must not be able to
+   * remove cannot live there. The server that renders the file decides this
+   * list, every time, from what it knows about the account.
+   */
+  watermarks?: readonly Watermark[];
 }
 
 /**
@@ -44,6 +56,8 @@ export interface ResumeExportPayload {
 export interface LetterExportPayload {
   letter: Letter;
   date: string;
+  /** As on a resume: marks the host lays over the page. */
+  watermarks?: readonly Watermark[];
 }
 
 export type ExportPayload = ResumeExportPayload | LetterExportPayload;

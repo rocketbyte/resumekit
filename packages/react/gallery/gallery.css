@@ -78,3 +78,18 @@ body {
   overflow: auto;
   overflow-wrap: anywhere;
 }
+
+.g__mark {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 12px;
+}
+
+.g__mark input:not([type]),
+.g__mark select {
+  font: inherit;
+  padding: 3px 5px;
+}
