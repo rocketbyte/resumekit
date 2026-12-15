@@ -57,6 +57,16 @@ import { MatrixDocument } from './templates/matrix/MatrixDocument.js';
 import { CampusDocument } from './templates/campus/CampusDocument.js';
 import { CivicDocument } from './templates/civic/CivicDocument.js';
 import { DuoDocument } from './templates/duo/DuoDocument.js';
+import { FrameDocument } from './templates/frame/FrameDocument.js';
+import { HaloDocument } from './templates/halo/HaloDocument.js';
+import { ReelDocument } from './templates/reel/ReelDocument.js';
+import { FernDocument } from './templates/fern/FernDocument.js';
+import { BalanceDocument } from './templates/balance/BalanceDocument.js';
+import { PassportDocument } from './templates/passport/PassportDocument.js';
+import { BlockDocument } from './templates/block/BlockDocument.js';
+import { LabDocument } from './templates/lab/LabDocument.js';
+import { HavenDocument } from './templates/haven/HavenDocument.js';
+import { FoldDocument } from './templates/fold/FoldDocument.js';
 
 registerTemplates({
   harvard: HarvardDocument,
@@ -110,4 +120,14 @@ registerTemplates({
   campus: CampusDocument,
   civic: CivicDocument,
   duo: DuoDocument,
+  frame: FrameDocument,
+  halo: HaloDocument,
+  reel: ReelDocument,
+  fern: FernDocument,
+  balance: BalanceDocument,
+  passport: PassportDocument,
+  block: BlockDocument,
+  lab: LabDocument,
+  haven: HavenDocument,
+  fold: FoldDocument,
 });

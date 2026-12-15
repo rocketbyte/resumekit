@@ -927,6 +927,172 @@ export const TEMPLATES = {
       'Reverse-chronological sections with YYYY-MM dates',
     ],
   },
+  frame: {
+    name: 'Frame',
+    description:
+      'A formal single column for insurance, compliance, audit and ' +
+      'corporate legal operations: a fine double rule framing every sheet, ' +
+      'the name centred in a gap cut into the top of the frame over spaced ' +
+      'small capitals and one contact line, and headings centred between ' +
+      'short rules.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The frame is drawn on the page background; no text sits in it',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  halo: {
+    name: 'Halo',
+    description:
+      'A warm, centred page for customer service, retail management and ' +
+      'front-of-house roles: the photo or the initials in a soft double ' +
+      'ring at the top, the name and contact details centred beneath, every ' +
+      'heading centred between two small dots, and skills as labelled tags.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The photo is optional; without one the initials are drawn, and neither carries text an ATS would read as content',
+      'Skills under their categories as separate tags, never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  reel: {
+    name: 'Reel',
+    description:
+      'A screenplay page for film, television and media production: every ' +
+      'word in a typewriter face, the name centred in capitals like a title ' +
+      'page, headings set as sluglines, and each role a cue — the role in ' +
+      'capitals, a line of production, place and dates, and the work ' +
+      'indented as dialogue.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Headings are plain words in capitals; the slugline look adds no characters',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  fern: {
+    name: 'Fern',
+    description:
+      'A fresh page for sustainability, environment, agriculture and the ' +
+      'outdoors: a sage band with a softly rounded lower edge carrying the ' +
+      'name, the headline and a drawn sprig of leaves, italic serif ' +
+      'headings over a hairline ending in a leaf, and leaves for bullets.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column below the header, read top to bottom',
+      'The band, the sprig and the leaves are backgrounds and empty boxes; nothing decorative extracts',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  balance: {
+    name: 'Balance',
+    description:
+      'An even-handed page for project, programme and operations ' +
+      'management: the name and the headline on one baseline over a full ' +
+      'rule, and a body of two equal columns parted by a hairline — the ' +
+      'work history in one, everything that supports it in the other — ' +
+      'under headings opened by a small bracket.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns in document order: the work history first, then the supporting sections',
+      'The bracket and the column rule are borders; nothing decorative extracts',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  passport: {
+    name: 'Passport',
+    description:
+      'A page for translators, interpreters, international relations, ' +
+      'travel and tourism: the header as a passport data page — a tinted ' +
+      'panel with fine rings, the photo or the initials in a rounded frame, ' +
+      'a band of drawn chevrons along its foot — and the languages straight ' +
+      'after the summary.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column below the header, read top to bottom',
+      'The chevron band and the rings are drawn backgrounds; they carry no characters',
+      'Languages as a name and a level word, the meter drawn beside them',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  block: {
+    name: 'Block',
+    description:
+      'A bold, neo-brutalist page for creative technologists, product ' +
+      'designers and developers: the name on a flat highlighter block, ' +
+      'every heading a black tab, and every role, degree and entry in a box ' +
+      'with a heavy border and a hard offset shadow, each role closing with ' +
+      'its stack.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'Boxes and shadows are borders; the text inside them is plain and in reading order',
+      'Each role closes with its tools on a plain line of their own; skills are separate tags',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  lab: {
+    name: 'Lab',
+    description:
+      'A lab notebook for science, pharma, biotech and research roles: a ' +
+      'red margin line down every sheet, the header on faint graph paper, ' +
+      'the dates of every entry in the margin left of the line, and the ' +
+      'work written to its right under headings in small capitals.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom; each entry reads dates, role, organisation, then the work',
+      'The margin line and the graph paper are backgrounds; nothing decorative extracts',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  haven: {
+    name: 'Haven',
+    description:
+      'A gentle page for counselling, social work, psychology and care: a ' +
+      'pale lavender column at the right with a softly rounded top carrying ' +
+      'the photo or the initials, the contact details and the supporting ' +
+      'sections, beside the name, the summary and the work history under ' +
+      'softly underlined headings.',
+    page: 'letter',
+    columns: 2,
+    ats: [
+      'Two columns in document order: the work history first, then the supporting column',
+      'The tinted column is a background; its text is plain and dark on a pale ground',
+      'Skills as one keyword per line under their categories — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
+  fold: {
+    name: 'Fold',
+    description:
+      'A crisp page for executive and personal assistants, office managers ' +
+      'and administrators: the top corner of the page folded down like a ' +
+      'note, the name over a slate headline, the contact details as a row ' +
+      'of quiet pills, and a small folded tab before every heading.',
+    page: 'letter',
+    columns: 1,
+    ats: [
+      'Single column, read top to bottom',
+      'The folded corner, the pills and the tabs are drawn; nothing decorative extracts',
+      'Skills under their categories, one keyword per extracted unit — never a comma run',
+      'Reverse-chronological sections with YYYY-MM dates',
+    ],
+  },
 } as const;
 
 export type TemplateId = keyof typeof TEMPLATES;

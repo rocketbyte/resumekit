@@ -219,6 +219,30 @@ const LOADERS: Record<TemplateId, () => Promise<DocumentComponent>> = {
     import('./templates/civic/CivicDocument.js').then((m) => m.CivicDocument),
   duo: () =>
     import('./templates/duo/DuoDocument.js').then((m) => m.DuoDocument),
+  frame: () =>
+    import('./templates/frame/FrameDocument.js').then((m) => m.FrameDocument),
+  halo: () =>
+    import('./templates/halo/HaloDocument.js').then((m) => m.HaloDocument),
+  reel: () =>
+    import('./templates/reel/ReelDocument.js').then((m) => m.ReelDocument),
+  fern: () =>
+    import('./templates/fern/FernDocument.js').then((m) => m.FernDocument),
+  balance: () =>
+    import('./templates/balance/BalanceDocument.js').then(
+      (m) => m.BalanceDocument,
+    ),
+  passport: () =>
+    import('./templates/passport/PassportDocument.js').then(
+      (m) => m.PassportDocument,
+    ),
+  block: () =>
+    import('./templates/block/BlockDocument.js').then((m) => m.BlockDocument),
+  lab: () =>
+    import('./templates/lab/LabDocument.js').then((m) => m.LabDocument),
+  haven: () =>
+    import('./templates/haven/HavenDocument.js').then((m) => m.HavenDocument),
+  fold: () =>
+    import('./templates/fold/FoldDocument.js').then((m) => m.FoldDocument),
 };
 
 const loaded = new Map<TemplateId, DocumentComponent>();

@@ -1,0 +1,310 @@
+/*
+ * Lab: a lab notebook for science, pharma, biotech and research roles.
+ *
+ * A red margin line runs down every sheet the document runs to (a gradient
+ * on the sheet-tall body, so it is as long as the paper, not the text). The
+ * header sits on faint graph paper; every entry puts its dates in the margin,
+ * left of the line, and its work to the right of it, under headings in small
+ * capitals. Line and grid are backgrounds: nothing extracts.
+ */
+.tpl-lab {
+  --tpl-heading-gap: calc(7pt * var(--lb-scale) * var(--lb-density));
+  --tpl-space-unit: calc(2pt * var(--lb-scale) * var(--lb-density));
+  --tpl-space-margin: var(--lb-margin);
+  --tpl-marker: calc(10pt * var(--lb-scale));
+
+  --lb-scale: 1;
+  --lb-density: 1;
+  --lb-ink: #1c2430;
+  --lb-font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --lb-accent: #0f5c7a;
+  --lb-muted: #5f6b78;
+  --lb-line: #d4dde6;
+  --lb-margin: 0.55in;
+  --lb-red: #d94f4f;
+  --lb-gutter: calc(92pt * var(--lb-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.55in var(--lb-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--lb-ink);
+  font-family: var(--lb-font);
+  font-size: calc(9.2pt * var(--lb-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-lab__section {
+  margin-top: calc(
+    calc(16pt * var(--lb-scale) * var(--lb-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-lab__head + .tpl-lab__section {
+  margin-top: calc(
+    calc(18pt * var(--lb-scale) * var(--lb-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-lab__section + .tpl-lab__section {
+  margin-top: calc(
+    calc(15pt * var(--lb-scale) * var(--lb-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-lab__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--lb-accent);
+  font-size: calc(10.5pt * var(--lb-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-lab__prose {
+  margin: 0;
+}
+
+.tpl-lab__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-lab__entry {
+  margin-top: calc(
+    calc(10pt * var(--lb-scale) * var(--lb-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-lab__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-lab__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--lb-scale));
+}
+
+.tpl-lab__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--lb-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-lab__dates {
+  flex: none;
+  margin: 0;
+  color: var(--lb-muted);
+  font-size: calc(8.8pt * var(--lb-scale));
+  white-space: nowrap;
+}
+
+.tpl-lab__org {
+  margin: calc(1pt * var(--lb-scale)) 0 0;
+  color: var(--lb-accent);
+  font-weight: 700;
+}
+
+.tpl-lab__where {
+  color: var(--lb-muted);
+  font-weight: 400;
+}
+
+.tpl-lab .tpl-bullets {
+  margin: calc(4pt * var(--lb-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-lab .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-lab__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--lb-scale));
+}
+
+.tpl-lab .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--lb-scale));
+  height: calc(3.6pt * var(--lb-scale));
+  margin-top: calc(5.4pt * var(--lb-scale));
+  border-radius: 50%;
+  background: var(--lb-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-lab__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--lb-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-lab {
+  --tpl-skill-grid-label: calc(112pt * var(--lb-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--lb-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--lb-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--lb-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--lb-scale) * var(--lb-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--lb-accent);
+  --tpl-described-gap: calc(8pt * var(--lb-scale) * var(--lb-density));
+  --tpl-described-span: calc(18pt * var(--lb-scale));
+  --tpl-described-lead: calc(1pt * var(--lb-scale));
+  --tpl-described-title-ink: var(--lb-accent);
+  --tpl-language-name: calc(112pt * var(--lb-scale));
+  --tpl-language-gap: calc(12pt * var(--lb-scale));
+  --tpl-language-lead: calc(3pt * var(--lb-scale) * var(--lb-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--lb-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--lb-scale));
+  --tpl-language-meter-ink: var(--lb-accent);
+}
+
+.tpl-lab .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-lab .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-lab {
+  padding: 0.55in var(--lb-margin);
+}
+
+.tpl-lab__sheet {
+  box-sizing: border-box;
+  margin: -0.55in calc(-1 * var(--lb-margin));
+  padding: 0.55in var(--lb-margin) 0.55in
+    calc(var(--lb-margin) + var(--lb-gutter) + calc(14pt * var(--lb-scale)));
+  background: linear-gradient(var(--lb-red), var(--lb-red))
+    calc(var(--lb-margin) + var(--lb-gutter) + calc(4pt * var(--lb-scale))) 0 /
+    calc(0.9pt * var(--lb-scale)) 100% no-repeat;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* Everything right of the line is inset by the date gutter as well as the
+   page margin: its controls stand outside the paper, clear of the dates. */
+.tpl-lab__sheet {
+  --tpl-rail-right: calc(
+    100% + var(--lb-margin) + var(--lb-gutter) + 14pt * var(--lb-scale) + 12px
+  );
+}
+
+/* ── Header on graph paper ──────────────────────────────────────────────── */
+
+.tpl-lab__head {
+  margin: -0.55in calc(-1 * var(--lb-margin)) 0
+    calc(
+      -1 * (var(--lb-margin) + var(--lb-gutter) + calc(14pt * var(--lb-scale)))
+    );
+  padding: 0.5in var(--lb-margin) calc(16pt * var(--lb-scale))
+    calc(var(--lb-margin) + var(--lb-gutter) + calc(14pt * var(--lb-scale)));
+  border-bottom: calc(0.8pt * var(--lb-scale)) solid var(--lb-line);
+  background:
+    linear-gradient(var(--lb-red), var(--lb-red))
+      calc(var(--lb-margin) + var(--lb-gutter) + calc(4pt * var(--lb-scale)))
+      0 / calc(0.9pt * var(--lb-scale)) 100% no-repeat,
+    linear-gradient(
+        to right,
+        color-mix(in srgb, var(--lb-accent) 10%, transparent)
+          calc(0.6pt * var(--lb-scale)),
+        transparent calc(0.6pt * var(--lb-scale))
+      )
+      0 0 / calc(9pt * var(--lb-scale)) calc(9pt * var(--lb-scale)),
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--lb-accent) 10%, transparent)
+          calc(0.6pt * var(--lb-scale)),
+        transparent calc(0.6pt * var(--lb-scale))
+      )
+      0 0 / calc(9pt * var(--lb-scale)) calc(9pt * var(--lb-scale)),
+    #fbfdfe;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-lab__name {
+  margin: 0;
+  font-size: calc(24pt * var(--lb-scale));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tpl-lab__headline {
+  margin: calc(4pt * var(--lb-scale)) 0 0;
+  color: var(--lb-accent);
+  font-size: calc(10.5pt * var(--lb-scale));
+  font-weight: 700;
+}
+
+.tpl-lab__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2pt * var(--lb-scale)) calc(14pt * var(--lb-scale));
+  margin: calc(7pt * var(--lb-scale)) 0 0;
+  color: var(--lb-muted);
+  font-size: calc(8.7pt * var(--lb-scale));
+}
+
+/* ── Headings ───────────────────────────────────────────────────────────── */
+
+.tpl-lab__heading {
+  font-size: calc(11pt * var(--lb-scale));
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+
+/* ── Entries: the dates in the margin ───────────────────────────────────── */
+
+.tpl-lab__entry {
+  position: relative;
+}
+
+.tpl-lab__entry > .tpl-lab__dates {
+  position: absolute;
+  top: calc(1pt * var(--lb-scale));
+  right: calc(100% + calc(14pt * var(--lb-scale)));
+  width: var(--lb-gutter);
+  color: var(--lb-muted);
+  font-size: calc(8.2pt * var(--lb-scale));
+  line-height: 1.35;
+  text-align: right;
+  white-space: normal;
+}
+
+.tpl-lab__body {
+  min-width: 0;
+}
+
+.tpl-lab__title {
+  font-size: calc(10.2pt * var(--lb-scale));
+}
+
+/* The header runs to the paper's edge, so its controls sit just beyond it. */
+.tpl-lab__head {
+  --tpl-rail-right: calc(100% + 12px);
+}

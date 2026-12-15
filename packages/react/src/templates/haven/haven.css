@@ -1,0 +1,299 @@
+/*
+ * Haven: a gentle page for counselling, social work, psychology and care.
+ *
+ * A pale lavender column at the right, its top corner softly rounded,
+ * carries the photo or the initials in a rounded square, the contact details
+ * and the supporting sections; the name, the summary and the work history sit
+ * beside it. Headings carry a soft rounded underline. The column is a
+ * background on a grid item stretched to every sheet (`tpl-sheet-tall`): its
+ * text is plain and dark on a pale ground.
+ */
+.tpl-haven {
+  --tpl-heading-gap: calc(7pt * var(--hv-scale) * var(--hv-density));
+  --tpl-space-unit: calc(2pt * var(--hv-scale) * var(--hv-density));
+  --tpl-space-margin: var(--hv-margin);
+  --tpl-marker: calc(10pt * var(--hv-scale));
+
+  --hv-scale: 1;
+  --hv-density: 1;
+  --hv-ink: #2b2838;
+  --hv-font: 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
+  --hv-accent: #6b5aa6;
+  --hv-muted: #6c6880;
+  --hv-line: #e3def2;
+  --hv-margin: 0.55in;
+  --hv-pale: #f3f0fa;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0 var(--hv-margin) 0;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--hv-ink);
+  font-family: var(--hv-font);
+  font-size: calc(9.3pt * var(--hv-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-haven__section {
+  margin-top: calc(
+    calc(16pt * var(--hv-scale) * var(--hv-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-haven__head + .tpl-haven__section {
+  margin-top: calc(
+    calc(18pt * var(--hv-scale) * var(--hv-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-haven__section + .tpl-haven__section {
+  margin-top: calc(
+    calc(15pt * var(--hv-scale) * var(--hv-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-haven__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--hv-accent);
+  font-size: calc(10.5pt * var(--hv-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-haven__prose {
+  margin: 0;
+}
+
+.tpl-haven__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-haven__entry {
+  margin-top: calc(
+    calc(10pt * var(--hv-scale) * var(--hv-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-haven__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-haven__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--hv-scale));
+}
+
+.tpl-haven__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--hv-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-haven__dates {
+  flex: none;
+  margin: 0;
+  color: var(--hv-muted);
+  font-size: calc(8.8pt * var(--hv-scale));
+  white-space: nowrap;
+}
+
+.tpl-haven__org {
+  margin: calc(1pt * var(--hv-scale)) 0 0;
+  color: var(--hv-accent);
+  font-weight: 700;
+}
+
+.tpl-haven__where {
+  color: var(--hv-muted);
+  font-weight: 400;
+}
+
+.tpl-haven .tpl-bullets {
+  margin: calc(4pt * var(--hv-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-haven .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-haven__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--hv-scale));
+}
+
+.tpl-haven .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--hv-scale));
+  height: calc(3.6pt * var(--hv-scale));
+  margin-top: calc(5.4pt * var(--hv-scale));
+  border-radius: 50%;
+  background: var(--hv-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-haven__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--hv-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-haven {
+  --tpl-skill-grid-label: calc(112pt * var(--hv-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--hv-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--hv-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--hv-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--hv-scale) * var(--hv-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--hv-accent);
+  --tpl-described-gap: calc(8pt * var(--hv-scale) * var(--hv-density));
+  --tpl-described-span: calc(18pt * var(--hv-scale));
+  --tpl-described-lead: calc(1pt * var(--hv-scale));
+  --tpl-described-title-ink: var(--hv-accent);
+  --tpl-language-name: calc(112pt * var(--hv-scale));
+  --tpl-language-gap: calc(12pt * var(--hv-scale));
+  --tpl-language-lead: calc(3pt * var(--hv-scale) * var(--hv-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--hv-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--hv-scale));
+  --tpl-language-meter-ink: var(--hv-accent);
+}
+
+.tpl-haven .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-haven .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-haven {
+  padding: 0;
+}
+
+.tpl-haven__body {
+  display: grid;
+  grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+}
+
+.tpl-haven__main {
+  min-width: 0;
+  padding: 0.55in calc(22pt * var(--hv-scale)) 0.55in var(--hv-margin);
+}
+
+.tpl-haven__aside {
+  min-width: 0;
+  padding: 0.55in var(--hv-margin) 0.55in calc(18pt * var(--hv-scale));
+  border-radius: calc(28pt * var(--hv-scale)) 0 0 0;
+  background: var(--hv-pale);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--hv-margin) * 0.4);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-haven__name {
+  margin: 0;
+  color: var(--hv-accent);
+  font-size: calc(26pt * var(--hv-scale));
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.tpl-haven__headline {
+  margin: calc(4pt * var(--hv-scale)) 0 0;
+  color: var(--hv-muted);
+  font-size: calc(11pt * var(--hv-scale));
+}
+
+.tpl-haven__avatar {
+  --tpl-avatar-size: calc(84pt * var(--hv-scale));
+  --tpl-avatar-text: calc(26pt * var(--hv-scale));
+
+  margin: 0 0 calc(14pt * var(--hv-scale));
+  border: 0;
+  border-radius: calc(18pt * var(--hv-scale));
+  background: #ffffff;
+  color: var(--hv-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-haven__contact {
+  --tpl-contact-icon-ink: var(--hv-accent);
+  --tpl-contact-icon-size: calc(8.4pt * var(--hv-scale));
+  --tpl-contact-icon-gap: calc(5pt * var(--hv-scale));
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(4pt * var(--hv-scale));
+  margin: 0;
+  font-size: calc(8.7pt * var(--hv-scale));
+  overflow-wrap: anywhere;
+}
+
+.tpl-haven__contact > * {
+  margin: 0;
+}
+
+.tpl-haven__aside .tpl-haven__section:first-of-type,
+.tpl-haven__contact + .tpl-haven__section {
+  margin-top: calc(calc(18pt * var(--hv-scale)) + var(--tpl-space-height, 0px));
+}
+
+/* ── Headings: a soft rounded underline ─────────────────────────────────── */
+
+.tpl-haven__heading {
+  display: inline-block;
+  padding: 0 calc(2pt * var(--hv-scale));
+  background: linear-gradient(
+      color-mix(in srgb, var(--hv-accent) 22%, transparent),
+      color-mix(in srgb, var(--hv-accent) 22%, transparent)
+    )
+    0 88% / 100% 38% no-repeat;
+  border-radius: calc(4pt * var(--hv-scale));
+  font-size: calc(11pt * var(--hv-scale));
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-haven__aside .tpl-bullets {
+  margin-top: 0;
+}
+
+.tpl-haven__aside .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--hv-scale));
+}
+
+.tpl-haven {
+  --tpl-language-name: calc(52pt * var(--hv-scale));
+  --tpl-language-gap: calc(5pt * var(--hv-scale));
+  --tpl-language-step: calc(4.5pt * var(--hv-scale));
+  --tpl-language-step-gap: calc(2pt * var(--hv-scale));
+  --tpl-skill-grid-label: calc(70pt * var(--hv-scale));
+}

@@ -1,0 +1,301 @@
+/*
+ * Block: a bold, neo-brutalist page for creative technologists, product
+ * designers and developers.
+ *
+ * Flat colour and heavy black lines: the name on a highlighter block, every
+ * heading a black tab, and every role, degree and entry in a box with a heavy
+ * border and a hard offset shadow. Each box is an entry, which the paginator
+ * keeps whole, so a box is never cut by the page. Each role closes with its
+ * stack. Boxes, shadows and blocks are borders and backgrounds: nothing
+ * extracts.
+ */
+.tpl-block {
+  --tpl-heading-gap: calc(7pt * var(--bk-scale) * var(--bk-density));
+  --tpl-space-unit: calc(2pt * var(--bk-scale) * var(--bk-density));
+  --tpl-space-margin: var(--bk-margin);
+  --tpl-marker: calc(10pt * var(--bk-scale));
+
+  --bk-scale: 1;
+  --bk-density: 1;
+  --bk-ink: #111111;
+  --bk-font: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --bk-accent: #111111;
+  --bk-muted: #4a4a4a;
+  --bk-line: #111111;
+  --bk-margin: 0.6in;
+  --bk-pop: #ffd84d;
+  --bk-edge: calc(1.6pt * var(--bk-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.5in var(--bk-margin) 0.5in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--bk-ink);
+  font-family: var(--bk-font);
+  font-size: calc(9.2pt * var(--bk-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-block__section {
+  margin-top: calc(
+    calc(16pt * var(--bk-scale) * var(--bk-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-block__head + .tpl-block__section {
+  margin-top: calc(
+    calc(18pt * var(--bk-scale) * var(--bk-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-block__section + .tpl-block__section {
+  margin-top: calc(
+    calc(15pt * var(--bk-scale) * var(--bk-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-block__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--bk-accent);
+  font-size: calc(10.5pt * var(--bk-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-block__prose {
+  margin: 0;
+}
+
+.tpl-block__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-block__entry {
+  margin-top: calc(
+    calc(10pt * var(--bk-scale) * var(--bk-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-block__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-block__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--bk-scale));
+}
+
+.tpl-block__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--bk-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-block__dates {
+  flex: none;
+  margin: 0;
+  color: var(--bk-muted);
+  font-size: calc(8.8pt * var(--bk-scale));
+  white-space: nowrap;
+}
+
+.tpl-block__org {
+  margin: calc(1pt * var(--bk-scale)) 0 0;
+  color: var(--bk-accent);
+  font-weight: 700;
+}
+
+.tpl-block__where {
+  color: var(--bk-muted);
+  font-weight: 400;
+}
+
+.tpl-block .tpl-bullets {
+  margin: calc(4pt * var(--bk-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-block .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-block__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--bk-scale));
+}
+
+.tpl-block .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--bk-scale));
+  height: calc(3.6pt * var(--bk-scale));
+  margin-top: calc(5.4pt * var(--bk-scale));
+  border-radius: 50%;
+  background: var(--bk-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-block__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--bk-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-block {
+  --tpl-skill-grid-label: calc(112pt * var(--bk-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--bk-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--bk-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--bk-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--bk-scale) * var(--bk-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--bk-accent);
+  --tpl-described-gap: calc(8pt * var(--bk-scale) * var(--bk-density));
+  --tpl-described-span: calc(18pt * var(--bk-scale));
+  --tpl-described-lead: calc(1pt * var(--bk-scale));
+  --tpl-described-title-ink: var(--bk-accent);
+  --tpl-language-name: calc(112pt * var(--bk-scale));
+  --tpl-language-gap: calc(12pt * var(--bk-scale));
+  --tpl-language-lead: calc(3pt * var(--bk-scale) * var(--bk-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--bk-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--bk-scale));
+  --tpl-language-meter-ink: var(--bk-accent);
+}
+
+.tpl-block .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-block .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-block__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(16pt * var(--bk-scale));
+}
+
+.tpl-block__identity {
+  min-width: 0;
+}
+
+.tpl-block__name {
+  display: inline;
+  margin: 0;
+  padding: 0 calc(6pt * var(--bk-scale));
+  background: var(--bk-pop);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-size: calc(28pt * var(--bk-scale));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-block__headline {
+  margin: calc(8pt * var(--bk-scale)) 0 0;
+  font-size: calc(11pt * var(--bk-scale));
+  font-weight: 700;
+}
+
+.tpl-block__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  font-size: calc(8.8pt * var(--bk-scale));
+  text-align: right;
+}
+
+.tpl-block__contact .tpl-text__link {
+  text-decoration: underline;
+  text-decoration-thickness: calc(1pt * var(--bk-scale));
+}
+
+/* ── Headings: black tabs ───────────────────────────────────────────────── */
+
+.tpl-block__heading {
+  display: inline-block;
+  margin-bottom: var(--tpl-heading-gap);
+  padding: calc(2pt * var(--bk-scale)) calc(8pt * var(--bk-scale));
+  background: var(--bk-ink);
+  color: #ffffff;
+  font-size: calc(9.4pt * var(--bk-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Boxes ──────────────────────────────────────────────────────────────── */
+
+.tpl-block__entry {
+  padding: calc(8pt * var(--bk-scale)) calc(10pt * var(--bk-scale));
+  border: var(--bk-edge) solid var(--bk-ink);
+  box-shadow: calc(4pt * var(--bk-scale)) calc(4pt * var(--bk-scale)) 0
+    var(--bk-ink);
+  margin-right: calc(4pt * var(--bk-scale));
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-block__org {
+  color: var(--bk-muted);
+}
+
+.tpl-block__dates {
+  padding: 0 calc(4pt * var(--bk-scale));
+  background: var(--bk-pop);
+  color: var(--bk-ink);
+  font-weight: 700;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-block .tpl-bullet::before {
+  width: calc(4pt * var(--bk-scale));
+  height: calc(4pt * var(--bk-scale));
+  border-radius: 0;
+}
+
+.tpl-block__stack {
+  margin: calc(6pt * var(--bk-scale)) 0 0;
+  padding-top: calc(4pt * var(--bk-scale));
+  border-top: calc(0.9pt * var(--bk-scale)) dashed var(--bk-ink);
+  color: var(--bk-muted);
+  font-size: calc(8.4pt * var(--bk-scale));
+  font-weight: 700;
+}
+
+.tpl-block {
+  --tpl-keyword-line: var(--bk-ink);
+  --tpl-keyword-rule: calc(1.6pt * var(--bk-scale));
+  --tpl-keyword-weight: 700;
+}

@@ -1,0 +1,110 @@
+# Frame: a formal single column for insurance, compliance, audit and corporate
+# legal operations. A fine double rule frames every sheet the document runs
+# to; the name stands centred in a gap cut into the top of the frame, over the
+# headline in spaced small capitals and one centred contact line; headings
+# are centred small capitals between short rules.
+id: frame
+component: Frame
+prefix: tpl-frame
+styleKey: fr
+
+layout:
+  - stack:
+      - stack:
+          - name
+          - headline
+          - { contact: [phone, email, links, location], class: contact }
+        tag: header
+        class: head
+        block: true
+      - summary
+      - experience
+      - { section: skills, groups: grid }
+      - education
+      - { section: certifications, as: bullets, class: listed, split: true }
+      - achievements
+      - languages
+      - courses
+      - { section: passions, title: interests }
+      - custom
+    class: sheet
+    kit: [tpl-sheet-tall]
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: dates
+            children:
+              - { field: start }
+              - { text: ' – ' }
+              - { field: end }
+      - tag: p
+        class: org
+        children:
+          - { field: company }
+          - { separator: ' · ', between: [company, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+      - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: dates
+            children:
+              - { field: start, optional: true }
+              - { separator: ' – ', between: [start, end] }
+              - { field: end, optional: true }
+      - tag: p
+        class: org
+        children:
+          - { field: school }
+          - { separator: ' · ', between: [school, location] }
+          - {
+              tag: span,
+              class: where,
+              children: [{ field: location, optional: true }],
+            }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: div
+        class: top
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - {
+              tag: p,
+              class: dates,
+              children: [{ field: detail, optional: true }],
+            }
+      - { bullets: bullets }

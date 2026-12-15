@@ -1,0 +1,285 @@
+/*
+ * Halo: a warm, centred page for customer service, retail management and
+ * front-of-house roles.
+ *
+ * The photo, or the initials, in a soft double ring at the top of the page;
+ * the name, the headline and the contact details centred beneath it; every
+ * heading centred between two small dots. The entries themselves read left to
+ * right, as a recruiter scans them. Rings and dots are borders and empty
+ * boxes: nothing extracts.
+ */
+.tpl-halo {
+  --tpl-heading-gap: calc(7pt * var(--hl-scale) * var(--hl-density));
+  --tpl-space-unit: calc(2pt * var(--hl-scale) * var(--hl-density));
+  --tpl-space-margin: var(--hl-margin);
+  --tpl-marker: calc(10pt * var(--hl-scale));
+
+  --hl-scale: 1;
+  --hl-density: 1;
+  --hl-ink: #2a2522;
+  --hl-font: 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
+  --hl-accent: #c2563a;
+  --hl-muted: #7a6f69;
+  --hl-line: #ead9d2;
+  --hl-margin: 0.6in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.5in var(--hl-margin) 0.5in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--hl-ink);
+  font-family: var(--hl-font);
+  font-size: calc(9.5pt * var(--hl-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-halo__section {
+  margin-top: calc(
+    calc(16pt * var(--hl-scale) * var(--hl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-halo__head + .tpl-halo__section {
+  margin-top: calc(
+    calc(18pt * var(--hl-scale) * var(--hl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-halo__section + .tpl-halo__section {
+  margin-top: calc(
+    calc(15pt * var(--hl-scale) * var(--hl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-halo__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--hl-accent);
+  font-size: calc(10.5pt * var(--hl-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-halo__prose {
+  margin: 0;
+}
+
+.tpl-halo__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-halo__entry {
+  margin-top: calc(
+    calc(10pt * var(--hl-scale) * var(--hl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-halo__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-halo__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--hl-scale));
+}
+
+.tpl-halo__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--hl-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-halo__dates {
+  flex: none;
+  margin: 0;
+  color: var(--hl-muted);
+  font-size: calc(8.8pt * var(--hl-scale));
+  white-space: nowrap;
+}
+
+.tpl-halo__org {
+  margin: calc(1pt * var(--hl-scale)) 0 0;
+  color: var(--hl-accent);
+  font-weight: 700;
+}
+
+.tpl-halo__where {
+  color: var(--hl-muted);
+  font-weight: 400;
+}
+
+.tpl-halo .tpl-bullets {
+  margin: calc(4pt * var(--hl-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-halo .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-halo__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--hl-scale));
+}
+
+.tpl-halo .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--hl-scale));
+  height: calc(3.6pt * var(--hl-scale));
+  margin-top: calc(5.4pt * var(--hl-scale));
+  border-radius: 50%;
+  background: var(--hl-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-halo__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--hl-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-halo {
+  --tpl-skill-grid-label: calc(112pt * var(--hl-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--hl-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--hl-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--hl-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--hl-scale) * var(--hl-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--hl-accent);
+  --tpl-described-gap: calc(8pt * var(--hl-scale) * var(--hl-density));
+  --tpl-described-span: calc(18pt * var(--hl-scale));
+  --tpl-described-lead: calc(1pt * var(--hl-scale));
+  --tpl-described-title-ink: var(--hl-accent);
+  --tpl-language-name: calc(112pt * var(--hl-scale));
+  --tpl-language-gap: calc(12pt * var(--hl-scale));
+  --tpl-language-lead: calc(3pt * var(--hl-scale) * var(--hl-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--hl-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--hl-scale));
+  --tpl-language-meter-ink: var(--hl-accent);
+}
+
+.tpl-halo .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-halo .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-halo__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tpl-halo__avatar {
+  --tpl-avatar-size: calc(74pt * var(--hl-scale));
+  --tpl-avatar-text: calc(24pt * var(--hl-scale));
+
+  border: calc(2pt * var(--hl-scale)) solid var(--hl-accent);
+  box-shadow:
+    0 0 0 calc(4pt * var(--hl-scale)) #ffffff,
+    0 0 0 calc(5.2pt * var(--hl-scale)) var(--hl-line);
+  background: color-mix(in srgb, var(--hl-accent) 8%, #ffffff);
+  color: var(--hl-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-halo__name {
+  margin: calc(12pt * var(--hl-scale)) 0 0;
+  font-size: calc(25pt * var(--hl-scale));
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+.tpl-halo__headline {
+  margin: calc(3pt * var(--hl-scale)) 0 0;
+  color: var(--hl-accent);
+  font-size: calc(10.5pt * var(--hl-scale));
+  font-weight: 700;
+}
+
+.tpl-halo__contact {
+  --tpl-contact-icon-ink: var(--hl-accent);
+  --tpl-contact-icon-size: calc(8.5pt * var(--hl-scale));
+  --tpl-contact-icon-gap: calc(4pt * var(--hl-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(3pt * var(--hl-scale)) calc(14pt * var(--hl-scale));
+  margin: calc(8pt * var(--hl-scale)) 0 0;
+  color: var(--hl-muted);
+  font-size: calc(8.8pt * var(--hl-scale));
+}
+
+/* ── Headings: centred between two small dots ───────────────────────────── */
+
+.tpl-halo__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(9pt * var(--hl-scale));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: calc(9.8pt * var(--hl-scale));
+}
+
+.tpl-halo__heading::before,
+.tpl-halo__heading::after {
+  content: '';
+  flex: none;
+  width: calc(4.5pt * var(--hl-scale));
+  height: calc(4.5pt * var(--hl-scale));
+  border-radius: 50%;
+  background: var(--hl-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-halo__section {
+  padding-top: calc(2pt * var(--hl-scale));
+}
+
+.tpl-halo > .tpl-halo__section:not(:first-of-type) > .tpl-halo__heading {
+  padding-top: calc(10pt * var(--hl-scale));
+  border-top: calc(0.8pt * var(--hl-scale)) solid var(--hl-line);
+}
+
+.tpl-halo__prose {
+  text-align: center;
+}
+
+.tpl-halo {
+  --tpl-skill-tags-label-ink: var(--hl-accent);
+  --tpl-skill-tags-label-weight: 700;
+  --tpl-skill-tags-rhythm: calc(8pt * var(--hl-scale));
+  --tpl-keyword-line: var(--hl-line);
+}
