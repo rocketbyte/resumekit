@@ -1,0 +1,285 @@
+/*
+ * Reel: a screenplay page for film, television and media production.
+ *
+ * Every word in a typewriter face, set as a script is: the name centred in
+ * capitals and underlined like a title page; headings as sluglines (capitals,
+ * flush left, the faint rule of a scene break after them); each role a cue,
+ * the role in capitals at the character indent, a parenthetical line beneath
+ * it, and the work indented as dialogue. The face has one weight, as a
+ * typewriter does: emphasis is capitals and underline, never bold.
+ */
+.tpl-reel {
+  --tpl-heading-gap: calc(7pt * var(--re-scale) * var(--re-density));
+  --tpl-space-unit: calc(2pt * var(--re-scale) * var(--re-density));
+  --tpl-space-margin: var(--re-margin);
+  --tpl-marker: calc(10pt * var(--re-scale));
+
+  --re-scale: 1;
+  --re-density: 1;
+  --re-ink: #161616;
+  --re-font: 'Latin Modern Mono', 'Inconsolata', 'Courier New', monospace;
+  --re-accent: #161616;
+  --re-muted: #555555;
+  --re-line: #bdbdbd;
+  --re-margin: 0.85in;
+  --re-cue: calc(1.6pt * var(--re-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.7in var(--re-margin) 0.7in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--re-ink);
+  font-family: var(--re-font);
+  font-size: calc(9.4pt * var(--re-scale));
+  line-height: 1.42;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-reel__section {
+  margin-top: calc(
+    calc(16pt * var(--re-scale) * var(--re-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-reel__head + .tpl-reel__section {
+  margin-top: calc(
+    calc(18pt * var(--re-scale) * var(--re-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-reel__section + .tpl-reel__section {
+  margin-top: calc(
+    calc(15pt * var(--re-scale) * var(--re-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-reel__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--re-accent);
+  font-size: calc(10.5pt * var(--re-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-reel__prose {
+  margin: 0;
+}
+
+.tpl-reel__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-reel__entry {
+  margin-top: calc(
+    calc(10pt * var(--re-scale) * var(--re-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-reel__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-reel__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--re-scale));
+}
+
+.tpl-reel__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--re-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-reel__dates {
+  flex: none;
+  margin: 0;
+  color: var(--re-muted);
+  font-size: calc(8.8pt * var(--re-scale));
+  white-space: nowrap;
+}
+
+.tpl-reel__org {
+  margin: calc(1pt * var(--re-scale)) 0 0;
+  color: var(--re-accent);
+  font-weight: 700;
+}
+
+.tpl-reel__where {
+  color: var(--re-muted);
+  font-weight: 400;
+}
+
+.tpl-reel .tpl-bullets {
+  margin: calc(4pt * var(--re-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-reel .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-reel__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--re-scale));
+}
+
+.tpl-reel .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--re-scale));
+  height: calc(3.6pt * var(--re-scale));
+  margin-top: calc(5.4pt * var(--re-scale));
+  border-radius: 50%;
+  background: var(--re-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-reel__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--re-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-reel {
+  --tpl-skill-grid-label: calc(112pt * var(--re-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--re-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--re-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--re-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--re-scale) * var(--re-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--re-accent);
+  --tpl-described-gap: calc(8pt * var(--re-scale) * var(--re-density));
+  --tpl-described-span: calc(18pt * var(--re-scale));
+  --tpl-described-lead: calc(1pt * var(--re-scale));
+  --tpl-described-title-ink: var(--re-accent);
+  --tpl-language-name: calc(112pt * var(--re-scale));
+  --tpl-language-gap: calc(12pt * var(--re-scale));
+  --tpl-language-lead: calc(3pt * var(--re-scale) * var(--re-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--re-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--re-scale));
+  --tpl-language-meter-ink: var(--re-accent);
+}
+
+.tpl-reel .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-reel .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-reel,
+.tpl-reel * {
+  font-weight: 400 !important;
+}
+
+/* ── Title page ─────────────────────────────────────────────────────────── */
+
+.tpl-reel__head {
+  text-align: center;
+}
+
+.tpl-reel__name {
+  margin: 0;
+  font-size: calc(15pt * var(--re-scale));
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-decoration-thickness: calc(0.8pt * var(--re-scale));
+  text-underline-offset: calc(3pt * var(--re-scale));
+  text-transform: uppercase;
+}
+
+.tpl-reel__headline {
+  margin: calc(10pt * var(--re-scale)) 0 0;
+}
+
+.tpl-reel__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 calc(16pt * var(--re-scale));
+  margin: calc(10pt * var(--re-scale)) 0 0;
+  color: var(--re-muted);
+  font-size: calc(8.8pt * var(--re-scale));
+}
+
+/* ── Sluglines ──────────────────────────────────────────────────────────── */
+
+.tpl-reel__heading {
+  display: flex;
+  align-items: baseline;
+  gap: calc(10pt * var(--re-scale));
+  font-size: calc(9.8pt * var(--re-scale));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tpl-reel__heading::after {
+  content: '';
+  flex: 1;
+  height: 0;
+  border-bottom: calc(0.8pt * var(--re-scale)) dashed var(--re-line);
+}
+
+/* ── Cues ───────────────────────────────────────────────────────────────── */
+
+.tpl-reel__title {
+  margin: 0 0 0 var(--re-cue);
+  font-size: calc(9.6pt * var(--re-scale));
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tpl-reel__org {
+  margin: 0 0 0 calc(var(--re-cue) * 0.75);
+  color: var(--re-muted);
+  font-style: italic;
+}
+
+.tpl-reel__org .tpl-reel__dates {
+  font-size: inherit;
+}
+
+.tpl-reel__entry .tpl-bullets {
+  margin: calc(3pt * var(--re-scale)) calc(48pt * var(--re-scale)) 0
+    calc(36pt * var(--re-scale));
+}
+
+.tpl-reel .tpl-bullet::before {
+  width: calc(4pt * var(--re-scale));
+  height: calc(0.8pt * var(--re-scale));
+  margin-top: calc(6.4pt * var(--re-scale));
+  border-radius: 0;
+  background: var(--re-ink);
+}
+
+.tpl-reel {
+  --tpl-skill-grid-label-ink: var(--re-ink);
+  --tpl-described-title-ink: var(--re-ink);
+  --tpl-language-meter-ink: var(--re-ink);
+}
+
+.tpl-reel .tpl-skill-grid__label {
+  text-transform: uppercase;
+}

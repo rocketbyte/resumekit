@@ -1,0 +1,284 @@
+/*
+ * Fold: a crisp page for executive and personal assistants, office managers
+ * and administrators.
+ *
+ * The top right corner of the paper is folded down like a note — a
+ * triangle of the paper's back and its shadow, from two gradients on one
+ * empty box. The name in a clean sans over a slate headline; the contact
+ * details as a row of quiet pills; each heading led by a small folded tab.
+ * Nothing decorative extracts.
+ */
+.tpl-fold {
+  --tpl-heading-gap: calc(7pt * var(--fo-scale) * var(--fo-density));
+  --tpl-space-unit: calc(2pt * var(--fo-scale) * var(--fo-density));
+  --tpl-space-margin: var(--fo-margin);
+  --tpl-marker: calc(10pt * var(--fo-scale));
+
+  --fo-scale: 1;
+  --fo-density: 1;
+  --fo-ink: #1f2430;
+  --fo-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --fo-accent: #3d5a73;
+  --fo-muted: #687282;
+  --fo-line: #dde2e8;
+  --fo-margin: 0.6in;
+  --fo-tint: #eef2f6;
+  --fo-corner: calc(58pt * var(--fo-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.6in var(--fo-margin) 0.6in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--fo-ink);
+  font-family: var(--fo-font);
+  font-size: calc(9.2pt * var(--fo-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-fold__section {
+  margin-top: calc(
+    calc(16pt * var(--fo-scale) * var(--fo-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-fold__head + .tpl-fold__section {
+  margin-top: calc(
+    calc(18pt * var(--fo-scale) * var(--fo-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-fold__section + .tpl-fold__section {
+  margin-top: calc(
+    calc(15pt * var(--fo-scale) * var(--fo-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-fold__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--fo-accent);
+  font-size: calc(10.5pt * var(--fo-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-fold__prose {
+  margin: 0;
+}
+
+.tpl-fold__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-fold__entry {
+  margin-top: calc(
+    calc(10pt * var(--fo-scale) * var(--fo-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-fold__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-fold__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--fo-scale));
+}
+
+.tpl-fold__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--fo-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-fold__dates {
+  flex: none;
+  margin: 0;
+  color: var(--fo-muted);
+  font-size: calc(8.8pt * var(--fo-scale));
+  white-space: nowrap;
+}
+
+.tpl-fold__org {
+  margin: calc(1pt * var(--fo-scale)) 0 0;
+  color: var(--fo-accent);
+  font-weight: 700;
+}
+
+.tpl-fold__where {
+  color: var(--fo-muted);
+  font-weight: 400;
+}
+
+.tpl-fold .tpl-bullets {
+  margin: calc(4pt * var(--fo-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-fold .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-fold__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--fo-scale));
+}
+
+.tpl-fold .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--fo-scale));
+  height: calc(3.6pt * var(--fo-scale));
+  margin-top: calc(5.4pt * var(--fo-scale));
+  border-radius: 50%;
+  background: var(--fo-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fold__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--fo-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-fold {
+  --tpl-skill-grid-label: calc(112pt * var(--fo-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--fo-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--fo-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--fo-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--fo-scale) * var(--fo-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--fo-accent);
+  --tpl-described-gap: calc(8pt * var(--fo-scale) * var(--fo-density));
+  --tpl-described-span: calc(18pt * var(--fo-scale));
+  --tpl-described-lead: calc(1pt * var(--fo-scale));
+  --tpl-described-title-ink: var(--fo-accent);
+  --tpl-language-name: calc(112pt * var(--fo-scale));
+  --tpl-language-gap: calc(12pt * var(--fo-scale));
+  --tpl-language-lead: calc(3pt * var(--fo-scale) * var(--fo-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--fo-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--fo-scale));
+  --tpl-language-meter-ink: var(--fo-accent);
+}
+
+.tpl-fold .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-fold .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-fold {
+  position: relative;
+}
+
+/* The folded corner. */
+.tpl-fold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--fo-corner);
+  height: var(--fo-corner);
+  background:
+    linear-gradient(225deg, #ffffff 50%, transparent 50%),
+    linear-gradient(45deg, var(--fo-tint) 50%, transparent 50%);
+  box-shadow: calc(-2pt * var(--fo-scale)) calc(2pt * var(--fo-scale))
+    calc(3pt * var(--fo-scale)) rgb(0 0 0 / 10%);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fold__head {
+  padding-right: calc(var(--fo-corner) * 0.6);
+}
+
+.tpl-fold__name {
+  margin: 0;
+  font-size: calc(25pt * var(--fo-scale));
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.tpl-fold__headline {
+  margin: calc(4pt * var(--fo-scale)) 0 0;
+  color: var(--fo-accent);
+  font-size: calc(10.8pt * var(--fo-scale));
+}
+
+.tpl-fold__contact {
+  --tpl-contact-icon-ink: var(--fo-accent);
+  --tpl-contact-icon-size: calc(8pt * var(--fo-scale));
+  --tpl-contact-icon-gap: calc(4pt * var(--fo-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(5pt * var(--fo-scale));
+  margin: calc(10pt * var(--fo-scale)) 0 0;
+  font-size: calc(8.5pt * var(--fo-scale));
+}
+
+.tpl-fold__contact-item {
+  padding: calc(1.5pt * var(--fo-scale)) calc(8pt * var(--fo-scale));
+  border-radius: 999px;
+  background: var(--fo-tint);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Headings: a small folded tab ───────────────────────────────────────── */
+
+.tpl-fold__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(8pt * var(--fo-scale));
+  padding-bottom: calc(4pt * var(--fo-scale));
+  border-bottom: calc(0.8pt * var(--fo-scale)) solid var(--fo-line);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: calc(9.8pt * var(--fo-scale));
+}
+
+.tpl-fold__heading::before {
+  content: '';
+  flex: none;
+  width: calc(10pt * var(--fo-scale));
+  height: calc(10pt * var(--fo-scale));
+  background:
+    linear-gradient(
+      225deg,
+      transparent 32%,
+      color-mix(in srgb, var(--fo-accent) 45%, #ffffff) 32% 50%,
+      transparent 50%
+    ),
+    linear-gradient(225deg, transparent 50%, var(--fo-accent) 50%);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fold__org {
+  color: var(--fo-accent);
+}

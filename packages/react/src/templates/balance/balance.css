@@ -1,0 +1,287 @@
+/*
+ * Balance: an even-handed page for project, programme and operations
+ * management.
+ *
+ * The name and the headline share one baseline over a full rule, with the
+ * contact details beneath it. The body is two EQUAL columns parted by a
+ * hairline: the summary and the work history in one, everything that
+ * supports it in the other. Each heading opens with a small square bracket,
+ * drawn as two borders of an empty box.
+ */
+.tpl-balance {
+  --tpl-heading-gap: calc(7pt * var(--bl-scale) * var(--bl-density));
+  --tpl-space-unit: calc(2pt * var(--bl-scale) * var(--bl-density));
+  --tpl-space-margin: var(--bl-margin);
+  --tpl-marker: calc(10pt * var(--bl-scale));
+
+  --bl-scale: 1;
+  --bl-density: 1;
+  --bl-ink: #1e2430;
+  --bl-font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --bl-accent: #2f4a7a;
+  --bl-muted: #636b78;
+  --bl-line: #cdd3dc;
+  --bl-margin: 0.55in;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.55in var(--bl-margin) 0.55in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--bl-ink);
+  font-family: var(--bl-font);
+  font-size: calc(9.1pt * var(--bl-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-balance__section {
+  margin-top: calc(
+    calc(16pt * var(--bl-scale) * var(--bl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-balance__head + .tpl-balance__section {
+  margin-top: calc(
+    calc(18pt * var(--bl-scale) * var(--bl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-balance__section + .tpl-balance__section {
+  margin-top: calc(
+    calc(15pt * var(--bl-scale) * var(--bl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-balance__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--bl-accent);
+  font-size: calc(10.5pt * var(--bl-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-balance__prose {
+  margin: 0;
+}
+
+.tpl-balance__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-balance__entry {
+  margin-top: calc(
+    calc(10pt * var(--bl-scale) * var(--bl-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-balance__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-balance__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--bl-scale));
+}
+
+.tpl-balance__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--bl-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-balance__dates {
+  flex: none;
+  margin: 0;
+  color: var(--bl-muted);
+  font-size: calc(8.8pt * var(--bl-scale));
+  white-space: nowrap;
+}
+
+.tpl-balance__org {
+  margin: calc(1pt * var(--bl-scale)) 0 0;
+  color: var(--bl-accent);
+  font-weight: 700;
+}
+
+.tpl-balance__where {
+  color: var(--bl-muted);
+  font-weight: 400;
+}
+
+.tpl-balance .tpl-bullets {
+  margin: calc(4pt * var(--bl-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-balance .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-balance__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--bl-scale));
+}
+
+.tpl-balance .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--bl-scale));
+  height: calc(3.6pt * var(--bl-scale));
+  margin-top: calc(5.4pt * var(--bl-scale));
+  border-radius: 50%;
+  background: var(--bl-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-balance__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--bl-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-balance {
+  --tpl-skill-grid-label: calc(112pt * var(--bl-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--bl-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--bl-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--bl-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--bl-scale) * var(--bl-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--bl-accent);
+  --tpl-described-gap: calc(8pt * var(--bl-scale) * var(--bl-density));
+  --tpl-described-span: calc(18pt * var(--bl-scale));
+  --tpl-described-lead: calc(1pt * var(--bl-scale));
+  --tpl-described-title-ink: var(--bl-accent);
+  --tpl-language-name: calc(112pt * var(--bl-scale));
+  --tpl-language-gap: calc(12pt * var(--bl-scale));
+  --tpl-language-lead: calc(3pt * var(--bl-scale) * var(--bl-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--bl-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--bl-scale));
+  --tpl-language-meter-ink: var(--bl-accent);
+}
+
+.tpl-balance .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-balance .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.tpl-balance__title-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(16pt * var(--bl-scale));
+  padding-bottom: calc(7pt * var(--bl-scale));
+  border-bottom: calc(2pt * var(--bl-scale)) solid var(--bl-ink);
+}
+
+.tpl-balance__name {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(24pt * var(--bl-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.tpl-balance__headline {
+  margin: 0;
+  color: var(--bl-accent);
+  font-size: calc(10.5pt * var(--bl-scale));
+  font-weight: 700;
+  text-align: right;
+}
+
+.tpl-balance__contact {
+  --tpl-contact-icon-ink: var(--bl-accent);
+  --tpl-contact-icon-size: calc(8pt * var(--bl-scale));
+  --tpl-contact-icon-gap: calc(4pt * var(--bl-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(3pt * var(--bl-scale)) calc(16pt * var(--bl-scale));
+  margin: calc(7pt * var(--bl-scale)) 0 0;
+  color: var(--bl-muted);
+  font-size: calc(8.6pt * var(--bl-scale));
+}
+
+/* ── Two equal columns ──────────────────────────────────────────────────── */
+
+.tpl-balance__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(30pt * var(--bl-scale));
+  margin-top: calc(4pt * var(--bl-scale));
+  background: linear-gradient(var(--bl-line), var(--bl-line)) 50% 0 /
+    calc(0.8pt * var(--bl-scale)) 100% no-repeat;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-balance__main,
+.tpl-balance__side {
+  min-width: 0;
+}
+
+/* The right column's controls belong in the right margin. */
+.tpl-balance__side {
+  --tpl-rail-right: auto;
+  --tpl-rail-left: calc(100% + var(--bl-margin) * 0.5);
+}
+
+/* ── Headings: opened by a small bracket ────────────────────────────────── */
+
+.tpl-balance__heading {
+  display: flex;
+  align-items: center;
+  gap: calc(7pt * var(--bl-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: calc(9.6pt * var(--bl-scale));
+}
+
+.tpl-balance__heading::before {
+  content: '';
+  flex: none;
+  width: calc(5pt * var(--bl-scale));
+  height: calc(11pt * var(--bl-scale));
+  border: calc(1.6pt * var(--bl-scale)) solid var(--bl-accent);
+  border-right: 0;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-balance__top {
+  flex-wrap: wrap;
+  gap: 0 calc(8pt * var(--bl-scale));
+}
+
+.tpl-balance {
+  --tpl-skill-grid-label: calc(76pt * var(--bl-scale));
+  --tpl-skill-grid-column: calc(70pt * var(--bl-scale));
+  --tpl-language-name: calc(76pt * var(--bl-scale));
+}

@@ -1,0 +1,287 @@
+/*
+ * Fern: a fresh page for sustainability, environment, agriculture and the
+ * outdoors.
+ *
+ * A sage band runs across the top of the paper with a softly rounded lower
+ * edge; it carries the name, the headline and the contact details, and a
+ * sprig of leaves drawn at its right (an SVG mask in the accent). Headings are an italic serif over
+ * a hairline that ends in a leaf; bullets are leaves. A leaf is a square with
+ * two opposite corners rounded fully: empty boxes, nothing extracts.
+ */
+.tpl-fern {
+  --tpl-heading-gap: calc(7pt * var(--fn-scale) * var(--fn-density));
+  --tpl-space-unit: calc(2pt * var(--fn-scale) * var(--fn-density));
+  --tpl-space-margin: var(--fn-margin);
+  --tpl-marker: calc(10pt * var(--fn-scale));
+
+  --fn-scale: 1;
+  --fn-density: 1;
+  --fn-ink: #22302a;
+  --fn-font: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --fn-accent: #3f6b4f;
+  --fn-muted: #62706a;
+  --fn-line: #c9d8ce;
+  --fn-margin: 0.6in;
+  --fn-band: #e4eee6;
+  --fn-serif: 'Lora', 'Georgia', serif;
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0 var(--fn-margin) 0;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--fn-ink);
+  font-family: var(--fn-font);
+  font-size: calc(9.6pt * var(--fn-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-fern__section {
+  margin-top: calc(
+    calc(16pt * var(--fn-scale) * var(--fn-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-fern__head + .tpl-fern__section {
+  margin-top: calc(
+    calc(18pt * var(--fn-scale) * var(--fn-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-fern__section + .tpl-fern__section {
+  margin-top: calc(
+    calc(15pt * var(--fn-scale) * var(--fn-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-fern__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--fn-accent);
+  font-size: calc(10.5pt * var(--fn-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-fern__prose {
+  margin: 0;
+}
+
+.tpl-fern__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-fern__entry {
+  margin-top: calc(
+    calc(10pt * var(--fn-scale) * var(--fn-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-fern__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-fern__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--fn-scale));
+}
+
+.tpl-fern__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--fn-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-fern__dates {
+  flex: none;
+  margin: 0;
+  color: var(--fn-muted);
+  font-size: calc(8.8pt * var(--fn-scale));
+  white-space: nowrap;
+}
+
+.tpl-fern__org {
+  margin: calc(1pt * var(--fn-scale)) 0 0;
+  color: var(--fn-accent);
+  font-weight: 700;
+}
+
+.tpl-fern__where {
+  color: var(--fn-muted);
+  font-weight: 400;
+}
+
+.tpl-fern .tpl-bullets {
+  margin: calc(4pt * var(--fn-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-fern .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-fern__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--fn-scale));
+}
+
+.tpl-fern .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--fn-scale));
+  height: calc(3.6pt * var(--fn-scale));
+  margin-top: calc(5.4pt * var(--fn-scale));
+  border-radius: 50%;
+  background: var(--fn-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fern__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--fn-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-fern {
+  --tpl-skill-grid-label: calc(112pt * var(--fn-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--fn-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--fn-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--fn-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--fn-scale) * var(--fn-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--fn-accent);
+  --tpl-described-gap: calc(8pt * var(--fn-scale) * var(--fn-density));
+  --tpl-described-span: calc(18pt * var(--fn-scale));
+  --tpl-described-lead: calc(1pt * var(--fn-scale));
+  --tpl-described-title-ink: var(--fn-accent);
+  --tpl-language-name: calc(112pt * var(--fn-scale));
+  --tpl-language-gap: calc(12pt * var(--fn-scale));
+  --tpl-language-lead: calc(3pt * var(--fn-scale) * var(--fn-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--fn-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--fn-scale));
+  --tpl-language-meter-ink: var(--fn-accent);
+}
+
+.tpl-fern .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-fern .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+.tpl-fern {
+  padding-bottom: 0.55in;
+}
+
+/* ── Header band ────────────────────────────────────────────────────────── */
+
+.tpl-fern__head {
+  position: relative;
+  margin: 0 calc(-1 * var(--fn-margin));
+  padding: 0.5in calc(var(--fn-margin) + calc(96pt * var(--fn-scale)))
+    calc(26pt * var(--fn-scale)) var(--fn-margin);
+  border-radius: 0 0 50% 50% / 0 0 calc(26pt * var(--fn-scale))
+    calc(26pt * var(--fn-scale));
+  background: var(--fn-band);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* The sprig: a stem and five leaves, all drawn with gradients on one box. */
+.tpl-fern__head::after {
+  content: '';
+  position: absolute;
+  top: 0.38in;
+  right: calc(var(--fn-margin) + 6pt * var(--fn-scale));
+  width: calc(66pt * var(--fn-scale));
+  height: calc(88pt * var(--fn-scale));
+  background: var(--fn-accent);
+  mask: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 80%27%3E%3Cpath d=%27M30 79C30 58 31 34 35 6%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3Cpath transform=%27translate%2831 62%29 rotate%28-28%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%271%27/%3E%3Cpath transform=%27translate%2830 52%29 rotate%28-150%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%270.6%27/%3E%3Cpath transform=%27translate%2832 40%29 rotate%28-32%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%271%27/%3E%3Cpath transform=%27translate%2832 30%29 rotate%28-145%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%270.6%27/%3E%3Cpath transform=%27translate%2834 19%29 rotate%28-38%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%271%27/%3E%3Cpath transform=%27translate%2834 12%29 rotate%28-140%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%270.6%27/%3E%3Cpath transform=%27translate%2835 7%29 rotate%28-80%29%27 d=%27M0 0C4-5 11-5 15 0C11 5 4 5 0 0Z%27 fill=%27%23000%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 80%27%3E%3Cpath d=%27M30 79C30 58 31 34 35 6%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3Cpath transform=%27translate%2831 62%29 rotate%28-28%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%271%27/%3E%3Cpath transform=%27translate%2830 52%29 rotate%28-150%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%270.6%27/%3E%3Cpath transform=%27translate%2832 40%29 rotate%28-32%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%271%27/%3E%3Cpath transform=%27translate%2832 30%29 rotate%28-145%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%270.6%27/%3E%3Cpath transform=%27translate%2834 19%29 rotate%28-38%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%271%27/%3E%3Cpath transform=%27translate%2834 12%29 rotate%28-140%29%27 d=%27M0 0C6-7 17-7 23 0C17 7 6 7 0 0Z%27 fill=%27%23000%27 fill-opacity=%270.6%27/%3E%3Cpath transform=%27translate%2835 7%29 rotate%28-80%29%27 d=%27M0 0C4-5 11-5 15 0C11 5 4 5 0 0Z%27 fill=%27%23000%27/%3E%3C/svg%3E')
+    center / contain no-repeat;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fern__name {
+  margin: 0;
+  color: var(--fn-accent);
+  font-family: var(--fn-serif);
+  font-size: calc(27pt * var(--fn-scale));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tpl-fern__headline {
+  margin: calc(4pt * var(--fn-scale)) 0 0;
+  font-size: calc(10.5pt * var(--fn-scale));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tpl-fern__contact {
+  --tpl-contact-icon-ink: var(--fn-accent);
+  --tpl-contact-icon-size: calc(8.5pt * var(--fn-scale));
+  --tpl-contact-icon-gap: calc(4pt * var(--fn-scale));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(3pt * var(--fn-scale)) calc(14pt * var(--fn-scale));
+  margin: calc(9pt * var(--fn-scale)) 0 0;
+  font-size: calc(8.8pt * var(--fn-scale));
+}
+
+/* ── Headings: italic serif over a hairline that ends in a leaf ─────────── */
+
+.tpl-fern__heading {
+  position: relative;
+  padding-bottom: calc(4pt * var(--fn-scale));
+  border-bottom: calc(0.8pt * var(--fn-scale)) solid var(--fn-line);
+  font-family: var(--fn-serif);
+  font-size: calc(13pt * var(--fn-scale));
+  font-style: italic;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fern__heading::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: calc(-3.4pt * var(--fn-scale));
+  width: calc(6pt * var(--fn-scale));
+  height: calc(6pt * var(--fn-scale));
+  border-radius: 0 100% 0 100%;
+  background: var(--fn-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-fern .tpl-bullet::before {
+  width: calc(5pt * var(--fn-scale));
+  height: calc(5pt * var(--fn-scale));
+  margin-top: calc(4.6pt * var(--fn-scale));
+  border-radius: 0 100% 0 100%;
+}

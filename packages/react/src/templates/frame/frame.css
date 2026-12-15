@@ -1,0 +1,361 @@
+/*
+ * Frame: a formal single column for insurance, compliance, audit and
+ * corporate legal operations.
+ *
+ * A fine double rule frames every sheet: the lines are gradients on the
+ * sheet-tall body, tiled once per sheet from the same --page-h / --page-gap
+ * arithmetic `kit/panel.css` uses, so a second page is framed exactly like
+ * the first. The name sits in a gap cut into the top of the frame (a white
+ * box over the rule). Headings are centred small capitals between short
+ * rules. Every mark is a background or an empty box: nothing extracts.
+ */
+.tpl-frame {
+  --tpl-heading-gap: calc(7pt * var(--fr-scale) * var(--fr-density));
+  --tpl-space-unit: calc(2pt * var(--fr-scale) * var(--fr-density));
+  --tpl-space-margin: var(--fr-margin);
+  --tpl-marker: calc(10pt * var(--fr-scale));
+
+  --fr-scale: 1;
+  --fr-density: 1;
+  --fr-ink: #1f2328;
+  --fr-font: 'Spectral', 'Georgia', serif;
+  --fr-accent: #1d3557;
+  --fr-muted: #5b6470;
+  --fr-line: #9aa3ad;
+  --fr-margin: 0.85in;
+  --fr-inset: 0.38in;
+  --fr-gap: calc(2.6pt * var(--fr-scale));
+  --fr-rule: calc(0.8pt * var(--fr-scale));
+
+  box-sizing: border-box;
+  width: 8.5in;
+  padding: 0.75in var(--fr-margin) 0.75in;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--fr-ink);
+  font-family: var(--fr-font);
+  font-size: calc(9.6pt * var(--fr-scale));
+  line-height: 1.45;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.tpl-frame__section {
+  margin-top: calc(
+    calc(16pt * var(--fr-scale) * var(--fr-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-frame__head + .tpl-frame__section {
+  margin-top: calc(
+    calc(18pt * var(--fr-scale) * var(--fr-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-frame__section + .tpl-frame__section {
+  margin-top: calc(
+    calc(15pt * var(--fr-scale) * var(--fr-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+.tpl-frame__heading {
+  margin: 0 0 var(--tpl-heading-gap);
+  color: var(--fr-accent);
+  font-size: calc(10.5pt * var(--fr-scale));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tpl-frame__prose {
+  margin: 0;
+}
+
+.tpl-frame__contact .tpl-text__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Entries ────────────────────────────────────────────────────────────── */
+
+.tpl-frame__entry {
+  margin-top: calc(
+    calc(10pt * var(--fr-scale) * var(--fr-density)) +
+      var(--tpl-space-height, 0px)
+  );
+}
+
+/* The heading's own margin, restated: the two collapse. */
+.tpl-frame__entry:first-of-type {
+  margin-top: calc(var(--tpl-heading-gap) + var(--tpl-space-height, 0px));
+}
+
+.tpl-frame__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12pt * var(--fr-scale));
+}
+
+.tpl-frame__title {
+  margin: 0;
+  min-width: 0;
+  font-size: calc(10.4pt * var(--fr-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tpl-frame__dates {
+  flex: none;
+  margin: 0;
+  color: var(--fr-muted);
+  font-size: calc(8.8pt * var(--fr-scale));
+  white-space: nowrap;
+}
+
+.tpl-frame__org {
+  margin: calc(1pt * var(--fr-scale)) 0 0;
+  color: var(--fr-accent);
+  font-weight: 700;
+}
+
+.tpl-frame__where {
+  color: var(--fr-muted);
+  font-weight: 400;
+}
+
+.tpl-frame .tpl-bullets {
+  margin: calc(4pt * var(--fr-scale)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-frame .tpl-bullet {
+  display: grid;
+  grid-template-columns: var(--tpl-marker) minmax(0, 1fr);
+}
+
+.tpl-frame__entry .tpl-bullet + .tpl-bullet {
+  margin-top: calc(2pt * var(--fr-scale));
+}
+
+.tpl-frame .tpl-bullet::before {
+  content: '';
+  width: calc(3.6pt * var(--fr-scale));
+  height: calc(3.6pt * var(--fr-scale));
+  margin-top: calc(5.4pt * var(--fr-scale));
+  border-radius: 50%;
+  background: var(--fr-accent);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-frame__listed .tpl-bullets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(16pt * var(--fr-scale));
+  margin-top: 0;
+}
+
+/* ── Kit sections ───────────────────────────────────────────────────────── */
+
+.tpl-frame {
+  --tpl-skill-grid-label: calc(112pt * var(--fr-scale));
+  --tpl-skill-grid-gutter: calc(12pt * var(--fr-scale));
+  --tpl-skill-grid-column: calc(120pt * var(--fr-scale));
+  --tpl-skill-grid-gap: calc(12pt * var(--fr-scale));
+  --tpl-skill-grid-lead: 0pt;
+  --tpl-skill-grid-rhythm: calc(4pt * var(--fr-scale) * var(--fr-density));
+  --tpl-skill-grid-label-weight: 700;
+  --tpl-skill-grid-label-ink: var(--fr-accent);
+  --tpl-described-gap: calc(8pt * var(--fr-scale) * var(--fr-density));
+  --tpl-described-span: calc(18pt * var(--fr-scale));
+  --tpl-described-lead: calc(1pt * var(--fr-scale));
+  --tpl-described-title-ink: var(--fr-accent);
+  --tpl-language-name: calc(112pt * var(--fr-scale));
+  --tpl-language-gap: calc(12pt * var(--fr-scale));
+  --tpl-language-lead: calc(3pt * var(--fr-scale) * var(--fr-density));
+  --tpl-language-name-weight: 700;
+  --tpl-language-level-size: 1em;
+  --tpl-language-step: calc(6pt * var(--fr-scale));
+  --tpl-language-step-gap: calc(2.5pt * var(--fr-scale));
+  --tpl-language-meter-ink: var(--fr-accent);
+}
+
+.tpl-frame .tpl-skill-grid__group .tpl-bullet {
+  display: block;
+}
+
+.tpl-frame .tpl-skill-grid__group .tpl-bullet::before {
+  content: none;
+}
+
+/* ── The frame, on every sheet ──────────────────────────────────────────── */
+
+.tpl-frame__sheet {
+  --fr-tile: calc(var(--page-h, 11in) + var(--page-gap, 0px));
+  --fr-in: var(--fr-inset);
+  --fr-in2: calc(var(--fr-inset) + var(--fr-gap));
+  --fr-out: calc(var(--page-h, 11in) - var(--fr-inset));
+  --fr-out2: calc(var(--page-h, 11in) - var(--fr-inset) - var(--fr-gap));
+
+  position: relative;
+  box-sizing: border-box;
+  margin: calc(-1 * 0.75in) calc(-1 * var(--fr-margin));
+  padding: 0.75in var(--fr-margin);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* Each rule is a tile one sheet tall, repeated down the body: the frame is
+   drawn on every sheet, at the same place on each. */
+.tpl-frame__sheet {
+  background-size:
+    calc(100% - 2 * var(--fr-in)) var(--fr-tile),
+    calc(100% - 2 * var(--fr-in2)) var(--fr-tile),
+    calc(100% - 2 * var(--fr-in)) var(--fr-tile),
+    calc(100% - 2 * var(--fr-in2)) var(--fr-tile),
+    var(--fr-rule) var(--fr-tile),
+    var(--fr-rule) var(--fr-tile),
+    var(--fr-rule) var(--fr-tile),
+    var(--fr-rule) var(--fr-tile);
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--fr-accent) 0 var(--fr-rule),
+      transparent var(--fr-rule)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--fr-accent) 0 var(--fr-rule),
+      transparent var(--fr-rule)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--fr-accent) 0 var(--fr-rule),
+      transparent var(--fr-rule)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--fr-accent) 0 var(--fr-rule),
+      transparent var(--fr-rule)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent var(--fr-in),
+      var(--fr-accent) var(--fr-in),
+      var(--fr-accent) var(--fr-out),
+      transparent var(--fr-out)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent var(--fr-in2),
+      var(--fr-accent) var(--fr-in2),
+      var(--fr-accent) var(--fr-out2),
+      transparent var(--fr-out2)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent var(--fr-in),
+      var(--fr-accent) var(--fr-in),
+      var(--fr-accent) var(--fr-out),
+      transparent var(--fr-out)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent var(--fr-in2),
+      var(--fr-accent) var(--fr-in2),
+      var(--fr-accent) var(--fr-out2),
+      transparent var(--fr-out2)
+    );
+  background-position:
+    var(--fr-in) var(--fr-in),
+    var(--fr-in2) var(--fr-in2),
+    var(--fr-in) var(--fr-out),
+    var(--fr-in2) var(--fr-out2),
+    var(--fr-in) 0,
+    var(--fr-in2) 0,
+    calc(100% - var(--fr-in)) 0,
+    calc(100% - var(--fr-in2)) 0;
+  background-repeat: repeat-y;
+}
+
+/* ── Header: the name in a gap cut into the top of the frame ────────────── */
+
+.tpl-frame__head {
+  text-align: center;
+}
+
+.tpl-frame__name {
+  display: table;
+  position: relative;
+  z-index: 1;
+  margin: calc(-0.75in + var(--fr-inset) - calc(15pt * var(--fr-scale))) auto 0;
+  padding: 0 calc(14pt * var(--fr-scale));
+  background: #ffffff;
+  color: var(--fr-accent);
+  font-size: calc(24pt * var(--fr-scale));
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+
+.tpl-frame__headline {
+  margin: calc(16pt * var(--fr-scale)) 0 0;
+  color: var(--fr-muted);
+  font-size: calc(9.6pt * var(--fr-scale));
+  font-variant: small-caps;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+}
+
+.tpl-frame__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(2pt * var(--fr-scale)) calc(14pt * var(--fr-scale));
+  margin: calc(7pt * var(--fr-scale)) 0 0;
+  font-size: calc(8.8pt * var(--fr-scale));
+}
+
+/* ── Headings: centred small capitals between short rules ───────────────── */
+
+.tpl-frame__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10pt * var(--fr-scale));
+  font-size: calc(11pt * var(--fr-scale));
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+}
+
+.tpl-frame__heading::before,
+.tpl-frame__heading::after {
+  content: '';
+  flex: 0 0 calc(34pt * var(--fr-scale));
+  height: var(--fr-rule);
+  background: var(--fr-line);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.tpl-frame__prose {
+  text-align: justify;
+}
+
+.tpl-frame__org {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tpl-frame .tpl-bullet::before {
+  width: calc(4pt * var(--fr-scale));
+  height: var(--fr-rule);
+  margin-top: calc(6.4pt * var(--fr-scale));
+  border-radius: 0;
+  background: var(--fr-ink);
+}

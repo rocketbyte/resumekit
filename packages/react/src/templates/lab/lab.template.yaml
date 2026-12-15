@@ -1,0 +1,105 @@
+# Lab: a lab notebook for science, pharma, biotech and research roles. A red
+# margin line runs down every sheet; the header sits on faint graph paper; the
+# dates of every entry stand in the margin, left of the line, and the work is
+# written to its right under headings in small capitals.
+id: lab
+component: Lab
+prefix: tpl-lab
+styleKey: lb
+
+layout:
+  - stack:
+      - stack:
+          - name
+          - headline
+          - { contact: [phone, email, links, location], class: contact }
+        tag: header
+        class: head
+        block: true
+      - summary
+      - experience
+      - education
+      - { section: skills, groups: grid }
+      - { section: certifications, as: bullets, class: listed, split: true }
+      - achievements
+      - languages
+      - courses
+      - { section: passions, title: interests }
+      - custom
+    class: sheet
+    kit: [tpl-sheet-tall]
+
+entries:
+  experience:
+    name: ExperienceEntry
+    type: Experience
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: p
+        class: dates
+        children:
+          - { field: start }
+          - { text: ' – ' }
+          - { field: end }
+      - tag: div
+        class: body
+        children:
+          - { tag: p, class: title, children: [{ field: title }] }
+          - tag: p
+            class: org
+            children:
+              - { field: company }
+              - { separator: ', ', between: [company, location] }
+              - {
+                  tag: span,
+                  class: where,
+                  children: [{ field: location, optional: true }],
+                }
+          - { bullets: bullets }
+
+  education:
+    name: EducationEntry
+    type: Education
+    root: { tag: article, class: entry, block: true }
+    children:
+      - tag: p
+        class: dates
+        children:
+          - { field: start, optional: true }
+          - { separator: ' – ', between: [start, end] }
+          - { field: end, optional: true }
+      - tag: div
+        class: body
+        children:
+          - tag: p
+            class: title
+            children:
+              - { field: degree, optional: true }
+              - { word: degreeField, between: [degree, field] }
+              - { field: field, optional: true }
+          - tag: p
+            class: org
+            children:
+              - { field: school }
+              - { separator: ', ', between: [school, location] }
+              - {
+                  tag: span,
+                  class: where,
+                  children: [{ field: location, optional: true }],
+                }
+
+  custom:
+    name: CustomEntry
+    type: CustomEntry
+    root: { tag: article, class: entry, block: true }
+    children:
+      - { tag: p, class: dates, children: [{ field: detail, optional: true }] }
+      - tag: div
+        class: body
+        children:
+          - {
+              tag: p,
+              class: title,
+              children: [{ field: title, placeholder: heading }],
+            }
+          - { bullets: bullets }
