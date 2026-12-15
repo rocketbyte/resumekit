@@ -70,6 +70,10 @@ describe('the Passport document', () => {
   });
 
   /* ats: the claims in the catalog, checked against the rendered page. */
+  it('prints its framed photo over the kit avatar in any stylesheet order', () => {
+    expect(css).toMatch(/\.tpl-avatar\.tpl-passport__avatar \{/);
+  });
+
   it('keeps its ats claims', () => {
     const container = draw();
     expect(container.querySelector('table')).toBeNull();

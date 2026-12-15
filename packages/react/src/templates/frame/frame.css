@@ -305,10 +305,9 @@
 .tpl-frame__headline {
   margin: calc(16pt * var(--fr-scale)) 0 0;
   color: var(--fr-muted);
-  font-size: calc(9.6pt * var(--fr-scale));
-  font-variant: small-caps;
-  letter-spacing: 0.16em;
-  text-transform: lowercase;
+  font-size: calc(8pt * var(--fr-scale));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .tpl-frame__contact {

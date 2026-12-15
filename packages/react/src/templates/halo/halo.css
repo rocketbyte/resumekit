@@ -197,7 +197,8 @@
   text-align: center;
 }
 
-.tpl-halo__avatar {
+/* Two classes, so the ring outranks the kit's avatar in any stylesheet order (print included). */
+.tpl-avatar.tpl-halo__avatar {
   --tpl-avatar-size: calc(74pt * var(--hl-scale));
   --tpl-avatar-text: calc(24pt * var(--hl-scale));
 

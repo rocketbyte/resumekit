@@ -215,7 +215,8 @@
   padding: calc(16pt * var(--pp-scale)) calc(18pt * var(--pp-scale));
 }
 
-.tpl-passport__avatar {
+/* Two classes, so the shape outranks the kit's round avatar in any stylesheet order (print included). */
+.tpl-avatar.tpl-passport__avatar {
   --tpl-avatar-size: calc(70pt * var(--pp-scale));
   --tpl-avatar-text: calc(22pt * var(--pp-scale));
 
@@ -237,7 +238,7 @@
   margin: 0;
   font-size: calc(22pt * var(--pp-scale));
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   line-height: 1.15;
   text-transform: uppercase;
 }
@@ -282,7 +283,7 @@
   display: flex;
   align-items: center;
   gap: calc(8pt * var(--pp-scale));
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: calc(9.6pt * var(--pp-scale));
 }

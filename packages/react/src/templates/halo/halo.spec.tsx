@@ -72,6 +72,10 @@ describe('the Halo document', () => {
   });
 
   /* ats: the claims in the catalog, checked against the rendered page. */
+  it('prints its ringed photo over the kit avatar in any stylesheet order', () => {
+    expect(css).toMatch(/\.tpl-avatar\.tpl-halo__avatar \{/);
+  });
+
   it('keeps its ats claims', () => {
     const container = draw();
     expect(container.querySelector('table')).toBeNull();
