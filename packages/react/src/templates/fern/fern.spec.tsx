@@ -59,7 +59,7 @@ const draw = () =>
 describe('the Fern document', () => {
   it('draws the sprig as a mask in the accent', () => {
     expect(css).toMatch(
-      /\.tpl-fern__head::after \{[^}]*background: var\(--fn-accent\);[^}]*mask: url\("data:image\/svg\+xml,/,
+      /\.tpl-fern__head::after \{[^}]*background: var\(--fn-accent\);[^}]*mask: url\(['"]data:image\/svg\+xml,/,
     );
   });
 

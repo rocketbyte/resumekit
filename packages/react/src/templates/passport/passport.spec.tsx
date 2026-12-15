@@ -59,7 +59,7 @@ const draw = () =>
 describe('the Passport document', () => {
   it('draws the chevron band as a mask, not as characters', () => {
     expect(css).toMatch(
-      /\.tpl-passport__head::after \{[^}]*content: '';[^}]*mask: url\("data:image\/svg\+xml,/,
+      /\.tpl-passport__head::after \{[^}]*content: '';[^}]*mask: url\(['"]data:image\/svg\+xml,/,
     );
   });
 
