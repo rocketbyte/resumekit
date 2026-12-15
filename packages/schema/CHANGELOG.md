@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.8.2...schema-v0.9.0) (2026-12-15)
+
+
+### Features
+
+* ten new templates, each a distinct design for a field the catalog lacked ([#39](https://github.com/rocketbyte/resumekit/issues/39)) ([892459a](https://github.com/rocketbyte/resumekit/commit/892459afccae587c270a7eb0a83bbd0652d35190))
+
 ## [0.8.2](https://github.com/rocketbyte/resumekit/compare/schema-v0.8.1...schema-v0.8.2) (2026-12-10)
 
 

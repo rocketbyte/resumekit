@@ -1,6 +1,6 @@
 {
-  "packages/schema": "0.8.2",
-  "packages/react": "0.8.2",
-  "packages/static": "0.8.2",
-  "packages/export": "0.8.2"
+  "packages/schema": "0.9.0",
+  "packages/react": "0.9.0",
+  "packages/static": "0.9.0",
+  "packages/export": "0.9.0"
 }
