@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/rocketbyte/resumekit/compare/static-v0.8.2...static-v0.9.0) (2026-12-15)
+
+
+### Miscellaneous
+
+* **static:** Synchronize resumekit versions
+
 ## [0.8.2](https://github.com/rocketbyte/resumekit/compare/static-v0.8.1...static-v0.8.2) (2026-12-10)
 
 
