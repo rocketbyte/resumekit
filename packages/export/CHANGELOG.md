@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/rocketbyte/resumekit/compare/export-v0.9.0...export-v0.9.1) (2026-12-15)
+
+
+### Miscellaneous
+
+* **export:** Synchronize resumekit versions
+
 ## [0.9.0](https://github.com/rocketbyte/resumekit/compare/export-v0.8.2...export-v0.9.0) (2026-12-15)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/rocketbyte/resumekit/compare/react-v0.9.0...react-v0.9.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* new templates' names, headlines and photos print as designed ([#41](https://github.com/rocketbyte/resumekit/issues/41)) ([774d9bb](https://github.com/rocketbyte/resumekit/commit/774d9bb9fbb29fc75081d22865f819c28fb87d87))
+
 ## [0.9.0](https://github.com/rocketbyte/resumekit/compare/react-v0.8.2...react-v0.9.0) (2026-12-15)
 
 

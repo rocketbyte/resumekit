@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/rocketbyte/resumekit/compare/schema-v0.9.0...schema-v0.9.1) (2026-12-15)
+
+
+### Miscellaneous
+
+* **schema:** Synchronize resumekit versions
+
 ## [0.9.0](https://github.com/rocketbyte/resumekit/compare/schema-v0.8.2...schema-v0.9.0) (2026-12-15)
 
 
