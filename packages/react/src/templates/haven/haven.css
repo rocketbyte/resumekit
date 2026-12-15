@@ -231,7 +231,8 @@
   font-size: calc(11pt * var(--hv-scale));
 }
 
-.tpl-haven__avatar {
+/* Two classes, so the shape outranks the kit's round avatar in any stylesheet order (print included). */
+.tpl-avatar.tpl-haven__avatar {
   --tpl-avatar-size: calc(84pt * var(--hv-scale));
   --tpl-avatar-text: calc(26pt * var(--hv-scale));
 

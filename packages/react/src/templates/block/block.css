@@ -248,7 +248,7 @@
   background: var(--bk-ink);
   color: #ffffff;
   font-size: calc(9.4pt * var(--bk-scale));
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;

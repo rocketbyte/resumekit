@@ -259,7 +259,7 @@
   display: flex;
   align-items: center;
   gap: calc(7pt * var(--bl-scale));
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: calc(9.6pt * var(--bl-scale));
 }

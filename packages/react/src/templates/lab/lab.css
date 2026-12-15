@@ -272,10 +272,9 @@
 /* ── Headings ───────────────────────────────────────────────────────────── */
 
 .tpl-lab__heading {
-  font-size: calc(11pt * var(--lb-scale));
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  text-transform: lowercase;
+  font-size: calc(9pt * var(--lb-scale));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* ── Entries: the dates in the margin ───────────────────────────────────── */
